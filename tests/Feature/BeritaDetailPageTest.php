@@ -16,12 +16,13 @@ class BeritaDetailPageTest extends TestCase
 
     public function test_berita_detail_page_contains_article_share_and_sidebar_sections(): void
     {
-        $response = $this->get('/berita/optimalisasi-cadangan-air-baku-waduk-tadah-hujan');
+        $response = $this->get('/berita/percepatan-perbaikan-waduk-sei-jago-demi-ketahanan-air-bintan-utara');
 
         $response->assertOk()
-            ->assertSee('Optimalisasi Cadangan Air Baku Waduk Tadah Hujan Hadapi Musim Kemarau 2027')
+            ->assertSee('Percepatan Perbaikan Waduk Sei Jago Demi Ketahanan Air Bintan Utara')
             ->assertSee('Kembali ke Daftar Berita')
-            ->assertSee('Fokus Pekerjaan Lapangan &amp; Imbauan Pelanggan', false)
+            ->assertSee('Dukungan Penuh Manajemen Perumda Air Minum Tirta Kepri')
+            ->assertSee('/images/berita/percepatan-perbaikan-waduk-sei-jago-demi-ketahanan-air-bintan-utara.jpg', false)
             ->assertSee('id="copy-link-btn"', false)
             ->assertSee('id="copy-link-label"', false)
             ->assertSee('Berita Terkait')

@@ -1,7 +1,12 @@
 @php
     $cekTagihan = $content['cek_tagihan'];
     $kanalPembayaran = $content['kanal_pembayaran'];
+    $pembayaranOnline = $content['pembayaran_online'];
     $tarif = $content['tarif'];
+    $bebanTetap = $content['beban_tetap'];
+    $biayaAdministrasi = $content['biaya_administrasi'];
+    $dendaKeterlambatan = $content['denda_keterlambatan'];
+    $bebanByKey = collect($bebanTetap)->pluck('biaya', 'kelompok_key')->all();
     $jadwalPengaliran = $content['jadwal_pengaliran'];
     $pasangBaru = $content['pasang_baru'];
 @endphp
@@ -10,10 +15,10 @@
     title="Edit Info Pelanggan — Control Panel CMS Tirta Kepri"
     active-nav="info-pelanggan"
     :record-status="$recordStatus"
-    search-placeholder="Cari bagian tarif, jadwal, atau pasang baru..."
+    search-placeholder="Cari bagian tarif, biaya admin, denda, atau jadwal..."
     search-aria-label="Cari bagian editor info pelanggan"
     page-title="Edit Halaman Info Pelanggan"
-    page-description="Kelola pengaturan cek tagihan, kanal pembayaran resmi, tarif progresif golongan S1–I1, jadwal pengaliran, dan alur pasang baru."
+    page-description="Kelola pengaturan cek tagihan, loket-loket pembayaran, tarif progresif Kelompok I–Khusus, beban tetap, biaya administrasi, denda keterlambatan, jadwal pengaliran, dan alur pasang baru."
     :preview-url="route('info-pelanggan')"
     preview-label="Pratinjau Info Pelanggan"
 >
@@ -21,48 +26,61 @@
         @csrf
         @method('PUT')
 
-        <!-- Row 1: Cek Tagihan & Kanal Pembayaran -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- 1. Pengaturan Cek Tagihan -->
-            <section data-editor-section="cek tagihan periode batas bayar denda nomor sambungan" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
-                <h2 class="font-headline text-headline-sm text-light-on-surface">1. Pengaturan Cek Tagihan Air</h2>
+        <!-- Row 1: Pengaturan Cek Tagihan Air -->
+        <section data-editor-section="cek tagihan periode batas bayar denda nomor sambungan" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-light-on-surface">1. Pengaturan Cek Tagihan Air</h2>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="flex flex-col gap-1.5">
-                        <label for="cek-periode" class="font-body text-label-sm text-light-on-surface-variant">Periode Tagihan Aktif</label>
-                        <input id="cek-periode" name="cek_tagihan[periode]" type="text" required value="{{ old('cek_tagihan.periode', $cekTagihan['periode']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                    </div>
-                    <div class="flex flex-col gap-1.5">
-                        <label for="cek-batas-bayar" class="font-body text-label-sm text-light-on-surface-variant">Batas Bayar Bebas Denda</label>
-                        <input id="cek-batas-bayar" name="cek_tagihan[batas_bayar]" type="text" required value="{{ old('cek_tagihan.batas_bayar', $cekTagihan['batas_bayar']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                    </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="flex flex-col gap-1.5">
+                    <label for="cek-periode" class="font-body text-label-sm text-light-on-surface-variant">Periode Tagihan Aktif</label>
+                    <input id="cek-periode" name="cek_tagihan[periode]" type="text" required value="{{ old('cek_tagihan.periode', $cekTagihan['periode']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                 </div>
-
+                <div class="flex flex-col gap-1.5">
+                    <label for="cek-batas-bayar" class="font-body text-label-sm text-light-on-surface-variant">Batas Bayar Bebas Denda</label>
+                    <input id="cek-batas-bayar" name="cek_tagihan[batas_bayar]" type="text" required value="{{ old('cek_tagihan.batas_bayar', $cekTagihan['batas_bayar']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                </div>
                 <div class="flex flex-col gap-1.5">
                     <label for="cek-contoh-id" class="font-body text-label-sm text-light-on-surface-variant">Contoh Format Nomor Sambungan</label>
                     <input id="cek-contoh-id" name="cek_tagihan[contoh_id]" type="text" required value="{{ old('cek_tagihan.contoh_id', $cekTagihan['contoh_id']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- 2. Kanal Pembayaran Resmi -->
-            <section data-editor-section="kanal pembayaran resmi perbankan qris dompet digital loket ritel" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
-                <h2 class="font-headline text-headline-sm text-light-on-surface">2. Kanal Pembayaran Resmi</h2>
+        <!-- Row 2: Loket & Pembayaran Online -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <!-- 2. Loket-Loket Pembayaran -->
+            <section data-editor-section="loket pembayaran kantor pusat cabang pospay griya bayar bank riau kepri indomaret" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-3">
+                <h2 class="font-headline text-headline-sm text-light-on-surface">2. Loket-Loket Pembayaran</h2>
 
                 @foreach ($kanalPembayaran as $index => $kanal)
                     <div class="flex flex-col gap-1">
-                        <label for="kanal-{{ $index + 1 }}" class="font-body text-label-sm text-light-on-surface-variant">Kanal {{ $index + 1 }} — {{ $kanal['title'] }}</label>
+                        <label for="kanal-{{ $index + 1 }}" class="font-body text-label-sm text-light-on-surface-variant">Loket {{ $index + 1 }} — {{ $kanal['title'] }}</label>
                         <input id="kanal-{{ $index + 1 }}" name="kanal_pembayaran[{{ $index }}]" type="text" required value="{{ old("kanal_pembayaran.{$index}", $kanal['detail']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                     </div>
                 @endforeach
             </section>
+
+            <!-- 3. Pembayaran Online -->
+            <section data-editor-section="pembayaran online shopee tokopedia bukalapak lazada blibli dana gojek linkaja kredivo sepulsa fastpay" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-3">
+                <h2 class="font-headline text-headline-sm text-light-on-surface">3. Pembayaran Online</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    @foreach ($pembayaranOnline as $index => $platform)
+                        <div class="flex flex-col gap-1">
+                            <label for="online-{{ $index + 1 }}" class="font-body text-label-sm text-light-on-surface-variant">Kanal Online {{ $index + 1 }}</label>
+                            <input id="online-{{ $index + 1 }}" name="pembayaran_online[{{ $index }}]" type="text" required value="{{ old("pembayaran_online.{$index}", $platform) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                        </div>
+                    @endforeach
+                </div>
+            </section>
         </div>
 
         <!-- Row 2: Tabel Tarif Progresif per Golongan -->
-        <section data-editor-section="tarif air minum golongan progresif s1 r1 r2 n1 i1 kubikasi" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+        <section data-editor-section="tarif air minum kelompok golongan progresif kubikasi beban tetap" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                    <h2 class="font-headline text-headline-sm text-light-on-surface">3. Tarif Air Minum per Golongan (Rp / m³)</h2>
-                    <p class="font-body text-body-md text-light-on-surface-variant">Sesuai struktur tarif progresif Peraturan Gubernur Kepulauan Riau.</p>
+                    <h2 class="font-headline text-headline-sm text-light-on-surface">4. Tarif Air Minum per Golongan (Rp / m³)</h2>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Tarif blok pemakaian 0–10 m³, 11–20 m³, 21–30 m³, dan &gt; 30 m³ untuk Kelompok I sampai Kelompok Khusus.</p>
                 </div>
             </div>
 
@@ -70,26 +88,51 @@
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
-                            <th class="px-4 py-3 font-body text-label-lg text-light-on-surface">Golongan</th>
-                            <th class="px-4 py-3 font-body text-label-lg text-light-on-surface">Kategori Pelanggan</th>
-                            <th class="px-4 py-3 font-body text-label-lg text-light-on-surface">0 – 10 m³</th>
-                            <th class="px-4 py-3 font-body text-label-lg text-light-on-surface">11 – 20 m³</th>
-                            <th class="px-4 py-3 font-body text-label-lg text-light-on-surface">&gt; 20 m³</th>
+                            <th class="px-4 py-3 font-body text-label-lg text-light-on-surface min-w-[240px]">Kelompok &amp; Golongan</th>
+                            <th class="px-4 py-3 font-body text-label-lg text-light-on-surface whitespace-nowrap">0–10 m³</th>
+                            <th class="px-4 py-3 font-body text-label-lg text-light-on-surface whitespace-nowrap">11–20 m³</th>
+                            <th class="px-4 py-3 font-body text-label-lg text-light-on-surface whitespace-nowrap">21–30 m³</th>
+                            <th class="px-4 py-3 font-body text-label-lg text-light-on-surface whitespace-nowrap">&gt; 30 m³</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-light-outline-variant">
+                        @php
+                            $prevKelompok = null;
+                            $prevSub = null;
+                        @endphp
                         @foreach ($tarif as $index => $row)
+                            @if ($row['kelompok'] !== $prevKelompok)
+                                @php
+                                    $prevKelompok = $row['kelompok'];
+                                    $prevSub = null;
+                                @endphp
+                                <tr class="bg-light-surface-container-low/80">
+                                    <td colspan="5" class="px-4 py-2.5 font-headline text-label-lg text-light-primary">
+                                        {{ $row['no'] }}. {{ $row['kelompok'] }} (Beban Tetap: {{ $bebanByKey[$row['kelompok_key']] ?? '-' }})
+                                    </td>
+                                </tr>
+                            @endif
+                            @if ($row['subkelompok'] !== null && $row['subkelompok'] !== $prevSub)
+                                @php
+                                    $prevSub = $row['subkelompok'];
+                                @endphp
+                                <tr class="bg-light-surface-container-lowest">
+                                    <td colspan="5" class="px-4 py-2 pl-6 font-headline text-label-sm text-light-on-surface-variant">{{ $row['subkelompok'] }}</td>
+                                </tr>
+                            @endif
                             <tr>
-                                <td class="px-4 py-3 font-mono text-mono-md text-light-primary">{{ $row['kode'] }}</td>
-                                <td class="px-4 py-3 font-body text-body-md text-light-on-surface">{{ $row['kategori'] }}</td>
-                                <td class="px-4 py-3">
-                                    <input type="text" name="tarif[{{ $index }}][tier_1]" aria-label="Tarif {{ $row['kode'] }} 0-10 m3" required value="{{ old("tarif.{$index}.tier_1", $row['tier_1']) }}" class="w-28 rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                                <td class="px-4 py-2.5 {{ $row['subkelompok'] !== null ? 'pl-8' : 'pl-6' }} font-body text-body-md text-light-on-surface">{{ $row['kategori'] }}</td>
+                                <td class="px-3 py-2.5">
+                                    <input type="text" name="tarif[{{ $index }}][tier_1]" aria-label="Tarif {{ $row['kategori'] }} 0-10 m3" required value="{{ old("tarif.{$index}.tier_1", $row['tier_1']) }}" class="w-28 rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                                 </td>
-                                <td class="px-4 py-3">
-                                    <input type="text" name="tarif[{{ $index }}][tier_2]" aria-label="Tarif {{ $row['kode'] }} 11-20 m3" required value="{{ old("tarif.{$index}.tier_2", $row['tier_2']) }}" class="w-28 rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                                <td class="px-3 py-2.5">
+                                    <input type="text" name="tarif[{{ $index }}][tier_2]" aria-label="Tarif {{ $row['kategori'] }} 11-20 m3" required value="{{ old("tarif.{$index}.tier_2", $row['tier_2']) }}" class="w-28 rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                                 </td>
-                                <td class="px-4 py-3">
-                                    <input type="text" name="tarif[{{ $index }}][tier_3]" aria-label="Tarif {{ $row['kode'] }} &gt;20 m3" required value="{{ old("tarif.{$index}.tier_3", $row['tier_3']) }}" class="w-28 rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                                <td class="px-3 py-2.5">
+                                    <input type="text" name="tarif[{{ $index }}][tier_3]" aria-label="Tarif {{ $row['kategori'] }} 21-30 m3" required value="{{ old("tarif.{$index}.tier_3", $row['tier_3']) }}" class="w-28 rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                                </td>
+                                <td class="px-3 py-2.5">
+                                    <input type="text" name="tarif[{{ $index }}][tier_4]" aria-label="Tarif {{ $row['kategori'] }} &gt;30 m3" required value="{{ old("tarif.{$index}.tier_4", $row['tier_4']) }}" class="w-28 rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                                 </td>
                             </tr>
                         @endforeach
@@ -98,11 +141,92 @@
             </div>
         </section>
 
-        <!-- Row 3: Jadwal Pengaliran & Alur Pasang Baru -->
+        <!-- Row 3: Beban Tetap & Biaya Administrasi -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <!-- 4. Beban Tetap -->
+            <section data-editor-section="beban tetap pemeliharaan meter rekening bulanan" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+                <div>
+                    <h2 class="font-headline text-headline-sm text-light-on-surface">5. Beban Tetap per Kelompok</h2>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Pengganti biaya pemeliharaan meter dan rekening per bulan/faktur (otomatis tersinkron ke tabel tarif).</p>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                    @foreach ($bebanTetap as $index => $item)
+                        <div class="flex items-center justify-between gap-4">
+                            <label for="beban-tetap-{{ $index + 1 }}" class="font-body text-body-md text-light-on-surface">{{ $item['no'] }}. {{ $item['kelompok'] }}</label>
+                            <input id="beban-tetap-{{ $index + 1 }}" name="beban_tetap[{{ $index }}][biaya]" type="text" required value="{{ old("beban_tetap.{$index}.biaya", $item['biaya']) }}" class="w-36 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+
+            <!-- 5. Biaya Administrasi -->
+            <section data-editor-section="biaya administrasi sticker barcode plat balik nama pendaftaran" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+                <h2 class="font-headline text-headline-sm text-light-on-surface">6. Biaya Administrasi</h2>
+
+                <div class="flex flex-col gap-2.5">
+                    @foreach ($biayaAdministrasi as $index => $item)
+                        <div class="flex items-center justify-between gap-4">
+                            <label for="biaya-admin-{{ $index + 1 }}" class="font-body text-body-md text-light-on-surface">
+                                @if ($item['grup'])
+                                    Biaya Pendaftaran — {{ $item['uraian'] }}
+                                @else
+                                    {{ $item['no'] }}. {{ $item['uraian'] }}
+                                @endif
+                            </label>
+                            <input id="biaya-admin-{{ $index + 1 }}" name="biaya_administrasi[{{ $index }}][biaya]" type="text" required value="{{ old("biaya_administrasi.{$index}.biaya", $item['biaya']) }}" class="w-36 shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+        </div>
+
+        <!-- Row 4: Denda Keterlambatan -->
+        <section data-editor-section="denda keterlambatan pembayaran tagihan air 1 bulan 2 bulan" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-light-on-surface">7. Denda Keterlambatan Pembayaran Tagihan Air</h2>
+
+            <div class="overflow-x-auto border border-light-outline-variant rounded">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                            <th class="px-4 py-3 font-body text-label-lg text-light-on-surface">Kelompok &amp; Golongan</th>
+                            <th class="px-4 py-3 font-body text-label-lg text-light-on-surface whitespace-nowrap">1 Bulan (Rp)</th>
+                            <th class="px-4 py-3 font-body text-label-lg text-light-on-surface whitespace-nowrap">2 Bulan (Rp)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-light-outline-variant">
+                        @php
+                            $prevDendaKelompok = null;
+                        @endphp
+                        @foreach ($dendaKeterlambatan as $index => $row)
+                            @if ($row['kelompok'] !== $prevDendaKelompok)
+                                @php
+                                    $prevDendaKelompok = $row['kelompok'];
+                                @endphp
+                                <tr class="bg-light-surface-container-low/80">
+                                    <td colspan="3" class="px-4 py-2 font-headline text-label-lg text-light-primary">{{ $row['no'] }}. {{ $row['kelompok'] }}</td>
+                                </tr>
+                            @endif
+                            <tr>
+                                <td class="px-4 py-2.5 pl-6 font-body text-body-md text-light-on-surface">{{ $row['kategori'] }}</td>
+                                <td class="px-3 py-2.5">
+                                    <input type="text" name="denda_keterlambatan[{{ $index }}][denda_1_bulan]" aria-label="Denda 1 bulan {{ $row['kategori'] }}" required value="{{ old("denda_keterlambatan.{$index}.denda_1_bulan", $row['denda_1_bulan']) }}" class="w-32 rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                                </td>
+                                <td class="px-3 py-2.5">
+                                    <input type="text" name="denda_keterlambatan[{{ $index }}][denda_2_bulan]" aria-label="Denda 2 bulan {{ $row['kategori'] }}" required value="{{ old("denda_keterlambatan.{$index}.denda_2_bulan", $row['denda_2_bulan']) }}" class="w-32 rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Row 5: Jadwal Pengaliran & Alur Pasang Baru -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- 4. Jadwal Pengaliran & Pemeliharaan -->
+            <!-- 7. Jadwal Pengaliran & Pemeliharaan -->
             <section data-editor-section="jadwal pengaliran pemeliharaan tanjungpinang timur bukit bestari bintan kijang" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
-                <h2 class="font-headline text-headline-sm text-light-on-surface">4. Jadwal Pengaliran &amp; Pemeliharaan</h2>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">8. Jadwal Pengaliran &amp; Pemeliharaan</h2>
 
                 <div class="flex flex-col gap-3">
                     @foreach ($jadwalPengaliran as $index => $item)
@@ -124,9 +248,9 @@
                 </div>
             </section>
 
-            <!-- 5. Alur Pendaftaran Pasang Baru -->
+            <!-- 8. Alur Pendaftaran Pasang Baru -->
             <section data-editor-section="alur pendaftaran pasang baru berkas survei pembayaran instalasi meteran" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
-                <h2 class="font-headline text-headline-sm text-light-on-surface">5. Alur Pendaftaran Pasang Baru (4 Tahap)</h2>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">9. Alur Pendaftaran Pasang Baru (4 Tahap)</h2>
 
                 @foreach ($pasangBaru as $index => $step)
                     <div class="flex flex-col gap-1">

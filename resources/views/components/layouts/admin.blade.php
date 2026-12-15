@@ -60,6 +60,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }}</title>
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="/images/favicon.png">
+    <link rel="apple-touch-icon" href="/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
@@ -76,7 +79,7 @@
                 <div class="p-5 border-b border-light-outline-variant/20 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <div class="bg-light-surface-container-lowest rounded p-1.5 shrink-0">
-                            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_2ZxOxbIeiiOm33KqV9dFNQCuI0tEBCZp0x4NQbzeYlXpjFMNVCnDYDNxIj2YUz-w1YCJuUMjbPQhN3E1HLHYpMMVaO6YPDuyxSclQvgxzvpnBKDiT6HfKjhJxQUkAYGqtFMo_8BELjY147ysPGWnycMF7trA2dgICwYC50L4qqtLWX0GgNSy3KllFpZZ1xJoiuEixdcnqY0dd3-IJfwKnZ1NEDvgUBwow0rLipDtROe-jn5G7yXJf74" alt="Logo Tirta Kepri" class="h-8 w-auto object-contain">
+                            <img src="/images/logo.png" alt="Logo Tirta Kepri" class="h-9 w-auto object-contain">
                         </div>
                         <div class="flex flex-col">
                             <span class="font-headline text-label-lg text-light-on-primary leading-tight">Tirta Kepri</span>

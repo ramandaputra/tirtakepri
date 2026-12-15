@@ -85,9 +85,9 @@ class AdminHeaderFooterTest extends TestCase
         $payload['footer']['kantor']['peta_url'] = 'https://maps.google.com/?q=Dompak+Tanjungpinang';
         $payload['footer']['hak_cipta'] = '© 2027 Perumda Air Minum Tirta Kepri Resmi.';
 
-        $sampleImage = file_get_contents(public_path('images/waduk-sei-pulai.jpg'));
+        $sampleImage = file_get_contents(public_path('images/Kolong Enam.png'));
         $this->assertNotFalse($sampleImage);
-        $payload['logo_image'] = UploadedFile::fake()->createWithContent('logo-baru.jpg', $sampleImage);
+        $payload['logo_image'] = UploadedFile::fake()->createWithContent('logo-baru.png', $sampleImage);
 
         $response = $this->actingAs($admin)->put(route('admin.header-footer.update'), $payload);
 

@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'pusimpel' => [
+        'tma_url' => env('PUSIMPEL_TMA_URL', 'https://pusimpel.com/dashboard/dashboard-eksekutif'),
+        'tma_sync_enabled' => filter_var(env('PUSIMPEL_TMA_SYNC', true), FILTER_VALIDATE_BOOL),
+        'tma_timeout' => (int) env('PUSIMPEL_TMA_TIMEOUT', 5),
+    ],
+
 ];

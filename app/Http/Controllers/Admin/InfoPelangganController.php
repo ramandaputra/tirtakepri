@@ -46,6 +46,29 @@ class InfoPelangganController extends Controller
                 'tier_1' => $row['tier_1'],
                 'tier_2' => $row['tier_2'],
                 'tier_3' => $row['tier_3'],
+                'tier_4' => $row['tier_4'],
+            ]);
+        }
+
+        $bebanTetap = [];
+        foreach (array_values($validated['beban_tetap']) as $index => $row) {
+            $bebanTetap[] = array_merge($existing['beban_tetap'][$index] ?? [], [
+                'biaya' => $row['biaya'],
+            ]);
+        }
+
+        $biayaAdministrasi = [];
+        foreach (array_values($validated['biaya_administrasi']) as $index => $row) {
+            $biayaAdministrasi[] = array_merge($existing['biaya_administrasi'][$index] ?? [], [
+                'biaya' => $row['biaya'],
+            ]);
+        }
+
+        $dendaKeterlambatan = [];
+        foreach (array_values($validated['denda_keterlambatan']) as $index => $row) {
+            $dendaKeterlambatan[] = array_merge($existing['denda_keterlambatan'][$index] ?? [], [
+                'denda_1_bulan' => $row['denda_1_bulan'],
+                'denda_2_bulan' => $row['denda_2_bulan'],
             ]);
         }
 
@@ -69,7 +92,11 @@ class InfoPelangganController extends Controller
         $payload = LandingContentDefaults::mergeForSlug('info-pelanggan', [
             'cek_tagihan' => $validated['cek_tagihan'],
             'kanal_pembayaran' => $kanal,
+            'pembayaran_online' => array_values($validated['pembayaran_online']),
             'tarif' => $tarif,
+            'beban_tetap' => $bebanTetap,
+            'biaya_administrasi' => $biayaAdministrasi,
+            'denda_keterlambatan' => $dendaKeterlambatan,
             'jadwal_pengaliran' => $jadwal,
             'pasang_baru' => $pasangBaru,
         ]);

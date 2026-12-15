@@ -38,7 +38,7 @@ class LandingContentDefaults
                 'subheadline' => 'Perusahaan Umum Daerah Air Minum Tirta Kepri menghadirkan layanan distribusi air minum yang aman, teruji di laboratorium, dan mudah diakses secara daring.',
                 'cta_1' => 'Cek Tagihan Air',
                 'cta_2' => 'Ajukan Pasang Baru',
-                'image' => 'https://lh3.googleusercontent.com/aida/ALJJyrA2eZ2MVU23a0GXUfJv4Ms-bUgaYYe_FrCuW0gQsFjaNr41JARC_FsL-tS5C4KkwnjmRzj93eV57B-cNqVU-rv_ruYCO86bgfm1-2rmNqevfOiHzY3iiuLtXKx1_i_B6FvvmlGhU163H8Tw0fDcpG3wIjCfoXRWXiV0ptu_KNRVUPdf-KuEfKeWeQBAPo4nJxGgx0z0RJwDHG6dY9yBw6xBOxSf-lB7BNb7101JfcFPCzA6PxRn6Z2PvJ0',
+                'image' => '/images/herobg.png',
             ],
             'quick_services' => [
                 [
@@ -86,19 +86,19 @@ class LandingContentDefaults
                     [
                         'wilayah' => 'Tarif Golongan & Pembayaran',
                         'status' => 'Info',
-                        'keterangan' => 'Pembayaran dapat dilakukan melalui loket resmi, Bank Riau Kepri Syariah, dan kanal QRIS.',
+                        'keterangan' => 'Pembayaran tersedia melalui Loket Kantor Pusat & Cabang, POSPay, Griya Bayar, Bank Riau Kepri, Indomaret, serta kanal online (Shopee, Tokopedia, Dana, Gojek, LinkAja, dll).',
                     ],
                 ],
             ],
             'profil' => [
-                'image' => 'https://lh3.googleusercontent.com/aida/ALJJyrDkryr_nF_whYVHtg-2pwNXG-eWWYxdBpU38No6CnLpidaKsnKJEKc1RV6iJF4h2IvtOMj4833Zzss2ewaoMM6J4mm8O4rcVxxPVgE8-6Pspj4gKwFem0oHt-af3XvJcuY3rfwOnyw3dcjkUOwajvFst3GGVkI5JmJeOL2enjU5Z2gQ1lBeDfqykglLNuQpbqoO4Nsenza2dRQSG_c6MeW8i22BWXkh8cgwAJ2y-GWHKc2Xh_I3N5cyqIMtbYYy',
+                'image' => '/images/SEI PULAI.png',
                 'judul' => 'Mengelola Sumber Air Baku Secara Berkelanjutan di Kepulauan Riau',
                 'isi' => 'Perumda Air Minum Tirta Kepri merupakan badan usaha milik daerah yang bertugas menyediakan air minum bersih, sehat, dan terjangkau bagi masyarakat Tanjungpinang, Bintan, dan wilayah layanan Kepulauan Riau.',
                 'isi_sekunder' => 'Berlandaskan nilai Budaya Bersih & Melayani, kami terus memperluas jaringan perpipaan dan meningkatkan efisiensi pengolahan air minum berstandar nasional.',
                 'metrics' => [
-                    ['value' => '42.500+', 'label' => 'Sambungan Aktif'],
-                    ['value' => '99,4%', 'label' => 'Kepatuhan Mutu'],
-                    ['value' => '24 Jam', 'label' => 'Unit Reaksi Cepat'],
+                    ['value' => '18.907', 'label' => 'Wilayah Tanjungpinang'],
+                    ['value' => '2.703', 'label' => 'Wilayah Tanjung Uban'],
+                    ['value' => '1.422', 'label' => 'Wilayah Kijang'],
                 ],
             ],
             'waduk' => [
@@ -109,31 +109,46 @@ class LandingContentDefaults
                     [
                         'nama' => 'Waduk Sei Pulai',
                         'lokasi' => 'Tanjungpinang - Bintan',
-                        'tinggi_muka_air' => '+2,50 m',
+                        'tinggi_muka_air' => '2.50 m',
                         'status' => 'Normal',
-                        'image' => '/images/waduk-sei-pulai.jpg',
+                        'image' => '/images/SEI PULAI.png',
                     ],
                     [
                         'nama' => 'Waduk Sei Gesek',
                         'lokasi' => 'Kabupaten Bintan',
-                        'tinggi_muka_air' => '+1,85 m',
+                        'tinggi_muka_air' => '1.85 m',
                         'status' => 'Normal',
-                        'image' => '/images/waduk-sei-gesek.jpg',
+                        'image' => '/images/SEI GESEK.png',
                     ],
                     [
                         'nama' => 'Waduk Sei Jago',
                         'lokasi' => 'Tanjung Uban',
-                        'tinggi_muka_air' => '+1,40 m',
+                        'tinggi_muka_air' => '1.40 m',
                         'status' => 'Siaga',
-                        'image' => '/images/waduk-sei-jago.jpg',
+                        'image' => '/images/SEI JAGO.png',
                     ],
                     [
                         'nama' => 'Waduk Kolong Enam',
                         'lokasi' => 'Kijang, Bintan Timur',
-                        'tinggi_muka_air' => '+2,10 m',
+                        'tinggi_muka_air' => '2.10 m',
                         'status' => 'Normal',
-                        'image' => '/images/waduk-kolong-enam.jpg',
+                        'image' => '/images/Kolong Enam.png',
                     ],
+                ],
+            ],
+            'mitra' => [
+                'badge' => 'Jejaring Kerja Sama Resmi',
+                'judul' => 'Mitra Kami',
+                'deskripsi' => 'Institusi perbankan, jaringan gerai pembayaran, dan mitra kanal digital resmi Perumda Air Minum Tirta Kepri.',
+                'items' => [
+                    ['nama' => 'Bimasakti (Alterra)', 'image' => '/images/mitra/mitra-1.png'],
+                    ['nama' => 'BPR Duta Kepulauan Riau', 'image' => '/images/mitra/mitra-2.png'],
+                    ['nama' => 'Pos Indonesia', 'image' => '/images/mitra/mitra-3.png'],
+                    ['nama' => 'BRK Syariah', 'image' => '/images/mitra/mitra-4.png'],
+                    ['nama' => 'PPOB Interlink Solusi Mandiri', 'image' => '/images/mitra/mitra-5.png'],
+                    ['nama' => 'Sepulsa', 'image' => '/images/mitra/mitra-6.png'],
+                    ['nama' => 'Kredivo', 'image' => '/images/mitra/mitra-7.png'],
+                    ['nama' => 'Shopee', 'image' => '/images/mitra/mitra-8.png'],
                 ],
             ],
         ];
@@ -148,7 +163,7 @@ class LandingContentDefaults
     {
         return [
             'identitas' => [
-                'image' => 'https://lh3.googleusercontent.com/aida/ALJJyrC0D1aKhxgktSLc7wivWOLBcZggeUoaM0wkpCpa_E_nG2_nbCQQEFJ9gqm8MFjS793EkYxPnOIpXCECDwmkjXcv1ttqaouMRMzsvYbBD2CimHhXR-TFvu0RN9-NXI7hZdsqsiOsnJ-BXKoeQp1E8s-MtAVLK9I4ZRgajkXrwVvAOtTkgk5AN1bHiWcDFnW02mpRbKNVyJ8Csnlh5oWb2NYZfzkCSf_4yDet06ICSVK9XCb3SJkHwB99EbX1jYo',
+                'image' => '/images/kantor.png',
                 'judul' => 'Melayani Kebutuhan Air Minum Masyarakat Kepulauan Riau',
                 'deskripsi' => 'Perusahaan Umum Daerah Air Minum Tirta Kepri adalah Badan Usaha Milik Daerah (BUMD) Pemerintah Provinsi Kepulauan Riau yang berfokus pada pengelolaan sumber air baku, pengolahan air minum, dan distribusi ke pelanggan.',
                 'deskripsi_sekunder' => 'Beroperasi dengan semangat Budaya Bersih & Melayani, kami melayani wilayah Kota Tanjungpinang dan Kabupaten Bintan melalui sistem perpipaan terpadu dan pemantauan kualitas air berkelanjutan.',
@@ -157,16 +172,19 @@ class LandingContentDefaults
                 'kapasitas_produksi' => '450 L/dt',
             ],
             'visi_misi' => [
-                'visi' => 'Menjadi Perusahaan Umum Daerah Air Minum yang Profesional, Mandiri, dan Terpercaya dalam Mewujudkan Akses Air Minum Layak dan Berkelanjutan di Provinsi Kepulauan Riau.',
+                'visi' => 'Menjadi Salah Satu Perusahaan Umum Daerah Air Minum Unggulan Di Provinsi Kepulauan Riau.',
                 'misi' => [
-                    'Menjamin kualitas, kuantitas, dan kontinuitas air minum sesuai standar Permenkes RI.',
-                    'Memperluas cakupan jaringan distribusi dan konservasi waduk tadah hujan di wilayah layanan.',
-                    'Meningkatkan mutu pelayanan pelanggan melalui digitalisasi informasi tagihan dan pengaduan 24 jam.',
-                    'Menerapkan tata kelola perusahaan yang transparan, akuntabel, dan berorientasi pada pelayanan publik.',
+                    'Memberikan pelayanan air minum kepada masyarakat dengan kuantitas, kontinuitas dan kualitas yang memenuhi persyaratan.',
+                    'Mengembangkan air siap minum secara berkesinambungan.',
+                    'Meminimalkan keluhan pelanggan dengan mengutamakan Pelayanan Prima.',
+                    'Memperlakukan pekerja sebagai aset strategis dan mengembangkannya secara optimal.',
+                    'Mengelola perusahaan dengan menerapkan prinsip kewajaran, transparansi, akuntabilitas dan responsibilitas sebagai bentuk pelaksanaan Good Corporate Governance.',
+                    'Menjadikan perusahaan sebagai salah satu sumber Pendapatan Asli Daerah.',
+                    'Melaksanakan seluruh aktifitas perusahaan yang berwawasan lingkungan.',
                 ],
             ],
             'direksi' => [
-                'image' => 'https://lh3.googleusercontent.com/aida/ALJJyrAQBVRxANriSo5JAhe3q-4HNWmp-5xjn9vziQWyIkkSfUt1P6EDhKbHS2f-IaN20i_MiM4mRnq-gqihK534nn09YahFu_kln5VvusV3QQf7yHcuj8fX96ywI7Njrf42pXYCFWaTfuxUQ9Miw2kKZHVhcuoUoat23fSL7aehaWl-tTQ1R2Ec8--tt9FCSKaZ_kwkd9q-xXdPnJNV-AEDwZmkBuqSpOE4TbIg3W8mtgvbeaHet4xMCV5J',
+                'image' => '/images/direktur.png',
                 'nama' => 'Ir. Ahmad Fauzi, M.T.',
                 'kutipan' => 'Fokus utama kami adalah menjaga keandalan pasokan air baku dari waduk tadah hujan serta mempercepat respons tim teknis terhadap setiap kebutuhan pelanggan.',
                 'bidang' => [
@@ -247,63 +265,507 @@ class LandingContentDefaults
             'cek_tagihan' => [
                 'periode' => 'Desember 2026',
                 'batas_bayar' => 'Tanggal 1 – 20 setiap bulan',
-                'contoh_id' => '0104-002891',
+                'contoh_id' => '090802891',
             ],
             'kanal_pembayaran' => [
                 [
-                    'title' => 'Perbankan',
-                    'icon' => 'account_balance',
+                    'title' => 'Loket Kantor Pusat',
+                    'icon' => 'apartment',
                     'color' => 'text-light-primary',
-                    'detail' => 'Bank Riau Kepri Syariah & ATM Bersama (Teller, Mobile Banking, Virtual Account)',
+                    'detail' => 'Loket Kantor Pusat Jl. MT Haryono No.87 Tanjungpinang',
                 ],
                 [
-                    'title' => 'Digital & QRIS',
-                    'icon' => 'qr_code_2',
+                    'title' => 'Loket Cabang Tanjung Uban',
+                    'icon' => 'store',
                     'color' => 'text-light-secondary',
-                    'detail' => 'QRIS & Dompet Digital pada loket resmi atau aplikasi pembayaran mitra',
+                    'detail' => 'Loket Kantor Cabang Jl. Bhakti Praja Nomor 69 Tanjung Uban',
                 ],
                 [
-                    'title' => 'Loket & Ritel',
+                    'title' => 'Loket Cabang Kijang',
+                    'icon' => 'store',
+                    'color' => 'text-light-primary',
+                    'detail' => 'Loket Kantor Cabang Jl. Kolong Enam Kijang',
+                ],
+                [
+                    'title' => 'Loket POSPay',
+                    'icon' => 'local_post_office',
+                    'color' => 'text-light-secondary',
+                    'detail' => 'Loket POSPay (PT. Pos Indonesia)',
+                ],
+                [
+                    'title' => 'Loket Griya Bayar',
+                    'icon' => 'payments',
+                    'color' => 'text-light-primary',
+                    'detail' => 'Loket Griya Bayar (PT. MKM)',
+                ],
+                [
+                    'title' => 'Bank Riau Kepri',
+                    'icon' => 'account_balance',
+                    'color' => 'text-light-secondary',
+                    'detail' => 'Teller Bank Riau Kepri',
+                ],
+                [
+                    'title' => 'Indomaret',
                     'icon' => 'storefront',
                     'color' => 'text-light-primary',
-                    'detail' => 'Kantor Pusat Tanjungpinang, Cabang Kijang, serta gerai ritel terdekat',
+                    'detail' => 'Indomaret',
                 ],
+            ],
+            'pembayaran_online' => [
+                'Shopee',
+                'Tokopedia',
+                'Bukalapak',
+                'Lazada',
+                'Blibli',
+                'Dana',
+                'Gojek',
+                'LinkAja',
+                'Kredivo',
+                'Sepulsa',
+                'FASTPay',
             ],
             'tarif' => [
                 [
-                    'kode' => 'S1',
-                    'kategori' => 'Sosial Umum (Hidran, Rumah Ibadah)',
-                    'tier_1' => 'Rp 1.850',
-                    'tier_2' => 'Rp 2.400',
-                    'tier_3' => 'Rp 3.100',
+                    'no' => '1',
+                    'kelompok_key' => 'kelompok_1',
+                    'kelompok' => 'Kelompok I',
+                    'subkelompok' => 'A. Sosial Umum',
+                    'kode' => '1.A.a',
+                    'kategori' => 'a. Hidran Umum / Kran Umum',
+                    'tier_1' => 'Rp 2.000',
+                    'tier_2' => 'Rp 2.000',
+                    'tier_3' => 'Rp 2.000',
+                    'tier_4' => 'Rp 2.700',
                 ],
                 [
-                    'kode' => 'R1',
-                    'kategori' => 'Rumah Tangga Sederhana',
+                    'no' => '1',
+                    'kelompok_key' => 'kelompok_1',
+                    'kelompok' => 'Kelompok I',
+                    'subkelompok' => 'A. Sosial Umum',
+                    'kode' => '1.A.b',
+                    'kategori' => 'b. Kamar Mandi Umum / WC Umum',
+                    'tier_1' => 'Rp 2.300',
+                    'tier_2' => 'Rp 2.300',
+                    'tier_3' => 'Rp 2.300',
+                    'tier_4' => 'Rp 2.900',
+                ],
+                [
+                    'no' => '1',
+                    'kelompok_key' => 'kelompok_1',
+                    'kelompok' => 'Kelompok I',
+                    'subkelompok' => 'B. Sosial Khusus',
+                    'kode' => '1.B.a',
+                    'kategori' => 'a. Tempat Ibadah / Yayasan Sosial / Sekolah Negeri / Swasta / Bank Sampah',
+                    'tier_1' => 'Rp 2.400',
+                    'tier_2' => 'Rp 2.900',
+                    'tier_3' => 'Rp 3.500',
+                    'tier_4' => 'Rp 4.700',
+                ],
+                [
+                    'no' => '1',
+                    'kelompok_key' => 'kelompok_1',
+                    'kelompok' => 'Kelompok I',
+                    'subkelompok' => 'B. Sosial Khusus',
+                    'kode' => '1.B.b',
+                    'kategori' => 'b. Kelompok MBR',
+                    'tier_1' => 'Rp 2.600',
+                    'tier_2' => 'Rp 3.850',
+                    'tier_3' => 'Rp 5.350',
+                    'tier_4' => 'Rp 7.500',
+                ],
+                [
+                    'no' => '1',
+                    'kelompok_key' => 'kelompok_1',
+                    'kelompok' => 'Kelompok I',
+                    'subkelompok' => 'B. Sosial Khusus',
+                    'kode' => '1.B.c',
+                    'kategori' => 'c. RSU Pemerintah / Puskesmas / Klinik Pemerintah',
                     'tier_1' => 'Rp 2.800',
-                    'tier_2' => 'Rp 3.600',
-                    'tier_3' => 'Rp 4.750',
+                    'tier_2' => 'Rp 4.000',
+                    'tier_3' => 'Rp 5.600',
+                    'tier_4' => 'Rp 7.800',
                 ],
                 [
-                    'kode' => 'R2',
-                    'kategori' => 'Rumah Tangga Menengah',
-                    'tier_1' => 'Rp 3.900',
-                    'tier_2' => 'Rp 5.200',
-                    'tier_3' => 'Rp 6.800',
+                    'no' => '2',
+                    'kelompok_key' => 'kelompok_2',
+                    'kelompok' => 'Kelompok II',
+                    'subkelompok' => null,
+                    'kode' => '2.A',
+                    'kategori' => 'A. Rumah Tangga I',
+                    'tier_1' => 'Rp 3.400',
+                    'tier_2' => 'Rp 4.000',
+                    'tier_3' => 'Rp 5.800',
+                    'tier_4' => 'Rp 8.200',
                 ],
                 [
-                    'kode' => 'N1',
-                    'kategori' => 'Niaga Kecil & Usaha Mikro',
-                    'tier_1' => 'Rp 6.500',
-                    'tier_2' => 'Rp 8.200',
-                    'tier_3' => 'Rp 10.400',
+                    'no' => '2',
+                    'kelompok_key' => 'kelompok_2',
+                    'kelompok' => 'Kelompok II',
+                    'subkelompok' => null,
+                    'kode' => '2.B',
+                    'kategori' => 'B. Rumah Tangga II',
+                    'tier_1' => 'Rp 3.600',
+                    'tier_2' => 'Rp 4.300',
+                    'tier_3' => 'Rp 6.200',
+                    'tier_4' => 'Rp 8.600',
                 ],
                 [
-                    'kode' => 'I1',
-                    'kategori' => 'Industri & Kawasan Pelabuhan',
-                    'tier_1' => 'Rp 9.800',
-                    'tier_2' => 'Rp 12.500',
-                    'tier_3' => 'Rp 15.600',
+                    'no' => '2',
+                    'kelompok_key' => 'kelompok_2',
+                    'kelompok' => 'Kelompok II',
+                    'subkelompok' => null,
+                    'kode' => '2.C',
+                    'kategori' => 'C. Rumah Tangga III',
+                    'tier_1' => 'Rp 4.000',
+                    'tier_2' => 'Rp 4.600',
+                    'tier_3' => 'Rp 6.500',
+                    'tier_4' => 'Rp 9.000',
+                ],
+                [
+                    'no' => '2',
+                    'kelompok_key' => 'kelompok_2',
+                    'kelompok' => 'Kelompok II',
+                    'subkelompok' => null,
+                    'kode' => '2.D',
+                    'kategori' => 'D. Rumah Tangga IV',
+                    'tier_1' => 'Rp 4.200',
+                    'tier_2' => 'Rp 5.000',
+                    'tier_3' => 'Rp 7.000',
+                    'tier_4' => 'Rp 9.200',
+                ],
+                [
+                    'no' => '3',
+                    'kelompok_key' => 'kelompok_3',
+                    'kelompok' => 'Kelompok III',
+                    'subkelompok' => null,
+                    'kode' => '3.A',
+                    'kategori' => 'A. Perguruan Tinggi Negeri / Swasta',
+                    'tier_1' => 'Rp 4.300',
+                    'tier_2' => 'Rp 5.800',
+                    'tier_3' => 'Rp 7.900',
+                    'tier_4' => 'Rp 10.300',
+                ],
+                [
+                    'no' => '3',
+                    'kelompok_key' => 'kelompok_3',
+                    'kelompok' => 'Kelompok III',
+                    'subkelompok' => null,
+                    'kode' => '3.B',
+                    'kategori' => 'B. Pemerintahan / Hankam / TNI / Polri / Asing / Parpol',
+                    'tier_1' => 'Rp 4.500',
+                    'tier_2' => 'Rp 6.000',
+                    'tier_3' => 'Rp 8.200',
+                    'tier_4' => 'Rp 10.600',
+                ],
+                [
+                    'no' => '3',
+                    'kelompok_key' => 'kelompok_3',
+                    'kelompok' => 'Kelompok III',
+                    'subkelompok' => null,
+                    'kode' => '3.C',
+                    'kategori' => 'C. Rumah Sakit Swasta / Klinik',
+                    'tier_1' => 'Rp 5.800',
+                    'tier_2' => 'Rp 7.600',
+                    'tier_3' => 'Rp 10.200',
+                    'tier_4' => 'Rp 13.600',
+                ],
+                [
+                    'no' => '3',
+                    'kelompok_key' => 'kelompok_3',
+                    'kelompok' => 'Kelompok III',
+                    'subkelompok' => null,
+                    'kode' => '3.D',
+                    'kategori' => 'D. Niaga Kecil',
+                    'tier_1' => 'Rp 6.000',
+                    'tier_2' => 'Rp 7.900',
+                    'tier_3' => 'Rp 10.300',
+                    'tier_4' => 'Rp 13.800',
+                ],
+                [
+                    'no' => '3',
+                    'kelompok_key' => 'kelompok_3',
+                    'kelompok' => 'Kelompok III',
+                    'subkelompok' => null,
+                    'kode' => '3.E',
+                    'kategori' => 'E. Niaga Menengah',
+                    'tier_1' => 'Rp 6.200',
+                    'tier_2' => 'Rp 8.000',
+                    'tier_3' => 'Rp 10.500',
+                    'tier_4' => 'Rp 14.300',
+                ],
+                [
+                    'no' => '3',
+                    'kelompok_key' => 'kelompok_3',
+                    'kelompok' => 'Kelompok III',
+                    'subkelompok' => null,
+                    'kode' => '3.F',
+                    'kategori' => 'F. Niaga Besar',
+                    'tier_1' => 'Rp 10.300',
+                    'tier_2' => 'Rp 10.300',
+                    'tier_3' => 'Rp 12.900',
+                    'tier_4' => 'Rp 16.500',
+                ],
+                [
+                    'no' => '4',
+                    'kelompok_key' => 'kelompok_khusus',
+                    'kelompok' => 'Kelompok Khusus',
+                    'subkelompok' => null,
+                    'kode' => '4.A',
+                    'kategori' => 'A. Industri',
+                    'tier_1' => 'Rp 13.000',
+                    'tier_2' => 'Rp 13.000',
+                    'tier_3' => 'Rp 15.700',
+                    'tier_4' => 'Rp 20.000',
+                ],
+                [
+                    'no' => '4',
+                    'kelompok_key' => 'kelompok_khusus',
+                    'kelompok' => 'Kelompok Khusus',
+                    'subkelompok' => null,
+                    'kode' => '4.B',
+                    'kategori' => 'B. Pelabuhan Darat, Laut, Udara, Sungai',
+                    'tier_1' => 'Rp 15.700',
+                    'tier_2' => 'Rp 15.700',
+                    'tier_3' => 'Rp 15.700',
+                    'tier_4' => 'Rp 21.500',
+                ],
+                [
+                    'no' => '4',
+                    'kelompok_key' => 'kelompok_khusus',
+                    'kelompok' => 'Kelompok Khusus',
+                    'subkelompok' => null,
+                    'kode' => '4.C',
+                    'kategori' => 'C. Non Komersil (Domestik)',
+                    'tier_1' => 'Rp 4.000',
+                    'tier_2' => 'Rp 4.600',
+                    'tier_3' => 'Rp 6.500',
+                    'tier_4' => 'Rp 9.000',
+                ],
+                [
+                    'no' => '4',
+                    'kelompok_key' => 'kelompok_khusus',
+                    'kelompok' => 'Kelompok Khusus',
+                    'subkelompok' => null,
+                    'kode' => '4.D',
+                    'kategori' => 'D. Komersil',
+                    'tier_1' => 'Rp 6.000',
+                    'tier_2' => 'Rp 7.000',
+                    'tier_3' => 'Rp 10.300',
+                    'tier_4' => 'Rp 13.800',
+                ],
+            ],
+            'beban_tetap' => [
+                [
+                    'no' => '1',
+                    'kelompok_key' => 'kelompok_1',
+                    'kelompok' => 'Kelompok I',
+                    'biaya' => 'Rp 17.000',
+                ],
+                [
+                    'no' => '2',
+                    'kelompok_key' => 'kelompok_2',
+                    'kelompok' => 'Kelompok II',
+                    'biaya' => 'Rp 20.000',
+                ],
+                [
+                    'no' => '3',
+                    'kelompok_key' => 'kelompok_3',
+                    'kelompok' => 'Kelompok III',
+                    'biaya' => 'Rp 27.000',
+                ],
+                [
+                    'no' => '4',
+                    'kelompok_key' => 'kelompok_khusus',
+                    'kelompok' => 'Kelompok Khusus',
+                    'biaya' => 'Rp 27.000',
+                ],
+            ],
+            'biaya_administrasi' => [
+                [
+                    'no' => '1',
+                    'grup' => null,
+                    'uraian' => 'Sticker barcode',
+                    'biaya' => 'Rp 10.000',
+                ],
+                [
+                    'no' => '2',
+                    'grup' => null,
+                    'uraian' => 'Plat Nomor Pelanggan',
+                    'biaya' => 'Rp 12.000',
+                ],
+                [
+                    'no' => '3',
+                    'grup' => null,
+                    'uraian' => 'Biaya Upah Angkut Bahan',
+                    'biaya' => 'Rp 50.000',
+                ],
+                [
+                    'no' => '4',
+                    'grup' => null,
+                    'uraian' => 'Biaya Pembuatan Rencana Pemasangan (Opname)',
+                    'biaya' => 'Rp 80.000',
+                ],
+                [
+                    'no' => '5',
+                    'grup' => null,
+                    'uraian' => 'Biaya Segel Meter (Hanya 1 kali persambungan)',
+                    'biaya' => 'Rp 15.000',
+                ],
+                [
+                    'no' => '6',
+                    'grup' => null,
+                    'uraian' => 'Biaya Balik Nama',
+                    'biaya' => 'Rp 150.000',
+                ],
+                [
+                    'no' => '7',
+                    'grup' => null,
+                    'uraian' => 'Biaya Penyambungan Kembali',
+                    'biaya' => 'Rp 300.000',
+                ],
+                [
+                    'no' => '8',
+                    'grup' => null,
+                    'uraian' => 'Biaya Terameter Air Atas Permintaan Sendiri Konsumen',
+                    'biaya' => 'Rp 20.000',
+                ],
+                [
+                    'no' => '9',
+                    'grup' => 'Biaya Pendaftaran',
+                    'uraian' => 'I. Kelompok I',
+                    'biaya' => 'Rp 15.000',
+                ],
+                [
+                    'no' => '9',
+                    'grup' => 'Biaya Pendaftaran',
+                    'uraian' => 'II. Kelompok II',
+                    'biaya' => 'Rp 25.000',
+                ],
+                [
+                    'no' => '9',
+                    'grup' => 'Biaya Pendaftaran',
+                    'uraian' => 'III. Kelompok III',
+                    'biaya' => 'Rp 45.000',
+                ],
+                [
+                    'no' => '9',
+                    'grup' => 'Biaya Pendaftaran',
+                    'uraian' => 'IV. Kelompok Khusus',
+                    'biaya' => 'Rp 55.000',
+                ],
+            ],
+            'denda_keterlambatan' => [
+                [
+                    'no' => '1',
+                    'kelompok' => 'Kelompok I',
+                    'kategori' => 'A. Sosial Umum',
+                    'denda_1_bulan' => 'Rp 10.000',
+                    'denda_2_bulan' => 'Rp 15.000',
+                ],
+                [
+                    'no' => '1',
+                    'kelompok' => 'Kelompok I',
+                    'kategori' => 'B. Sosial Khusus',
+                    'denda_1_bulan' => 'Rp 10.000',
+                    'denda_2_bulan' => 'Rp 15.000',
+                ],
+                [
+                    'no' => '2',
+                    'kelompok' => 'Kelompok II',
+                    'kategori' => 'A. Rumah Tangga I',
+                    'denda_1_bulan' => 'Rp 15.000',
+                    'denda_2_bulan' => 'Rp 20.000',
+                ],
+                [
+                    'no' => '2',
+                    'kelompok' => 'Kelompok II',
+                    'kategori' => 'B. Rumah Tangga II',
+                    'denda_1_bulan' => 'Rp 15.000',
+                    'denda_2_bulan' => 'Rp 20.000',
+                ],
+                [
+                    'no' => '2',
+                    'kelompok' => 'Kelompok II',
+                    'kategori' => 'C. Rumah Tangga III',
+                    'denda_1_bulan' => 'Rp 20.000',
+                    'denda_2_bulan' => 'Rp 25.000',
+                ],
+                [
+                    'no' => '2',
+                    'kelompok' => 'Kelompok II',
+                    'kategori' => 'D. Rumah Tangga IV',
+                    'denda_1_bulan' => 'Rp 20.000',
+                    'denda_2_bulan' => 'Rp 25.000',
+                ],
+                [
+                    'no' => '3',
+                    'kelompok' => 'Kelompok III',
+                    'kategori' => 'A. Perguruan Tinggi Negeri / Swasta',
+                    'denda_1_bulan' => 'Rp 25.000',
+                    'denda_2_bulan' => 'Rp 30.000',
+                ],
+                [
+                    'no' => '3',
+                    'kelompok' => 'Kelompok III',
+                    'kategori' => 'B. Pemerintahan / Hankam / TNI / Polri / Asing / Parpol',
+                    'denda_1_bulan' => 'Rp 25.000',
+                    'denda_2_bulan' => 'Rp 30.000',
+                ],
+                [
+                    'no' => '3',
+                    'kelompok' => 'Kelompok III',
+                    'kategori' => 'C. Rumah Sakit Swasta / Klinik',
+                    'denda_1_bulan' => 'Rp 30.000',
+                    'denda_2_bulan' => 'Rp 35.000',
+                ],
+                [
+                    'no' => '3',
+                    'kelompok' => 'Kelompok III',
+                    'kategori' => 'D. Niaga Kecil',
+                    'denda_1_bulan' => 'Rp 30.000',
+                    'denda_2_bulan' => 'Rp 35.000',
+                ],
+                [
+                    'no' => '3',
+                    'kelompok' => 'Kelompok III',
+                    'kategori' => 'E. Niaga Menengah',
+                    'denda_1_bulan' => 'Rp 35.000',
+                    'denda_2_bulan' => 'Rp 40.000',
+                ],
+                [
+                    'no' => '3',
+                    'kelompok' => 'Kelompok III',
+                    'kategori' => 'F. Niaga Besar',
+                    'denda_1_bulan' => 'Rp 35.000',
+                    'denda_2_bulan' => 'Rp 40.000',
+                ],
+                [
+                    'no' => '4',
+                    'kelompok' => 'Kelompok Khusus',
+                    'kategori' => 'A. Industri',
+                    'denda_1_bulan' => 'Rp 50.000',
+                    'denda_2_bulan' => 'Rp 60.000',
+                ],
+                [
+                    'no' => '4',
+                    'kelompok' => 'Kelompok Khusus',
+                    'kategori' => 'B. Pelabuhan Darat, Laut, Udara, Sungai',
+                    'denda_1_bulan' => 'Rp 60.000',
+                    'denda_2_bulan' => 'Rp 70.000',
+                ],
+                [
+                    'no' => '4',
+                    'kelompok' => 'Kelompok Khusus',
+                    'kategori' => 'C. Non Komersil (Domestik)',
+                    'denda_1_bulan' => 'Rp 20.000',
+                    'denda_2_bulan' => 'Rp 25.000',
+                ],
+                [
+                    'no' => '4',
+                    'kelompok' => 'Kelompok Khusus',
+                    'kategori' => 'D. Komersil',
+                    'denda_1_bulan' => 'Rp 30.000',
+                    'denda_2_bulan' => 'Rp 35.000',
                 ],
             ],
             'jadwal_pengaliran' => [
@@ -365,21 +827,21 @@ class LandingContentDefaults
         return [
             'saluran' => [
                 'call_center' => [
-                    'value' => '(0771) 21540',
+                    'value' => '(0771) 21574',
                     'keterangan' => 'Layanan pengaduan kebocoran pipa induk dan gangguan distribusi darurat.',
                 ],
                 'whatsapp' => [
-                    'value' => '+62 811-700-8320',
-                    'keterangan' => 'Kirim foto angka meteran atau titik lokasi gangguan pipa untuk tindak lanjut cepat.',
+                    'value' => '+62 812-7018-2886',
+                    'keterangan' => 'Kirim foto angka meteran atau titik lokasi gangguan pipa melalui WhatsApp resmi 24 jam.',
                 ],
                 'email' => [
-                    'value' => 'layanan@tirtakepri.co.id',
+                    'value' => 'perumda@tirtakepri.co.id',
                     'keterangan' => 'Korespondensi resmi instansi, permohonan data, dan layanan administrasi pelanggan.',
                 ],
             ],
             'kantor_pusat' => [
-                'image' => 'https://lh3.googleusercontent.com/aida/ALJJyrC0D1aKhxgktSLc7wivWOLBcZggeUoaM0wkpCpa_E_nG2_nbCQQEFJ9gqm8MFjS793EkYxPnOIpXCECDwmkjXcv1ttqaouMRMzsvYbBD2CimHhXR-TFvu0RN9-NXI7hZdsqsiOsnJ-BXKoeQp1E8s-MtAVLK9I4ZRgajkXrwVvAOtTkgk5AN1bHiWcDFnW02mpRbKNVyJ8Csnlh5oWb2NYZfzkCSf_4yDet06ICSVK9XCb3SJkHwB99EbX1jYo',
-                'alamat' => 'Jl. Basuki Rahmat No. 12, Tanjungpinang, Kepulauan Riau 29124',
+                'image' => '/images/kantor.png',
+                'alamat' => 'Jl. MT Haryono No. 87, Tanjungpinang, Kepulauan Riau 29122',
                 'senin_kamis' => '08.00 – 16.00 WIB',
                 'jumat' => '08.00 – 16.30 WIB',
                 'urc' => 'Siaga 24 Jam',
@@ -395,21 +857,21 @@ class LandingContentDefaults
                     'label' => 'Wilayah Tanjungpinang',
                     'color' => 'text-light-primary',
                     'nama' => 'Kantor Pusat & Loket Utama',
-                    'alamat' => 'Jl. Basuki Rahmat No. 12, Bukit Bestari, Kota Tanjungpinang.',
+                    'alamat' => 'Jl. MT Haryono No. 87, Tanjungpinang, Kepulauan Riau 29122.',
                 ],
                 [
                     'wilayah' => 'Bintan Timur',
                     'label' => 'Wilayah Bintan Timur',
                     'color' => 'text-light-secondary',
                     'nama' => 'Kantor Cabang Kijang',
-                    'alamat' => 'Jl. Barek Motor No. 45, Kijang Kota, Kabupaten Bintan.',
+                    'alamat' => 'Jl. Kolong Enam, Kijang, Kabupaten Bintan.',
                 ],
                 [
                     'wilayah' => 'Bintan Utara',
                     'label' => 'Wilayah Bintan Utara',
                     'color' => 'text-light-secondary',
                     'nama' => 'Kantor Cabang Tanjung Uban',
-                    'alamat' => 'Jl. Hang Tuah No. 18, Tanjung Uban, Kabupaten Bintan.',
+                    'alamat' => 'Jl. Bhakti Praja Nomor 69, Tanjung Uban, Kabupaten Bintan.',
                 ],
             ],
         ];
@@ -423,15 +885,15 @@ class LandingContentDefaults
     public static function berita(): array
     {
         return [
-            'judul' => 'Optimalisasi Cadangan Air Baku Waduk Tadah Hujan Hadapi Musim Kemarau 2027',
-            'permalink' => 'optimalisasi-cadangan-air-baku-waduk-tadah-hujan',
-            'isi' => "TANJUNGPINANG — Perusahaan Umum Daerah (Perumda) Air Minum Tirta Kepri terus memperkuat langkah antisipasi menghadapi musim kemarau 2027 dengan melakukan optimalisasi cadangan air baku pada Waduk Tadah Hujan Sei Pulai dan Waduk Sei Gesek.\n\nKegiatan pemeliharaan meliputi pengerukan sedimen di area pintu masuk air baku, pemeriksaan katup pengatur debit, serta pembersihan daerah tangkapan air bersama masyarakat sekitar.\n\nDirektur Utama Perumda Air Minum Tirta Kepri, Ir. Ahmad Fauzi, M.T., menyampaikan bahwa saat ini tinggi muka air waduk berada pada level aman (+14,2 meter) dengan total kapasitas tampung mencapai 12,8 juta meter kubik.\n\nSelain menjaga keandalan waduk, tim teknis juga mengimbau seluruh pelanggan untuk menggunakan air secara bijak serta melaporkan apabila menemukan kebocoran pipa distribusi melalui Call Center 24 Jam di (0771) 21540.",
-            'ringkasan' => 'Perumda Air Minum Tirta Kepri memperkuat pemeliharaan pintu air serta pengerukan sedimen di Waduk Sei Pulai dan Waduk Sei Gesek guna memastikan kapasitas tampung tetap optimal sepanjang tahun.',
+            'judul' => 'Percepatan Perbaikan Waduk Sei Jago Demi Ketahanan Air Bintan Utara',
+            'permalink' => 'percepatan-perbaikan-waduk-sei-jago-demi-ketahanan-air-bintan-utara',
+            'isi' => "Batam, 03 Februari 2026 — Pemerintah Provinsi Kepulauan Riau melakukan audiensi strategis bersama BWS Sumatera IV Batam guna membahas revitalisasi aset Waduk Sei Jago kepada Kementerian Pekerjaan Umum.\n\nDirektur Perumda Air Minum Tirta Kepri, Ir. Abdul Kholik F, MM, menyatakan dukungan penuh agar ketahanan air baku dan kontinuitas distribusi di Bintan Utara kembali optimal.",
+            'ringkasan' => 'Pemerintah Provinsi Kepulauan Riau melakukan audiensi strategis bersama BWS Sumatera IV Batam guna membahas revitalisasi aset Waduk Sei Jago untuk memperkuat ketahanan air baku di Bintan Utara.',
             'status_artikel' => 'Terbit',
-            'tanggal_publikasi' => '14 Desember 2026, 09:00 WIB',
+            'tanggal_publikasi' => '04 Feb 2026',
             'penulis' => 'Admin Humas',
             'kategori' => ['Berita Utama (Featured)', 'Berita Perusahaan'],
-            'featured_image' => 'https://lh3.googleusercontent.com/aida/ALJJyrD3Q28V5yrIm3Wjdj02-UxnfiWfzwXihBEk2IPB5riL9TozWNO4cA-m8ddE8VoiXFKyE1Ajc3e3fRL5Y80wN4QzfmmyemoZjLRyeB_0QJmwq9U3-wZowQKqtH7mPd25c2lt6AZrrS4d2eYLACcS-i4Mw2uepVWCN-fMT1D4-4weGHEVQMCBc6zFoT-lEKf2Q9mw86oG3SMkGqGmLKoipZYRbW3VnI55OJFtR55lf_iQrw6Q4VKT04cB4mQ',
+            'featured_image' => '/images/berita/percepatan-perbaikan-waduk-sei-jago-demi-ketahanan-air-bintan-utara.jpg',
         ];
     }
 
@@ -444,10 +906,10 @@ class LandingContentDefaults
     {
         return [
             'header' => [
-                'logo' => 'https://lh3.googleusercontent.com/aida/ALJJyrC2gVtzOAJbXgSdwxAvJk_213v0Ej_UTSKXAeTM7tZxPvzmUJPyJDzo02n0HAcii9S4j74SpZ7thmkgKVGJdC4vgCF5KPVjhnMa-UYRmSHgPSpJ9O8UqzWSwvqaToT4UzW1aCagg64v4Zi6XDF_Mqk-gf9EVnnX2GJoyyMJNxjl_QNgKyiIaIajWCr27bhsp2_DikdHb3XhEYB7XhQzB2U-nTRY56C2wXBRWQqwzJuQUTzyTP97-gMNdVE',
+                'logo' => '/images/logo.png',
                 'nama_instansi' => 'Perumda Air Minum',
                 'subjudul_brand' => 'Tirta Kepri',
-                'top_bar_kiri' => 'Call Center: (0771) 21540',
+                'top_bar_kiri' => 'Call Center: (0771) 21574',
                 'top_bar_kanan' => 'Layanan Kantor: Senin–Jumat, 08.00–16.00 WIB',
                 'cta_label' => 'Cek Tagihan',
             ],
@@ -461,9 +923,9 @@ class LandingContentDefaults
             'footer' => [
                 'deskripsi' => 'Perusahaan Umum Daerah Air Minum Tirta Kepri. Melayani kebutuhan air minum bersih dan sehat bagi masyarakat Kepulauan Riau.',
                 'kantor' => [
-                    'alamat' => 'Jl. Basuki Rahmat No. 12, Tanjungpinang, Kepulauan Riau',
-                    'telepon' => '(0771) 21540',
-                    'peta_url' => 'https://maps.google.com/?q=Tirta+Kepri+Tanjungpinang',
+                    'alamat' => 'Jl. MT Haryono No. 87, Tanjungpinang, Kepulauan Riau 29122',
+                    'telepon' => '(0771) 21574',
+                    'peta_url' => 'https://maps.google.com/?q=Jl.+MT+Haryono+No.+87,+Tanjungpinang,+Kepulauan+Riau+29122',
                 ],
                 'navigasi' => [
                     ['label' => 'Beranda', 'tautan' => 'Halaman Beranda'],
@@ -525,12 +987,39 @@ class LandingContentDefaults
 
         $merged = array_replace_recursive($defaults, $stored);
 
+        if ($slug === 'beranda' && isset($merged['waduk']['items']) && is_array($merged['waduk']['items'])) {
+            foreach ($merged['waduk']['items'] as $idx => $wadukItem) {
+                if (isset($wadukItem['tinggi_muka_air'])) {
+                    $merged['waduk']['items'][$idx]['tinggi_muka_air'] = self::formatTmaDisplay($wadukItem['tinggi_muka_air']);
+                }
+            }
+        }
+
         if ($slug === 'berita' && isset($stored['kategori']) && is_array($stored['kategori'])) {
             $merged['kategori'] = array_values($stored['kategori']);
         }
 
         if ($slug === 'profil') {
             unset($merged['direksi']['divisi']);
+            if (! isset($stored['visi_misi']['misi']) || ! is_array($stored['visi_misi']['misi']) || count($stored['visi_misi']['misi']) !== count($defaults['visi_misi']['misi'])) {
+                $merged['visi_misi']['misi'] = $defaults['visi_misi']['misi'];
+            } else {
+                $merged['visi_misi']['misi'] = array_values($stored['visi_misi']['misi']);
+            }
+        }
+
+        if ($slug === 'info-pelanggan') {
+            if (! isset($stored['kanal_pembayaran']) || ! is_array($stored['kanal_pembayaran']) || count($stored['kanal_pembayaran']) !== count($defaults['kanal_pembayaran'])) {
+                $merged['kanal_pembayaran'] = $defaults['kanal_pembayaran'];
+            }
+            if (! isset($stored['pembayaran_online']) || ! is_array($stored['pembayaran_online']) || count($stored['pembayaran_online']) !== count($defaults['pembayaran_online'])) {
+                $merged['pembayaran_online'] = $defaults['pembayaran_online'];
+            } else {
+                $merged['pembayaran_online'] = array_values($stored['pembayaran_online']);
+            }
+            if (! isset($stored['tarif']) || ! is_array($stored['tarif']) || count($stored['tarif']) !== count($defaults['tarif']) || ! array_key_exists('tier_4', $stored['tarif'][0] ?? [])) {
+                $merged['tarif'] = $defaults['tarif'];
+            }
         }
 
         return $merged;
@@ -545,5 +1034,34 @@ class LandingContentDefaults
     public static function mergeWithDefaults(?array $stored): array
     {
         return self::mergeForSlug('beranda', $stored);
+    }
+
+    /**
+     * Format water level display without '+' prefix for non-negative values, keeping '-' when negative.
+     */
+    public static function formatTmaDisplay(mixed $value): string
+    {
+        if (is_int($value) || is_float($value)) {
+            $num = (float) $value;
+            $prefix = $num < 0 ? '-' : '';
+
+            return $prefix.number_format(abs($num), 2, '.', '').' m';
+        }
+
+        $trimmed = trim((string) $value);
+        if ($trimmed === '') {
+            return '';
+        }
+
+        if (preg_match('/^([+-]?)\s*(\d+(?:[.,]\d+)?)\s*(?:m)?$/i', $trimmed, $matches) === 1) {
+            $num = (float) ($matches[1].str_replace(',', '.', $matches[2]));
+            $prefix = $num < 0 ? '-' : '';
+
+            return $prefix.number_format(abs($num), 2, '.', '').' m';
+        }
+
+        $withoutPlus = str_starts_with($trimmed, '+') ? ltrim(substr($trimmed, 1)) : $trimmed;
+
+        return str_replace(',', '.', $withoutPlus);
     }
 }

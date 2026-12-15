@@ -80,11 +80,11 @@ class AdminProfilTest extends TestCase
         $payload['infrastruktur']['units'][2] = 'Cabang Kijang Baru';
         $payload['infrastruktur']['wilayah_layanan'] = 'Tanjungpinang, Bintan Timur, dan Bintan Utara';
 
-        $sampleImage = file_get_contents(public_path('images/waduk-sei-pulai.jpg'));
+        $sampleImage = file_get_contents(public_path('images/Kolong Enam.png'));
         $this->assertNotFalse($sampleImage);
 
-        $payload['identitas_image'] = UploadedFile::fake()->createWithContent('kantor.jpg', $sampleImage);
-        $payload['direksi_image'] = UploadedFile::fake()->createWithContent('direktur.jpg', $sampleImage);
+        $payload['identitas_image'] = UploadedFile::fake()->createWithContent('kantor.png', $sampleImage);
+        $payload['direksi_image'] = UploadedFile::fake()->createWithContent('direktur.png', $sampleImage);
 
         $response = $this->actingAs($admin)->put(route('admin.profil.update'), $payload);
 

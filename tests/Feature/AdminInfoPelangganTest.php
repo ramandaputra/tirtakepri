@@ -30,7 +30,9 @@ class AdminInfoPelangganTest extends TestCase
             ->assertViewIs('admin.edit-info-pelanggan')
             ->assertSee('Edit Halaman Info Pelanggan')
             ->assertSee('Desember 2026')
-            ->assertSee('Rp 1.850')
+            ->assertSee('Rp 2.000')
+            ->assertSee('Rp 17.000')
+            ->assertSee('Sticker barcode')
             ->assertSee('Tanjungpinang Timur')
             ->assertSee(route('admin.beranda.edit'), false)
             ->assertSee(route('admin.profil.edit'), false)
@@ -43,7 +45,7 @@ class AdminInfoPelangganTest extends TestCase
         $admin = User::factory()->create();
         $payload = $this->basePayload('draft');
         $payload['cek_tagihan']['periode'] = 'Januari 2027';
-        $payload['tarif'][0]['tier_1'] = 'Rp 2.000';
+        $payload['tarif'][0]['tier_1'] = 'Rp 2.150';
 
         $response = $this->actingAs($admin)->put(route('admin.info-pelanggan.update'), $payload);
 
@@ -53,14 +55,15 @@ class AdminInfoPelangganTest extends TestCase
         $this->actingAs($admin)->get(route('admin.info-pelanggan.edit'))
             ->assertOk()
             ->assertSee('Januari 2027')
-            ->assertSee('Rp 2.000')
+            ->assertSee('Rp 2.150')
             ->assertSee('Draf Tersimpan');
 
         $this->get(route('info-pelanggan'))
             ->assertOk()
             ->assertSee('Desember 2026')
-            ->assertSee('Rp 1.850')
-            ->assertDontSee('Januari 2027');
+            ->assertSee('Rp 2.000')
+            ->assertDontSee('Januari 2027')
+            ->assertDontSee('Rp 2.150');
     }
 
     public function test_admin_can_publish_updates_to_public_info_pelanggan(): void
@@ -70,8 +73,12 @@ class AdminInfoPelangganTest extends TestCase
         $payload['cek_tagihan']['periode'] = 'Februari 2027';
         $payload['cek_tagihan']['batas_bayar'] = 'Tanggal 1 – 25 setiap bulan';
         $payload['cek_tagihan']['contoh_id'] = '0208-009911';
-        $payload['kanal_pembayaran'][1] = 'QRIS Dinamis dan Dompet Digital Mitra Resmi Tirta Kepri';
-        $payload['tarif'][1]['tier_2'] = 'Rp 3.850';
+        $payload['kanal_pembayaran'][3] = 'Loket POSPay Kantor Pos Indonesia';
+        $payload['pembayaran_online'][0] = 'Shopee & ShopeePay';
+        $payload['tarif'][5]['tier_4'] = 'Rp 8.500';
+        $payload['beban_tetap'][1]['biaya'] = 'Rp 22.000';
+        $payload['biaya_administrasi'][0]['biaya'] = 'Rp 11.000';
+        $payload['denda_keterlambatan'][0]['denda_1_bulan'] = 'Rp 12.000';
         $payload['jadwal_pengaliran'][0]['status'] = 'Bergilir';
         $payload['jadwal_pengaliran'][0]['keterangan'] = 'Pengaliran bergilir zona Timur setiap pukul 06.00 – 18.00 WIB.';
         $payload['pasang_baru'][3] = 'Instalasi meter air diselesaikan maksimal 5 hari kerja setelah pembayaran.';
@@ -86,8 +93,12 @@ class AdminInfoPelangganTest extends TestCase
             ->assertSee('Februari 2027')
             ->assertSee('Tanggal 1 – 25 setiap bulan')
             ->assertSee('0208-009911')
-            ->assertSee('QRIS Dinamis dan Dompet Digital Mitra Resmi Tirta Kepri')
-            ->assertSee('Rp 3.850')
+            ->assertSee('Loket POSPay Kantor Pos Indonesia')
+            ->assertSee('Shopee &amp; ShopeePay', false)
+            ->assertSee('Rp 8.500')
+            ->assertSee('Rp 22.000')
+            ->assertSee('Rp 11.000')
+            ->assertSee('Rp 12.000')
             ->assertSee('Bergilir')
             ->assertSee('Pengaliran bergilir zona Timur setiap pukul 06.00 – 18.00 WIB.')
             ->assertSee('Instalasi meter air diselesaikan maksimal 5 hari kerja setelah pembayaran.');
@@ -98,7 +109,12 @@ class AdminInfoPelangganTest extends TestCase
         $admin = User::factory()->create();
         $payload = $this->basePayload('publish');
         $payload['cek_tagihan']['periode'] = '';
+        $payload['pembayaran_online'][0] = '';
         $payload['tarif'][0]['tier_1'] = '';
+        $payload['tarif'][0]['tier_4'] = '';
+        $payload['beban_tetap'][0]['biaya'] = '';
+        $payload['biaya_administrasi'][0]['biaya'] = '';
+        $payload['denda_keterlambatan'][0]['denda_1_bulan'] = '';
         $payload['jadwal_pengaliran'][0]['status'] = 'StatusTidakValid';
 
         $response = $this->actingAs($admin)
@@ -108,7 +124,12 @@ class AdminInfoPelangganTest extends TestCase
         $response->assertRedirect(route('admin.info-pelanggan.edit'));
         $response->assertSessionHasErrors([
             'cek_tagihan.periode',
+            'pembayaran_online.0',
             'tarif.0.tier_1',
+            'tarif.0.tier_4',
+            'beban_tetap.0.biaya',
+            'biaya_administrasi.0.biaya',
+            'denda_keterlambatan.0.denda_1_bulan',
             'jadwal_pengaliran.0.status',
         ]);
     }
@@ -129,13 +150,34 @@ class AdminInfoPelangganTest extends TestCase
                 fn (array $kanal): string => $kanal['detail'],
                 $defaults['kanal_pembayaran'],
             ),
+            'pembayaran_online' => $defaults['pembayaran_online'],
             'tarif' => array_map(
                 fn (array $row): array => [
                     'tier_1' => $row['tier_1'],
                     'tier_2' => $row['tier_2'],
                     'tier_3' => $row['tier_3'],
+                    'tier_4' => $row['tier_4'],
                 ],
                 $defaults['tarif'],
+            ),
+            'beban_tetap' => array_map(
+                fn (array $item): array => [
+                    'biaya' => $item['biaya'],
+                ],
+                $defaults['beban_tetap'],
+            ),
+            'biaya_administrasi' => array_map(
+                fn (array $item): array => [
+                    'biaya' => $item['biaya'],
+                ],
+                $defaults['biaya_administrasi'],
+            ),
+            'denda_keterlambatan' => array_map(
+                fn (array $item): array => [
+                    'denda_1_bulan' => $item['denda_1_bulan'],
+                    'denda_2_bulan' => $item['denda_2_bulan'],
+                ],
+                $defaults['denda_keterlambatan'],
             ),
             'jadwal_pengaliran' => array_map(
                 fn (array $item): array => [

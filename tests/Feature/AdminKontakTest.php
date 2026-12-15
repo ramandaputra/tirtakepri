@@ -31,9 +31,9 @@ class AdminKontakTest extends TestCase
         $response->assertOk()
             ->assertViewIs('admin.edit-kontak')
             ->assertSee('Edit Halaman Kontak')
-            ->assertSee('(0771) 21540')
-            ->assertSee('+62 811-700-8320')
-            ->assertSee('layanan@tirtakepri.co.id')
+            ->assertSee('(0771) 21574')
+            ->assertSee('+62 812-7018-2886')
+            ->assertSee('perumda@tirtakepri.co.id')
             ->assertSee('Kantor Cabang Kijang')
             ->assertSee(route('admin.beranda.edit'), false)
             ->assertSee(route('admin.profil.edit'), false)
@@ -62,7 +62,7 @@ class AdminKontakTest extends TestCase
 
         $this->get(route('kontak'))
             ->assertOk()
-            ->assertSee('(0771) 21540')
+            ->assertSee('(0771) 21574')
             ->assertSee('Kirim Pesan atau Laporan Gangguan')
             ->assertDontSee('(0771) 29999');
     }
@@ -83,9 +83,9 @@ class AdminKontakTest extends TestCase
         $payload['formulir']['pesan_konfirmasi'] = 'Laporan Anda telah tercatat di sistem pengaduan.';
         $payload['cabang'][1]['nama'] = 'Kantor Cabang Bintan Timur Baru';
 
-        $sampleImage = file_get_contents(public_path('images/waduk-sei-pulai.jpg'));
+        $sampleImage = file_get_contents(public_path('images/Kolong Enam.png'));
         $this->assertNotFalse($sampleImage);
-        $payload['kantor_image'] = UploadedFile::fake()->createWithContent('kantor-kontak.jpg', $sampleImage);
+        $payload['kantor_image'] = UploadedFile::fake()->createWithContent('kantor-kontak.png', $sampleImage);
 
         $response = $this->actingAs($admin)->put(route('admin.kontak.update'), $payload);
 

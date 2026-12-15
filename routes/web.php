@@ -9,15 +9,19 @@ use App\Http\Controllers\Admin\PesanMasukController;
 use App\Http\Controllers\Admin\ProfilController as AdminProfilController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\CekTagihanController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\InfoPelangganController;
 use App\Http\Controllers\KontakController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\TmaController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingController::class)->name('home');
+
+Route::get('/tma-terkini', TmaController::class)->name('tma.latest');
 
 Route::get('/profil', ProfilController::class)->name('profil');
 
@@ -25,11 +29,13 @@ Route::get('/info-pelanggan', InfoPelangganController::class)->name('info-pelang
 
 Route::get('/berita', [BeritaController::class, 'index'])->name('berita');
 
-Route::get('/berita/optimalisasi-cadangan-air-baku-waduk-tadah-hujan', [BeritaController::class, 'showDefault'])->name('berita.detail');
+Route::get('/berita/percepatan-perbaikan-waduk-sei-jago-demi-ketahanan-air-bintan-utara', [BeritaController::class, 'showDefault'])->name('berita.detail');
 
 Route::get('/berita/{slug}', [BeritaController::class, 'show'])->name('berita.show');
 
 Route::get('/kontak', KontakController::class)->name('kontak');
+
+Route::post('/cek-tagihan', CekTagihanController::class)->name('cek-tagihan.lookup');
 
 Route::post('/pesan-kontak', [ContactMessageController::class, 'store'])->name('contact-messages.store');
 

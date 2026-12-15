@@ -77,7 +77,7 @@
             </div>
 
             <div class="flex flex-col gap-2">
-                <span class="font-body text-label-lg text-light-on-surface">Poin Misi Perusahaan (4 Poin)</span>
+                <span class="font-body text-label-lg text-light-on-surface">Poin Misi Perusahaan ({{ count($visiMisi['misi']) }} Poin)</span>
                 @foreach ($visiMisi['misi'] as $index => $misiItem)
                     <input id="misi-poin-{{ $index + 1 }}" type="text" name="visi_misi[misi][{{ $index }}]" aria-label="Misi {{ $index + 1 }}" required value="{{ old("visi_misi.misi.{$index}", $misiItem) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                 @endforeach

@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Admin CMS — Perumda Air Minum Tirta Kepri</title>
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="/images/favicon.png">
+    <link rel="apple-touch-icon" href="/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
@@ -24,7 +27,7 @@
                 <!-- Brand Logo & Header -->
                 <div class="flex flex-col items-center text-center gap-3">
                     <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-2">
-                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1WB9tHiJ6z6Sqc7sSmQUNPM8hh5fSvcQmgBSkIJW_f6LLoIKHkcWrN8Mf-BxeHgd5uqT6cGYPQCIlKeK1NhnNsKaTqmU8ErsCdif6PA0L5jQOplKaID4AbBquRbTYylJDE3ACSLAtkTHz4VwOPXQYPuUOqGByh9yzY9kOrzwa7TNiNWe8l9LnkIse_l6TIdK18kG4-ykf3lDZlFtNFkZM3wOhsnjKxbn0jXLgIwOGN3wh9U6z1QNdfok" alt="Logo Perumda Air Minum Tirta Kepri" class="h-10 w-auto object-contain">
+                        <img src="/images/logo.png" alt="Logo Perumda Air Minum Tirta Kepri" class="h-12 w-auto object-contain">
                     </div>
                     <div class="flex flex-col gap-1">
                         <span class="font-body text-label-sm text-light-primary uppercase tracking-wider">Panel Admin CMS</span>

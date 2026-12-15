@@ -4,23 +4,73 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class BeritaController extends Controller
 {
     /**
      * Render the public Berita listing page with CMS-managed published articles.
      */
-    public function index(): View
+    public function index(Request $request): View
     {
+        $activeCategory = (string) $request->query('kategori', 'semua');
+        if (! in_array($activeCategory, ['semua', 'berita', 'pengumuman', 'layanan'], true)) {
+            $activeCategory = 'semua';
+        }
+
+        $searchQuery = trim((string) $request->query('q', ''));
+        $isDefaultView = $activeCategory === 'semua' && $searchQuery === '';
+
         $articles = Article::publishedList();
-        $featuredArticle = $articles->firstWhere('is_featured', true) ?? $articles->first();
-        $gridArticles = $featuredArticle
-            ? $articles->reject(fn (Article $item): bool => $item->slug === $featuredArticle->slug)->values()
-            : $articles;
+        $spotlight = $isDefaultView
+            ? ($articles->firstWhere('is_featured', true) ?? $articles->first())
+            : null;
+
+        $filtered = $articles->filter(function (Article $item) use ($activeCategory, $searchQuery, $spotlight): bool {
+            if ($spotlight && $item->slug === $spotlight->slug) {
+                return false;
+            }
+
+            if ($activeCategory !== 'semua' && $item->primary_category !== $activeCategory) {
+                return false;
+            }
+
+            if ($searchQuery !== '') {
+                $haystack = mb_strtolower($item->title.' '.$item->excerpt.' '.$item->body);
+                if (! str_contains($haystack, mb_strtolower($searchQuery))) {
+                    return false;
+                }
+            }
+
+            return true;
+        })->values();
+
+        $perPage = 9;
+        $totalFiltered = $filtered->count();
+        $maxPage = max(1, (int) ceil($totalFiltered / $perPage));
+        $currentPage = min($maxPage, max(1, (int) $request->query('page', 1)));
+
+        $gridArticles = new LengthAwarePaginator(
+            $filtered->forPage($currentPage, $perPage)->values(),
+            $totalFiltered,
+            $perPage,
+            $currentPage,
+            [
+                'path' => route('berita'),
+                'query' => array_filter([
+                    'kategori' => $activeCategory !== 'semua' ? $activeCategory : null,
+                    'q' => $searchQuery !== '' ? $searchQuery : null,
+                ]),
+            ],
+        );
 
         return view('berita', [
-            'featuredArticle' => $featuredArticle,
+            'featuredArticle' => ($isDefaultView && $currentPage === 1) ? $spotlight : null,
             'gridArticles' => $gridArticles,
+            'activeCategory' => $activeCategory,
+            'searchQuery' => $searchQuery,
+            'totalCount' => $articles->count(),
         ]);
     }
 
@@ -29,7 +79,10 @@ class BeritaController extends Controller
      */
     public function showDefault(): View
     {
-        return $this->show('optimalisasi-cadangan-air-baku-waduk-tadah-hujan');
+        $articles = Article::publishedList();
+        $featured = $articles->firstWhere('is_featured', true) ?? $articles->first();
+
+        return $this->show($featured?->slug ?? 'percepatan-perbaikan-waduk-sei-jago-demi-ketahanan-air-bintan-utara');
     }
 
     /**

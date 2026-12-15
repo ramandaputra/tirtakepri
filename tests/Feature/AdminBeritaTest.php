@@ -31,19 +31,19 @@ class AdminBeritaTest extends TestCase
     {
         $this->seed(ArticleSeeder::class);
         $admin = User::factory()->create();
-        $featured = Article::query()->where('slug', 'optimalisasi-cadangan-air-baku-waduk-tadah-hujan')->firstOrFail();
+        $featured = Article::query()->where('slug', 'percepatan-perbaikan-waduk-sei-jago-demi-ketahanan-air-bintan-utara')->firstOrFail();
 
         $response = $this->actingAs($admin)->get(route('admin.berita.index'));
 
         $response->assertOk()
             ->assertViewIs('admin.berita.index')
             ->assertSee('Daftar Artikel Berita &amp; Pengumuman', false)
-            ->assertSee('Optimalisasi Cadangan Air Baku Waduk Tadah Hujan Hadapi Musim Kemarau 2027')
+            ->assertSee('Percepatan Perbaikan Waduk Sei Jago Demi Ketahanan Air Bintan Utara')
             ->assertSee(route('admin.berita.create'), false)
             ->assertSee(route('admin.berita.edit', $featured), false)
             ->assertSee(route('admin.berita.destroy', $featured), false)
-            ->assertSee('Semua (7)')
-            ->assertSee('Terbit (7)');
+            ->assertSee('Semua (42)')
+            ->assertSee('Terbit (42)');
     }
 
     public function test_admin_can_create_draft_and_publish_new_article_with_image_upload(): void
@@ -83,9 +83,9 @@ class AdminBeritaTest extends TestCase
         $publishPayload['kategori'] = ['Berita Utama (Featured)', 'Layanan Pelanggan'];
         $publishPayload['is_featured'] = '1';
 
-        $sampleImage = file_get_contents(public_path('images/waduk-sei-gesek.jpg'));
+        $sampleImage = file_get_contents(public_path('images/Kolong Enam.png'));
         $this->assertNotFalse($sampleImage);
-        $publishPayload['featured_image'] = UploadedFile::fake()->createWithContent('ipa-bintan.jpg', $sampleImage);
+        $publishPayload['featured_image'] = UploadedFile::fake()->createWithContent('ipa-bintan.png', $sampleImage);
 
         $this->actingAs($admin)->post(route('admin.berita.store'), $publishPayload)
             ->assertRedirect()
@@ -119,7 +119,7 @@ class AdminBeritaTest extends TestCase
     {
         $this->seed(ArticleSeeder::class);
         $admin = User::factory()->create();
-        $target = Article::query()->where('slug', 'optimalisasi-tekanan-pipa-distribusi-tanjungpinang-timur')->firstOrFail();
+        $target = Article::query()->where('slug', 'penyesuaian-klasifikasi-dan-tarif-air-minum-per-februari-2026')->firstOrFail();
 
         $this->actingAs($admin)->get(route('admin.berita.edit', $target))
             ->assertOk()

@@ -18,6 +18,8 @@ class AuthLoginTest extends TestCase
 
         $response->assertOk()
             ->assertViewIs('auth.login')
+            ->assertSee('/images/favicon.png', false)
+            ->assertSee('/images/logo.png', false)
             ->assertSee('Masuk ke Control Panel')
             ->assertSee('id="admin-login-form"', false)
             ->assertSee('id="login-username"', false)

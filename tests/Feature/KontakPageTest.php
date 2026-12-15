@@ -20,6 +20,11 @@ class KontakPageTest extends TestCase
 
         $response->assertOk()
             ->assertSee('Hubungi Perumda Air Minum Tirta Kepri')
+            ->assertSee('(0771) 21574')
+            ->assertSee('+62 812-7018-2886')
+            ->assertSee('perumda@tirtakepri.co.id')
+            ->assertSee('Jl. MT Haryono No. 87, Tanjungpinang, Kepulauan Riau 29122')
+            ->assertSee('https://www.instagram.com/tirtakepri', false)
             ->assertSee('Call Center 24 Jam')
             ->assertSee('WhatsApp Pengaduan')
             ->assertSee('id="contact-page-form"', false)

@@ -21,6 +21,9 @@ class ProfilPageTest extends TestCase
         $response->assertOk()
             ->assertSee('Profil Perumda Air Minum Tirta Kepri')
             ->assertSee('Visi &amp; Misi Perusahaan', false)
+            ->assertSee('Menjadi Salah Satu Perusahaan Umum Daerah Air Minum Unggulan Di Provinsi Kepulauan Riau.')
+            ->assertSee('Memberikan pelayanan air minum kepada masyarakat dengan kuantitas, kontinuitas dan kualitas yang memenuhi persyaratan.')
+            ->assertSee('Melaksanakan seluruh aktifitas perusahaan yang berwawasan lingkungan.')
             ->assertSee('Direksi &amp; Bidang Operasional', false)
             ->assertSee('Umum')
             ->assertSee('Produksi')
@@ -30,6 +33,8 @@ class ProfilPageTest extends TestCase
             ->assertSee('Pusat Informasi dan Pelaporan')
             ->assertSee('Unit Produksi &amp; Wilayah Layanan', false)
             ->assertSee('Ir. Ahmad Fauzi, M.T.')
+            ->assertSee('/images/kantor.png', false)
+            ->assertSee('/images/direktur.png', false)
             ->assertSee('Waduk Sei Pulai')
             ->assertSee('aria-current="page"', false)
             ->assertSee(route('info-pelanggan'), false);

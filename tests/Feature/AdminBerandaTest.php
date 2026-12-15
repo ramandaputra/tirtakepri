@@ -31,6 +31,12 @@ class AdminBerandaTest extends TestCase
         $response->assertOk()
             ->assertViewIs('admin.edit-beranda')
             ->assertSee('Edit Konten Halaman Beranda')
+            ->assertSee('18.907')
+            ->assertSee('Wilayah Tanjungpinang')
+            ->assertSee('2.703')
+            ->assertSee('Wilayah Tanjung Uban')
+            ->assertSee('1.422')
+            ->assertSee('Wilayah Kijang')
             ->assertSee('Waduk Sei Pulai')
             ->assertSee('Waduk Sei Gesek')
             ->assertSee('Waduk Sei Jago')
@@ -45,6 +51,7 @@ class AdminBerandaTest extends TestCase
         $payload = $this->basePayload('draft');
         $payload['hero']['headline'] = 'Judul Draf Uji Coba Tirta Kepri';
         $payload['waduk']['items'][0]['tinggi_muka_air'] = '+3,10 m';
+        $payload['waduk']['items'][1]['tinggi_muka_air'] = '-0,45 m';
 
         $response = $this->actingAs($admin)->put(route('admin.beranda.update'), $payload);
 
@@ -54,7 +61,9 @@ class AdminBerandaTest extends TestCase
         $this->actingAs($admin)->get(route('admin.beranda.edit'))
             ->assertOk()
             ->assertSee('Judul Draf Uji Coba Tirta Kepri')
-            ->assertSee('+3,10 m')
+            ->assertSee('3.10 m')
+            ->assertDontSee('+3.10 m')
+            ->assertSee('-0.45 m')
             ->assertSee('Draf Tersimpan');
 
         $this->get(route('home'))
@@ -70,15 +79,16 @@ class AdminBerandaTest extends TestCase
 
         $payload = $this->basePayload('publish');
         $payload['hero']['headline'] = 'Air Minum Terpercaya untuk Warga Kepri';
-        $payload['waduk']['items'][2]['tinggi_muka_air'] = '+1,95 m';
+        $payload['waduk']['items'][2]['tinggi_muka_air'] = '1.95 m';
+        $payload['waduk']['items'][3]['tinggi_muka_air'] = '-0.25 m';
         $payload['waduk']['items'][2]['status'] = 'Normal';
 
-        $sampleImage = file_get_contents(public_path('images/waduk-sei-pulai.jpg'));
+        $sampleImage = file_get_contents(public_path('images/SEI PULAI.png'));
         $this->assertNotFalse($sampleImage);
 
-        $payload['hero_image'] = UploadedFile::fake()->createWithContent('hero.jpg', $sampleImage);
+        $payload['hero_image'] = UploadedFile::fake()->createWithContent('hero.png', $sampleImage);
         $payload['waduk_images'] = [
-            0 => UploadedFile::fake()->createWithContent('waduk-1.jpg', $sampleImage),
+            0 => UploadedFile::fake()->createWithContent('waduk-1.png', $sampleImage),
         ];
 
         $response = $this->actingAs($admin)->put(route('admin.beranda.update'), $payload);
@@ -92,7 +102,9 @@ class AdminBerandaTest extends TestCase
         $homeResponse = $this->get(route('home'));
         $homeResponse->assertOk()
             ->assertSee('Air Minum Terpercaya untuk Warga Kepri')
-            ->assertSee('+1,95 m');
+            ->assertSee('1.95 m')
+            ->assertDontSee('+1.95 m')
+            ->assertSee('-0.25 m');
 
         foreach ($storedFiles as $file) {
             $homeResponse->assertSee('/storage/'.$file, false);

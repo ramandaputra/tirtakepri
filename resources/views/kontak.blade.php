@@ -4,7 +4,9 @@
     $kantorPusat = $content['kantor_pusat'];
     $formulir = $content['formulir'];
     $cabang = $content['cabang'];
-    $callCenterTel = preg_replace('/[^0-9+]/', '', $saluran['call_center']['value']) ?: '077121540';
+    $callCenterTel = preg_replace('/[^0-9+]/', '', $saluran['call_center']['value']) ?: '077121574';
+    $rawWaDigits = preg_replace('/[^0-9]/', '', $saluran['whatsapp']['value']) ?: '6281270182886';
+    $waHref = str_starts_with($rawWaDigits, '0') ? '62'.substr($rawWaDigits, 1) : $rawWaDigits;
     $kategoriOptions = array_values(array_filter(array_map('trim', explode('|', $formulir['kategori']))));
 @endphp
 
@@ -16,7 +18,7 @@
 
     <!-- Page Header Banner -->
     <section id="hubungi-kami" class="bg-light-inverse-surface text-light-inverse-on-surface py-14 md:py-16">
-        <div class="max-w-[1200px] mx-auto px-4 md:px-6 flex flex-col gap-4">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 flex flex-col gap-4" data-reveal="up">
             <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-label-sm text-light-inverse-on-surface/80">
                 <a href="{{ route('home') }}" class="hover:text-light-inverse-primary transition-colors duration-state-change">Beranda</a>
                 <span class="material-symbols-outlined text-label-sm" aria-hidden="true">chevron_right</span>
@@ -35,8 +37,8 @@
 
     <!-- SECTION 1: 3-COLUMN QUICK CONTACT CHANNELS -->
     <section class="bg-light-surface-container-low py-12 md:py-16">
-        <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            <a href="tel:{{ $callCenterTel }}" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col gap-3 hover:border-light-primary transition-colors duration-state-change">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-fr items-stretch">
+            <a href="tel:{{ $callCenterTel }}" data-reveal="up" data-reveal-delay="0" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col gap-3 hover:border-light-primary transition-colors duration-state-change">
                 <div class="w-12 h-12 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center">
                     <span class="material-symbols-outlined text-headline-md" aria-hidden="true">support_agent</span>
                 </div>
@@ -45,7 +47,7 @@
                 <p class="font-body text-body-md text-light-on-surface-variant">{{ $saluran['call_center']['keterangan'] }}</p>
             </a>
 
-            <a href="#formulir-kontak" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col gap-3 hover:border-light-primary transition-colors duration-state-change">
+            <a href="https://wa.me/{{ $waHref }}" target="_blank" rel="noopener noreferrer" data-reveal="up" data-reveal-delay="80" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col gap-3 hover:border-light-primary transition-colors duration-state-change">
                 <div class="w-12 h-12 rounded bg-light-surface-container-low text-light-secondary flex items-center justify-center">
                     <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat</span>
                 </div>
@@ -54,7 +56,7 @@
                 <p class="font-body text-body-md text-light-on-surface-variant">{{ $saluran['whatsapp']['keterangan'] }}</p>
             </a>
 
-            <a href="mailto:{{ $saluran['email']['value'] }}" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col gap-3 hover:border-light-primary transition-colors duration-state-change">
+            <a href="mailto:{{ $saluran['email']['value'] }}" data-reveal="up" data-reveal-delay="160" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col gap-3 hover:border-light-primary transition-colors duration-state-change">
                 <div class="w-12 h-12 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center">
                     <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mail</span>
                 </div>
@@ -67,9 +69,9 @@
 
     <!-- SECTION 2: FORMULIR PENGADUAN & KANTOR PUSAT -->
     <section id="formulir-kontak" class="bg-light-surface-container-lowest py-16">
-        <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
             <!-- Contact Form -->
-            <div class="lg:col-span-7 bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 md:p-8">
+            <div data-reveal="left" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 md:p-8 flex flex-col justify-between">
                 <div class="flex flex-col gap-2 mb-6">
                     <span class="font-body text-label-sm text-light-primary">Formulir Daring</span>
                     <h2 class="font-headline text-headline-md text-light-on-surface">{{ $formulir['judul'] }}</h2>
@@ -123,12 +125,12 @@
             </div>
 
             <!-- Kantor Pusat & Operational Hours -->
-            <div class="lg:col-span-5 flex flex-col gap-6">
-                <div class="rounded-md overflow-hidden border border-light-outline-variant shadow-sm">
+            <div data-reveal="right" data-reveal-delay="100" class="h-full flex flex-col gap-6">
+                <div class="rounded-md overflow-hidden border border-light-outline-variant shadow-sm shrink-0">
                     <img src="{{ $kantorPusat['image'] }}" alt="Kantor Pusat Perumda Air Minum Tirta Kepri" class="w-full h-56 object-cover">
                 </div>
 
-                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+                <div class="flex-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
                     <h3 class="font-headline text-headline-sm text-light-on-surface">Kantor Pusat &amp; Jam Layanan</h3>
                     <p class="font-body text-body-md text-light-on-surface-variant">
                         {{ $kantorPusat['alamat'] }}
@@ -147,6 +149,14 @@
                             <span class="font-body text-body-md text-light-on-surface">Unit Reaksi Cepat</span>
                             <span class="font-body text-label-sm text-light-secondary">{{ $kantorPusat['urc'] }}</span>
                         </div>
+                        <div class="py-2.5 flex items-center justify-between gap-2 flex-wrap">
+                            <span class="font-body text-body-md text-light-on-surface">Media Sosial Resmi</span>
+                            <div class="flex items-center gap-3 font-body text-label-sm text-light-primary">
+                                <a href="https://www.instagram.com/tirtakepri" target="_blank" rel="noopener noreferrer" class="hover:underline">Instagram</a>
+                                <a href="https://www.facebook.com/pdamtirtakepri" target="_blank" rel="noopener noreferrer" class="hover:underline">Facebook</a>
+                                <a href="https://twitter.com/tirtakepri" target="_blank" rel="noopener noreferrer" class="hover:underline">X</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -156,14 +166,14 @@
     <!-- SECTION 3: KANTOR CABANG & UNIT PELAYANAN -->
     <section class="bg-light-surface-container-low py-16">
         <div class="max-w-[1200px] mx-auto px-4 md:px-6">
-            <div class="flex flex-col gap-2 max-w-xl mb-10">
+            <div class="flex flex-col gap-2 max-w-xl mb-10" data-reveal="up">
                 <span class="font-body text-label-sm text-light-primary">Jaringan Kantor</span>
                 <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Kantor Cabang &amp; Loket Resmi</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-fr items-stretch">
                 @foreach ($cabang as $branch)
-                    <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-2">
+                    <article data-reveal="up" data-reveal-delay="{{ $loop->index * 80 }}" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-2">
                         <span class="font-body text-label-sm {{ $branch['color'] }}">{{ $branch['wilayah'] }}</span>
                         <h3 class="font-headline text-title-md text-light-on-surface">{{ $branch['nama'] }}</h3>
                         <p class="font-body text-body-md text-light-on-surface-variant">{{ $branch['alamat'] }}</p>

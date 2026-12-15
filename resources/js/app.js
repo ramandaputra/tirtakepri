@@ -47,16 +47,234 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const billForm = document.getElementById('bill-check-form');
     const idInput = document.getElementById('customer-id-input');
-    const idOut = document.getElementById('bill-customer-id');
+    const billSubmit = document.getElementById('bill-check-submit');
+    const billFeedback = document.getElementById('bill-feedback');
+    const billMatchesPanel = document.getElementById('bill-matches-panel');
+    const billMatchesMessage = document.getElementById('bill-matches-message');
+    const billMatchesList = document.getElementById('bill-matches-list');
+    const billCustomerName = document.getElementById('bill-customer-name');
+    const billStatusBadge = document.getElementById('bill-status-badge');
+    const usageOut = document.getElementById('bill-pemakaian');
+    const periodeOut = document.getElementById('bill-periode-label');
+    const totalOut = document.getElementById('bill-total');
 
-    if (billForm && idInput && idOut) {
+    if (billForm && idInput) {
+        const setBillError = (msg) => {
+            if (!billFeedback) return;
+            if (msg) {
+                billFeedback.textContent = msg;
+                billFeedback.removeAttribute('hidden');
+            } else {
+                billFeedback.textContent = '';
+                billFeedback.setAttribute('hidden', '');
+            }
+        };
+
+        const renderMatches = (data) => {
+            if (!billMatchesPanel || !billMatchesList || !billMatchesMessage) return;
+            billMatchesList.innerHTML = '';
+            billMatchesMessage.textContent = data.message || 'Pilih nama yang sesuai:';
+
+            (data.matches || []).forEach((match) => {
+                const row = document.createElement('div');
+                row.className = 'py-2.5 first:pt-0 last:pb-0 flex flex-wrap items-center justify-between gap-3';
+
+                const info = document.createElement('div');
+                info.className = 'min-w-0 flex-1';
+
+                const title = document.createElement('p');
+                title.className = 'font-body text-label-lg text-light-on-surface truncate';
+                title.textContent = match.nama || '-';
+
+                const sub = document.createElement('p');
+                sub.className = 'font-body text-label-sm text-light-on-surface-variant truncate';
+                sub.textContent = match.wilayah || 'Wilayah Tirta Kepri';
+
+                info.appendChild(title);
+                info.appendChild(sub);
+
+                const chooseBtn = document.createElement('button');
+                chooseBtn.type = 'button';
+                chooseBtn.className = 'px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-body text-label-sm hover:bg-light-primary-container transition-colors shrink-0';
+                chooseBtn.textContent = 'Pilih';
+                chooseBtn.addEventListener('click', () => {
+                    lookupBill({ token: match.token });
+                });
+
+                row.appendChild(info);
+                row.appendChild(chooseBtn);
+                billMatchesList.appendChild(row);
+            });
+
+            billMatchesPanel.removeAttribute('hidden');
+        };
+
+        const renderBillDetail = (data) => {
+            if (billMatchesPanel) billMatchesPanel.setAttribute('hidden', '');
+
+            const cust = data.customer || {};
+            if (billCustomerName) billCustomerName.textContent = cust.nama || '-';
+            if (usageOut) usageOut.textContent = data.pemakaian || '-';
+            if (periodeOut) periodeOut.textContent = data.periode_label || 'Pemakaian 1 bulan sebelumnya';
+            if (totalOut) totalOut.textContent = data.total_formatted || 'Rp 0';
+
+            if (billStatusBadge) {
+                billStatusBadge.className = data.is_paid
+                    ? 'inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0'
+                    : 'inline-flex items-center px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container shrink-0';
+                const badgeText = billStatusBadge.querySelector('span') || billStatusBadge;
+                badgeText.textContent = data.status_label || (data.is_paid ? 'Sudah Lunas' : 'Belum Lunas');
+            }
+        };
+
+        const lookupBill = async ({ nosamb = '', token = '' }) => {
+            if (!token && !nosamb.trim()) {
+                setBillError('Silakan masukkan 9 digit Nomor Sambungan atau 5 digit terakhir.');
+                return;
+            }
+
+            setBillError(null);
+            if (billSubmit) {
+                billSubmit.disabled = true;
+                const labelSpan = billSubmit.querySelector('span:last-child');
+                if (labelSpan) labelSpan.textContent = 'Memeriksa...';
+            }
+
+            try {
+                const formData = new window.FormData(billForm);
+                if (token) {
+                    formData.delete('nosamb');
+                    formData.set('token', token);
+                } else {
+                    formData.delete('token');
+                    formData.set('nosamb', nosamb.trim());
+                }
+
+                const response = await window.fetch(billForm.action, {
+                    method: 'POST',
+                    headers: {
+                        Accept: 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                    },
+                    body: formData,
+                });
+
+                const payload = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    if (billMatchesPanel) billMatchesPanel.setAttribute('hidden', '');
+                    setBillError(payload.message || 'Gagal memeriksa data tagihan.');
+                    return;
+                }
+
+                if (payload.status === 'multiple') {
+                    renderMatches(payload);
+                } else if (payload.status === 'found') {
+                    renderBillDetail(payload);
+                }
+            } catch {
+                setBillError('Terjadi kendala jaringan saat mengambil data dari Pusimpel.');
+            } finally {
+                if (billSubmit) {
+                    billSubmit.disabled = false;
+                    const labelSpan = billSubmit.querySelector('span:last-child');
+                    if (labelSpan) labelSpan.textContent = 'Periksa Tagihan';
+                }
+            }
+        };
+
         billForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const val = idInput.value.trim();
-            if (val) {
-                idOut.textContent = val;
-            }
+            lookupBill({ nosamb: idInput.value });
         });
+    }
+
+    const simForm = document.getElementById('tariff-simulator-form');
+    const simSelect = document.getElementById('sim-golongan');
+    const simVolumeInput = document.getElementById('sim-pemakaian');
+
+    if (simForm && simSelect && simVolumeInput) {
+        const formatRp = (amount) => 'Rp ' + new Intl.NumberFormat('id-ID').format(amount);
+        const toWordsId = (value) => {
+            const absVal = Math.floor(Math.abs(value));
+            const huruf = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
+            if (absVal < 12) return huruf[absVal];
+            if (absVal < 20) return `${toWordsId(absVal - 10)} belas`;
+            if (absVal < 100) return `${toWordsId(Math.floor(absVal / 10))} puluh ${toWordsId(absVal % 10)}`.trim();
+            if (absVal < 200) return `seratus ${toWordsId(absVal - 100)}`.trim();
+            if (absVal < 1000) return `${toWordsId(Math.floor(absVal / 100))} ratus ${toWordsId(absVal % 100)}`.trim();
+            if (absVal < 2000) return `seribu ${toWordsId(absVal - 1000)}`.trim();
+            if (absVal < 1000000) return `${toWordsId(Math.floor(absVal / 1000))} ribu ${toWordsId(absVal % 1000)}`.trim();
+            if (absVal < 1000000000) return `${toWordsId(Math.floor(absVal / 1000000))} juta ${toWordsId(absVal % 1000000)}`.trim();
+            return String(absVal);
+        };
+
+        let tarifs = [];
+        try {
+            tarifs = JSON.parse(simForm.dataset.simTarifs || '[]');
+        } catch {
+            tarifs = [];
+        }
+
+        const outGolongan = document.getElementById('sim-out-golongan');
+        const outTotal = document.getElementById('sim-out-total');
+        const outTerbilang = document.getElementById('sim-out-terbilang');
+        const outBeban = document.getElementById('sim-out-beban');
+        const blockOutputs = [1, 2, 3, 4].map((idx) => ({
+            detail: document.getElementById(`sim-out-b${idx}-detail`),
+            total: document.getElementById(`sim-out-b${idx}-total`),
+        }));
+
+        const calculateSimulation = () => {
+            const selected = tarifs.find((item) => item.kode === simSelect.value) || tarifs[0];
+            if (!selected) return;
+
+            const parsedVol = parseInt(simVolumeInput.value, 10);
+            const volume = Number.isNaN(parsedVol) || parsedVol < 0 ? 0 : parsedVol;
+
+            let remaining = Math.max(0, volume - 10);
+            const v2 = Math.min(10, remaining);
+            remaining -= v2;
+            const v3 = Math.min(10, remaining);
+            remaining -= v3;
+            const v4 = Math.max(0, remaining);
+            const blockVolumes = [10, v2, v3, v4];
+
+            let usageSubtotal = 0;
+            blockVolumes.forEach((vol, index) => {
+                const rate = selected.tarif[index] || 0;
+                const subtotal = vol * rate;
+                usageSubtotal += subtotal;
+
+                const el = blockOutputs[index];
+                if (el.detail) {
+                    const suffix = index === 0 && volume < 10 ? ' m³ (min.)' : ' m³';
+                    el.detail.textContent = `${vol}${suffix} × ${formatRp(rate)}`;
+                }
+                if (el.total) {
+                    el.total.textContent = formatRp(subtotal);
+                }
+            });
+
+            const beban = selected.beban || 0;
+            const total = usageSubtotal + beban;
+
+            if (outGolongan) outGolongan.textContent = selected.label;
+            if (outBeban) outBeban.textContent = formatRp(beban);
+            if (outTotal) outTotal.textContent = formatRp(total);
+            if (outTerbilang) {
+                const words = total === 0 ? 'Nol rupiah' : `${toWordsId(total).replace(/\s+/g, ' ').trim()} rupiah`;
+                outTerbilang.textContent = words.charAt(0).toUpperCase() + words.slice(1);
+            }
+        };
+
+        simForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            calculateSimulation();
+        });
+        simSelect.addEventListener('change', calculateSimulation);
+        simVolumeInput.addEventListener('input', calculateSimulation);
+
+        calculateSimulation();
     }
 
     const bindContactSubmissionForm = (formId, feedbackId) => {
@@ -111,11 +329,16 @@ document.addEventListener('DOMContentLoaded', () => {
     bindContactSubmissionForm('contact-form', 'contact-feedback');
     bindContactSubmissionForm('contact-page-form', 'contact-page-feedback');
 
-    const filterBtns = document.querySelectorAll('.news-filter-btn');
+    const filterBtns = Array.from(document.querySelectorAll('.news-filter-btn')).filter((btn) => btn.tagName === 'BUTTON');
     const newsCards = document.querySelectorAll('.news-card');
     const searchInput = document.getElementById('news-search-input');
+    const searchForm = document.getElementById('news-search-form');
 
-    if (filterBtns.length > 0 && newsCards.length > 0) {
+    if (searchForm && searchInput) {
+        searchInput.addEventListener('search', () => {
+            searchForm.submit();
+        });
+    } else if (filterBtns.length > 0 && newsCards.length > 0) {
         let activeFilter = 'semua';
 
         const applyNewsFilter = () => {
@@ -127,6 +350,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const matchesSearch = !query || text.includes(query);
                 if (matchesCat && matchesSearch) {
                     card.removeAttribute('hidden');
+                    card.classList.add('is-revealed');
                 } else {
                     card.setAttribute('hidden', '');
                 }
@@ -638,5 +862,378 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         });
+    }
+
+    const revealElements = Array.from(document.querySelectorAll('[data-reveal]'));
+    const countupElements = Array.from(document.querySelectorAll('[data-countup]'));
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const parseCountupSpec = (rawText) => {
+        const trimmed = rawText.trim();
+        const match = trimmed.match(/^([^\d\-+]*?)([+-]?)(\d+(?:[.,]\d+)*)(.*)$/);
+        if (!match) return null;
+
+        const [, prefix, sign, numericPart, suffix] = match;
+        let normalized = numericPart;
+        let useGrouping = false;
+        let decimals = 0;
+        let decimalSep = ',';
+
+        if (/^\d{1,3}(?:\.\d{3})+$/.test(numericPart)) {
+            useGrouping = true;
+            normalized = numericPart.replace(/\./g, '');
+        } else if (numericPart.includes(',')) {
+            const parts = numericPart.split(',');
+            const decimalPart = parts.pop() || '';
+            const integerPart = parts.join('').replace(/\./g, '');
+            useGrouping = numericPart.includes('.');
+            decimals = decimalPart.length;
+            decimalSep = ',';
+            normalized = `${integerPart}.${decimalPart}`;
+        } else if (numericPart.includes('.')) {
+            const parts = numericPart.split('.');
+            const decimalPart = parts.pop() || '';
+            const integerPart = parts.join('');
+            decimals = decimalPart.length;
+            decimalSep = '.';
+            normalized = `${integerPart}.${decimalPart}`;
+        }
+
+        const target = parseFloat(normalized);
+        if (!Number.isFinite(target)) return null;
+
+        return {
+            originalText: sign === '+' ? trimmed.replace(/^\+\s*/, '') : trimmed,
+            prefix,
+            sign: sign === '-' ? '-' : '',
+            target,
+            decimals,
+            useGrouping,
+            decimalSep,
+            suffix,
+        };
+    };
+
+    const animateCountup = (el) => {
+        if (el.dataset.countupDone === '1') return;
+        el.dataset.countupDone = '1';
+
+        const spec = parseCountupSpec(el.textContent || '');
+        if (!spec || prefersReducedMotion) return;
+
+        if (!el.getAttribute('aria-label')) {
+            el.setAttribute('aria-label', spec.originalText);
+        }
+
+        const intFormatter = new Intl.NumberFormat('id-ID', {
+            useGrouping: spec.useGrouping,
+            maximumFractionDigits: 0,
+        });
+
+        const formatCountValue = (val) => {
+            if (spec.decimals === 0) {
+                return intFormatter.format(Math.round(val));
+            }
+            const fixed = Math.abs(val).toFixed(spec.decimals);
+            const [intStr, fracStr] = fixed.split('.');
+            const intFormatted = intFormatter.format(parseInt(intStr, 10) || 0);
+            return `${intFormatted}${spec.decimalSep}${fracStr}`;
+        };
+
+        const delayAttr = el.dataset.countupDelay || el.closest('[data-reveal]')?.dataset.revealDelay || '0';
+        const delayMs = Math.max(0, parseInt(delayAttr, 10) || 0);
+        const durationMs = 1000;
+
+        el.textContent = `${spec.prefix}${spec.sign}${formatCountValue(0)}${spec.suffix}`;
+
+        const startAnimation = () => {
+            const startTime = performance.now();
+
+            const tick = (now) => {
+                const elapsed = now - startTime;
+                const progress = Math.min(1, elapsed / durationMs);
+                const eased = 1 - Math.pow(1 - progress, 2);
+                const current = spec.target * eased;
+
+                if (progress >= 1) {
+                    el.textContent = spec.originalText;
+                    return;
+                }
+
+                el.textContent = `${spec.prefix}${spec.sign}${formatCountValue(current)}${spec.suffix}`;
+                window.requestAnimationFrame(tick);
+            };
+
+            window.requestAnimationFrame(tick);
+        };
+
+        if (delayMs > 0) {
+            window.setTimeout(startAnimation, delayMs);
+        } else {
+            startAnimation();
+        }
+    };
+
+    revealElements.forEach((el) => {
+        const delay = el.dataset.revealDelay;
+        if (delay) {
+            const numericDelay = parseInt(delay, 10);
+            el.style.setProperty('--reveal-delay', Number.isFinite(numericDelay) ? `${numericDelay}ms` : delay);
+        }
+    });
+
+    if (prefersReducedMotion || typeof window.IntersectionObserver !== 'function') {
+        revealElements.forEach((el) => el.classList.add('is-revealed'));
+        document.documentElement.classList.remove('reveal-init');
+        return;
+    }
+
+    const revealElement = (el) => {
+        if (el.classList.contains('is-revealed')) return;
+        el.classList.add('is-revealed');
+        el.querySelectorAll('[data-countup]').forEach((counter) => animateCountup(counter));
+    };
+
+    const revealObserver = new window.IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                revealElement(entry.target);
+                revealObserver.unobserve(entry.target);
+            });
+        },
+        {
+            threshold: 0.01,
+            rootMargin: '0px 0px -24px 0px',
+        },
+    );
+
+    const countupObserver = new window.IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                animateCountup(entry.target);
+                countupObserver.unobserve(entry.target);
+            });
+        },
+        {
+            threshold: 0.05,
+            rootMargin: '0px 0px -16px 0px',
+        },
+    );
+
+    window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            revealElements.forEach((el) => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < vh * 0.98 && rect.bottom > 0) {
+                    revealElement(el);
+                } else {
+                    revealObserver.observe(el);
+                }
+            });
+            countupElements.forEach((el) => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < vh * 0.98 && rect.bottom > 0) {
+                    animateCountup(el);
+                } else {
+                    countupObserver.observe(el);
+                }
+            });
+        });
+    });
+
+    const mitraCarousel = document.getElementById('mitra-carousel');
+    const mitraViewport = document.getElementById('mitra-viewport');
+    const mitraTrack = document.getElementById('mitra-track');
+    const mitraPrev = document.getElementById('mitra-prev-btn');
+    const mitraNext = document.getElementById('mitra-next-btn');
+    const mitraDots = document.getElementById('mitra-dots');
+
+    if (mitraCarousel && mitraViewport && mitraTrack) {
+        const slides = Array.from(mitraTrack.querySelectorAll('.mitra-slide'));
+        let currentIndex = 0;
+        let maxIndex = 0;
+        let autoSlideTimer = null;
+
+        const measureGeometry = () => {
+            if (slides.length === 0) return { stepPx: 0, visibleCols: 1 };
+            const first = slides[0];
+            const second = slides[1];
+            const stepPx = second ? second.offsetLeft - first.offsetLeft : first.offsetWidth;
+            if (stepPx <= 0) return { stepPx: 0, visibleCols: 1 };
+            const gap = second ? Math.max(0, stepPx - first.offsetWidth) : 0;
+            const visibleCols = Math.max(1, Math.round((mitraViewport.clientWidth + gap) / stepPx));
+            return { stepPx, visibleCols };
+        };
+
+        const updatePosition = () => {
+            const { stepPx, visibleCols } = measureGeometry();
+            maxIndex = Math.max(0, slides.length - visibleCols);
+            if (currentIndex > maxIndex) {
+                currentIndex = maxIndex;
+            }
+            const offset = stepPx > 0 ? currentIndex * stepPx : 0;
+            mitraTrack.style.transform = `translate3d(-${offset}px, 0, 0)`;
+
+            if (mitraDots) {
+                const dotButtons = Array.from(mitraDots.querySelectorAll('button'));
+                dotButtons.forEach((btn, idx) => {
+                    const isActive = idx === currentIndex;
+                    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    const pill = btn.firstElementChild;
+                    if (pill) {
+                        pill.className = isActive
+                            ? 'block h-2 w-6 rounded-full bg-light-primary transition-all duration-300'
+                            : 'block h-2 w-2 rounded-full bg-light-outline-variant hover:bg-light-outline transition-all duration-300';
+                    }
+                });
+            }
+        };
+
+        const renderDots = () => {
+            if (!mitraDots) return;
+            const { visibleCols } = measureGeometry();
+            const targetMax = Math.max(0, slides.length - visibleCols);
+            const dotCount = targetMax + 1;
+            if (mitraDots.childElementCount === dotCount) return;
+
+            mitraDots.innerHTML = '';
+            for (let i = 0; i < dotCount; i += 1) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('role', 'tab');
+                btn.setAttribute('aria-label', `Tampilkan mitra ke-${i + 1}`);
+                btn.className = 'w-8 h-8 inline-flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+                const pill = document.createElement('span');
+                btn.appendChild(pill);
+                btn.addEventListener('click', () => {
+                    goToSlide(i);
+                    restartAutoSlide();
+                });
+                mitraDots.appendChild(btn);
+            }
+        };
+
+        const goToSlide = (targetIndex) => {
+            const { visibleCols } = measureGeometry();
+            maxIndex = Math.max(0, slides.length - visibleCols);
+            if (maxIndex === 0) {
+                currentIndex = 0;
+            } else if (targetIndex > maxIndex) {
+                currentIndex = 0;
+            } else if (targetIndex < 0) {
+                currentIndex = maxIndex;
+            } else {
+                currentIndex = targetIndex;
+            }
+            updatePosition();
+        };
+
+        const stopAutoSlide = () => {
+            if (autoSlideTimer !== null) {
+                window.clearInterval(autoSlideTimer);
+                autoSlideTimer = null;
+            }
+        };
+
+        const startAutoSlide = () => {
+            stopAutoSlide();
+            if (prefersReducedMotion || slides.length <= 1) return;
+            autoSlideTimer = window.setInterval(() => {
+                if (document.hidden) return;
+                goToSlide(currentIndex + 1);
+            }, 3500);
+        };
+
+        const restartAutoSlide = () => {
+            if (prefersReducedMotion) return;
+            startAutoSlide();
+        };
+
+        if (mitraPrev) {
+            mitraPrev.addEventListener('click', () => {
+                goToSlide(currentIndex - 1);
+                restartAutoSlide();
+            });
+        }
+
+        if (mitraNext) {
+            mitraNext.addEventListener('click', () => {
+                goToSlide(currentIndex + 1);
+                restartAutoSlide();
+            });
+        }
+
+        mitraCarousel.addEventListener('mouseenter', stopAutoSlide);
+        mitraCarousel.addEventListener('mouseleave', startAutoSlide);
+        mitraCarousel.addEventListener('focusin', stopAutoSlide);
+        mitraCarousel.addEventListener('focusout', (event) => {
+            if (!mitraCarousel.contains(event.relatedTarget)) {
+                startAutoSlide();
+            }
+        });
+        mitraCarousel.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') {
+                goToSlide(currentIndex - 1);
+                restartAutoSlide();
+            } else if (event.key === 'ArrowRight') {
+                goToSlide(currentIndex + 1);
+                restartAutoSlide();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            renderDots();
+            updatePosition();
+        });
+
+        renderDots();
+        updatePosition();
+        startAutoSlide();
+    }
+
+    const tmaNodes = Array.from(document.querySelectorAll('[data-tma-value]'));
+    if (tmaNodes.length > 0) {
+        const statusColorClasses = {
+            Normal: 'text-light-secondary',
+            Siaga: 'text-light-tertiary',
+            Kritis: 'text-light-error',
+        };
+        const allStatusClasses = Object.values(statusColorClasses);
+
+        const refreshLiveTma = async () => {
+            if (document.hidden) return;
+            try {
+                const res = await window.fetch('/tma-terkini', {
+                    headers: { Accept: 'application/json' },
+                    cache: 'no-store',
+                });
+                if (!res.ok) return;
+                const data = await res.json().catch(() => null);
+                if (!data || !Array.isArray(data.items)) return;
+
+                data.items.forEach((item) => {
+                    if (!item || !item.key) return;
+                    document.querySelectorAll(`[data-tma-value="${item.key}"]`).forEach((el) => {
+                        const currentTarget = el.getAttribute('aria-label') || el.textContent.trim();
+                        if (currentTarget !== item.tinggi_muka_air) {
+                            el.textContent = item.tinggi_muka_air;
+                            el.setAttribute('aria-label', item.tinggi_muka_air);
+                        }
+                    });
+                    document.querySelectorAll(`[data-tma-status="${item.key}"]`).forEach((badge) => {
+                        badge.textContent = item.status;
+                        allStatusClasses.forEach((cls) => badge.classList.remove(cls));
+                        badge.classList.add(statusColorClasses[item.status] || 'text-light-secondary');
+                    });
+                });
+            } catch {
+                // Keep existing readings silently on network timeout.
+            }
+        };
+
+        window.setInterval(refreshLiveTma, 30000);
     }
 });

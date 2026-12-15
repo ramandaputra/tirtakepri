@@ -8,10 +8,12 @@
     $isHome = $activeNav === 'beranda';
     $homeBase = $isHome ? '' : route('home');
     $globalLayout = \App\Models\LandingContent::publishedDataFor('header-footer');
+    $globalKontak = \App\Models\LandingContent::publishedDataFor('kontak');
     $globalHeader = $globalLayout['header'];
     $globalFooter = $globalLayout['footer'];
-    $topBarTel = preg_replace('/[^0-9+]/', '', (string) $globalHeader['top_bar_kiri']) ?: '077121540';
-    $footerTel = preg_replace('/[^0-9+]/', '', (string) $globalFooter['kantor']['telepon']) ?: '077121540';
+    $topBarTel = preg_replace('/[^0-9+]/', '', (string) $globalHeader['top_bar_kiri']) ?: '077121574';
+    $topBarEmail = $globalKontak['saluran']['email']['value'] ?? 'perumda@tirtakepri.co.id';
+    $footerTel = preg_replace('/[^0-9+]/', '', (string) $globalFooter['kantor']['telepon']) ?: '077121574';
 
     $routeMap = [
         'beranda' => $isHome ? '#beranda' : route('home').'#beranda',
@@ -57,10 +59,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }}</title>
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="/images/favicon.png">
+    <link rel="apple-touch-icon" href="/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+    <script>
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('reveal-init');
+        }
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -74,9 +84,9 @@
                         <span class="material-symbols-outlined text-body-lg" aria-hidden="true">call</span>
                         <span class="tabular-nums">{{ $globalHeader['top_bar_kiri'] }}</span>
                     </a>
-                    <a href="mailto:layanan@tirtakepri.co.id" class="inline-flex items-center gap-1.5 text-label-sm font-body text-light-inverse-on-surface hover:text-light-inverse-primary transition-colors duration-state-change">
+                    <a href="mailto:{{ $topBarEmail }}" class="inline-flex items-center gap-1.5 text-label-sm font-body text-light-inverse-on-surface hover:text-light-inverse-primary transition-colors duration-state-change">
                         <span class="material-symbols-outlined text-body-lg" aria-hidden="true">mail</span>
-                        <span>layanan@tirtakepri.co.id</span>
+                        <span>{{ $topBarEmail }}</span>
                     </a>
                 </div>
                 <div class="hidden sm:flex items-center gap-4">
@@ -157,7 +167,7 @@
         <footer class="bg-light-inverse-surface text-light-inverse-on-surface pt-14 pb-8">
             <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-light-outline-variant/20">
                 <!-- Column 1: Brand -->
-                <div class="flex flex-col gap-4">
+                <div class="flex flex-col gap-4" data-reveal="up" data-reveal-delay="0">
                     <div class="bg-light-surface-container-lowest rounded p-2.5 self-start">
                         <img src="{{ $globalHeader['logo'] }}" alt="{{ $globalHeader['subjudul_brand'] }}" class="h-10 w-auto object-contain">
                     </div>
@@ -167,7 +177,7 @@
                 </div>
 
                 <!-- Column 2: Menu Utama -->
-                <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-3" data-reveal="up" data-reveal-delay="80">
                     <h4 class="font-headline text-title-md text-light-on-primary">Navigasi</h4>
                     <ul class="flex flex-col gap-2">
                         @foreach ($footerNavLinks as $link)
@@ -181,7 +191,7 @@
                 </div>
 
                 <!-- Column 3: Layanan Pelanggan -->
-                <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-3" data-reveal="up" data-reveal-delay="160">
                     <h4 class="font-headline text-title-md text-light-on-primary">Layanan Pelanggan</h4>
                     <ul class="flex flex-col gap-2">
                         @foreach ($footerServiceLinks as $link)
@@ -191,7 +201,7 @@
                 </div>
 
                 <!-- Column 4: Alamat -->
-                <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-3" data-reveal="up" data-reveal-delay="240">
                     <h4 class="font-headline text-title-md text-light-on-primary">Kantor Pusat</h4>
                     <p class="font-body text-body-md text-light-inverse-on-surface/85 text-balance">
                         {{ $globalFooter['kantor']['alamat'] }}
@@ -203,6 +213,13 @@
                         <span>Lihat Peta Lokasi</span>
                         <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
                     </a>
+                    <div class="flex flex-wrap items-center gap-3 pt-1 font-body text-label-sm text-light-inverse-on-surface/80">
+                        <a href="https://www.instagram.com/tirtakepri" target="_blank" rel="noopener noreferrer" class="hover:text-light-inverse-primary transition-colors">Instagram</a>
+                        <span aria-hidden="true">&middot;</span>
+                        <a href="https://www.facebook.com/pdamtirtakepri" target="_blank" rel="noopener noreferrer" class="hover:text-light-inverse-primary transition-colors">Facebook</a>
+                        <span aria-hidden="true">&middot;</span>
+                        <a href="https://twitter.com/tirtakepri" target="_blank" rel="noopener noreferrer" class="hover:text-light-inverse-primary transition-colors">X / Twitter</a>
+                    </div>
                 </div>
             </div>
 

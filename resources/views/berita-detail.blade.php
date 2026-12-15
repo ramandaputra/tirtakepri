@@ -1,5 +1,5 @@
 @php
-    $article = $article ?? \App\Models\Article::findPublishedBySlug('optimalisasi-cadangan-air-baku-waduk-tadah-hujan');
+    $article = $article ?? \App\Models\Article::findPublishedBySlug('percepatan-perbaikan-waduk-sei-jago-demi-ketahanan-air-bintan-utara');
     $relatedArticles = $relatedArticles ?? \App\Models\Article::publishedList()
         ->reject(fn ($item) => $article && $item->slug === $article->slug)
         ->take(3)
@@ -18,7 +18,7 @@
         <div class="max-w-[1200px] mx-auto px-4 md:px-6 flex flex-col gap-8">
 
             <!-- Contextual Breadcrumb & Back Link -->
-            <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-4" data-reveal="up">
                 <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 font-body text-label-sm text-light-on-surface-variant">
                     <a href="{{ route('home') }}" class="hover:text-light-primary transition-colors">Beranda</a>
                     <span class="material-symbols-outlined text-label-sm" aria-hidden="true">chevron_right</span>
@@ -37,7 +37,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
                 <!-- Left Column: Full Article -->
-                <article class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden flex flex-col">
+                <article data-reveal="left" data-reveal-delay="60" class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden flex flex-col">
                     <div class="p-6 md:p-10 flex flex-col gap-6">
                         <!-- Article Meta -->
                         <div class="flex flex-wrap items-center gap-3">
@@ -79,38 +79,21 @@
                         <!-- Article Body -->
                         <div class="flex flex-col gap-5 max-w-prose">
                             @foreach ($paragraphs as $paragraph)
-                                <p class="font-body text-body-lg text-light-on-surface leading-relaxed text-pretty">
-                                    {{ $paragraph }}
-                                </p>
+                                @php
+                                    $isSubheading = mb_strlen($paragraph) < 75
+                                        && ! preg_match('/[.!?:”"\d]/u', mb_substr($paragraph, -1))
+                                        && ! str_contains($paragraph, ':');
+                                @endphp
+                                @if ($isSubheading)
+                                    <h2 class="font-headline text-headline-sm text-light-on-surface pt-2">
+                                        {{ $paragraph }}
+                                    </h2>
+                                @else
+                                    <p class="font-body text-body-lg text-light-on-surface leading-relaxed text-pretty">
+                                        {{ $paragraph }}
+                                    </p>
+                                @endif
                             @endforeach
-
-                            <blockquote class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-5 flex flex-col gap-2">
-                                <p class="font-body text-body-lg text-light-on-surface text-pretty">
-                                    “Saat ini tinggi muka air waduk berada pada level aman (+14,2 meter) dengan total kapasitas tampung mencapai 12,8 juta meter kubik. Langkah pemeliharaan rutin ini menjaga kontinuitas distribusi bagi lebih dari 42.500 pelanggan aktif.”
-                                </p>
-                                <footer class="font-body text-label-sm text-light-primary">
-                                    — Ir. Ahmad Fauzi, M.T., Direktur Utama Perumda Air Minum Tirta Kepri
-                                </footer>
-                            </blockquote>
-
-                            <h2 class="font-headline text-headline-sm text-light-on-surface pt-2">
-                                Fokus Pekerjaan Lapangan &amp; Imbauan Pelanggan
-                            </h2>
-
-                            <ul class="flex flex-col gap-3">
-                                <li class="flex items-start gap-2.5">
-                                    <span class="material-symbols-outlined text-title-md text-light-secondary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
-                                    <span class="font-body text-body-md text-light-on-surface-variant">Pengerukan sedimen dan pembersihan area tampungan air seluas 1.450 hektare pada zona konservasi waduk.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="material-symbols-outlined text-title-md text-light-secondary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
-                                    <span class="font-body text-body-md text-light-on-surface-variant">Peningkatan efisiensi instalasi pengolahan air berkapasitas produksi 450 liter per detik tanpa mengganggu jadwal aliran harian.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="material-symbols-outlined text-title-md text-light-secondary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
-                                    <span class="font-body text-body-md text-light-on-surface-variant">Pemantauan tekanan pipa distribusi secara berkala di wilayah Tanjungpinang Timur, Bukit Bestari, dan Bintan Timur.</span>
-                                </li>
-                            </ul>
                         </div>
 
                         <!-- Share & Copy Link Bar -->
@@ -133,7 +116,7 @@
                 <!-- Right Column: Related News & Quick Services -->
                 <aside class="lg:col-span-4 flex flex-col gap-6">
                     <!-- Related Articles -->
-                    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col gap-5">
+                    <div data-reveal="right" data-reveal-delay="80" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col gap-5">
                         <h2 class="font-headline text-headline-sm text-light-on-surface border-b border-light-outline-variant pb-3">Berita Terkait</h2>
 
                         <div class="flex flex-col divide-y divide-light-outline-variant">
@@ -152,7 +135,7 @@
                     </div>
 
                     <!-- Quick Customer Support Card -->
-                    <div class="bg-light-primary text-light-on-primary rounded-md shadow-sm p-6 flex flex-col gap-4">
+                    <div data-reveal="right" data-reveal-delay="160" class="bg-light-primary text-light-on-primary rounded-md shadow-sm p-6 flex flex-col gap-4">
                         <div class="w-11 h-11 rounded bg-light-on-primary/15 text-light-on-primary flex items-center justify-center">
                             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">support_agent</span>
                         </div>
