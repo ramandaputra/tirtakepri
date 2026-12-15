@@ -1,0 +1,37 @@
+<?php
+
+namespace Tests\Feature;
+
+use Tests\TestCase;
+
+class ProfilPageTest extends TestCase
+{
+    public function test_profil_page_renders_successfully(): void
+    {
+        $response = $this->get(route('profil'));
+
+        $response->assertOk();
+        $response->assertViewIs('profil');
+    }
+
+    public function test_profil_page_contains_all_sections_and_shared_navigation(): void
+    {
+        $response = $this->get('/profil');
+
+        $response->assertOk()
+            ->assertSee('Profil Perumda Air Minum Tirta Kepri')
+            ->assertSee('Visi &amp; Misi Perusahaan', false)
+            ->assertSee('Direksi &amp; Bidang Operasional', false)
+            ->assertSee('Umum')
+            ->assertSee('Produksi')
+            ->assertSee('Teknik')
+            ->assertSee('Hubungan Pelanggan')
+            ->assertSee('Keuangan')
+            ->assertSee('Pusat Informasi dan Pelaporan')
+            ->assertSee('Unit Produksi &amp; Wilayah Layanan', false)
+            ->assertSee('Ir. Ahmad Fauzi, M.T.')
+            ->assertSee('Waduk Sei Pulai')
+            ->assertSee('aria-current="page"', false)
+            ->assertSee(route('info-pelanggan'), false);
+    }
+}

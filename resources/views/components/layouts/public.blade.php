@@ -1,0 +1,221 @@
+@props([
+    'title' => 'Perusahaan Umum Daerah Air Minum Tirta Kepri',
+    'activeNav' => 'beranda',
+    'labLabel' => 'Uji Kualitas Air Lab',
+])
+
+@php
+    $isHome = $activeNav === 'beranda';
+    $homeBase = $isHome ? '' : route('home');
+    $globalLayout = \App\Models\LandingContent::publishedDataFor('header-footer');
+    $globalHeader = $globalLayout['header'];
+    $globalFooter = $globalLayout['footer'];
+    $topBarTel = preg_replace('/[^0-9+]/', '', (string) $globalHeader['top_bar_kiri']) ?: '077121540';
+    $footerTel = preg_replace('/[^0-9+]/', '', (string) $globalFooter['kantor']['telepon']) ?: '077121540';
+
+    $routeMap = [
+        'beranda' => $isHome ? '#beranda' : route('home').'#beranda',
+        'profil' => route('profil'),
+        'info-pelanggan' => route('info-pelanggan'),
+        'berita' => route('berita'),
+        'kontak' => route('kontak'),
+    ];
+
+    $navItems = [];
+    foreach ($globalLayout['navbar'] as $navEntry) {
+        if (! ($navEntry['visible'] ?? true)) {
+            continue;
+        }
+        $key = $navEntry['key'];
+        $navItems[] = [
+            'key' => $key,
+            'label' => $navEntry['label'],
+            'href' => $routeMap[$key] ?? route('home'),
+        ];
+    }
+
+    $footerNavLinks = array_map(
+        fn (array $item): array => [
+            'label' => $item['label'],
+            'href' => \App\Support\LandingContentDefaults::resolveNavigationHref($item['tautan'], $isHome, $activeNav),
+        ],
+        $globalFooter['navigasi'],
+    );
+
+    $footerServiceLinks = array_map(
+        fn (array $item): array => [
+            'label' => $item['label'],
+            'href' => \App\Support\LandingContentDefaults::resolveNavigationHref($item['tautan'], $isHome, $activeNav),
+        ],
+        $globalFooter['layanan'],
+    );
+@endphp
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ $title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div class="min-h-screen flex flex-col">
+
+        <!-- Top Utility Bar -->
+        <div class="bg-light-inverse-surface text-light-inverse-on-surface border-b border-light-outline-variant/20">
+            <div class="max-w-[1200px] mx-auto px-4 md:px-6 py-2 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-5">
+                    <a href="tel:{{ $topBarTel }}" class="inline-flex items-center gap-1.5 text-label-sm font-body text-light-inverse-on-surface hover:text-light-inverse-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">call</span>
+                        <span class="tabular-nums">{{ $globalHeader['top_bar_kiri'] }}</span>
+                    </a>
+                    <a href="mailto:layanan@tirtakepri.co.id" class="inline-flex items-center gap-1.5 text-label-sm font-body text-light-inverse-on-surface hover:text-light-inverse-primary transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">mail</span>
+                        <span>layanan@tirtakepri.co.id</span>
+                    </a>
+                </div>
+                <div class="hidden sm:flex items-center gap-4">
+                    <span class="inline-flex items-center gap-1.5 text-label-sm font-body text-light-inverse-on-surface">
+                        <span class="material-symbols-outlined text-body-lg text-brand-green" aria-hidden="true">schedule</span>
+                        <span>{{ $globalHeader['top_bar_kanan'] }}</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sticky Header & Tab Menu -->
+        <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant shadow-sm">
+            <div class="max-w-[1200px] mx-auto px-4 md:px-6 h-20 flex items-center justify-between gap-4">
+                <!-- Brand Logo -->
+                <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+                    <img src="{{ $globalHeader['logo'] }}" alt="Logo {{ $globalHeader['nama_instansi'] }} {{ $globalHeader['subjudul_brand'] }}" class="h-12 w-auto object-contain">
+                    <div class="hidden sm:flex flex-col">
+                        <span class="font-headline text-label-lg text-light-on-surface leading-tight">{{ $globalHeader['nama_instansi'] }}</span>
+                        <span class="font-body text-label-sm text-light-primary">{{ $globalHeader['subjudul_brand'] }}</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Menu -->
+                <nav aria-label="Menu Utama" class="hidden lg:flex items-center gap-1">
+                    @foreach ($navItems as $item)
+                        @php $isActive = $activeNav === $item['key']; @endphp
+                        <a
+                            href="{{ $item['href'] }}"
+                            data-nav-tab="{{ $item['key'] }}"
+                            @if ($isActive) aria-current="page" @endif
+                            class="nav-tab px-3.5 py-2 rounded font-body text-label-lg transition-colors duration-state-change {{ $isActive ? 'text-light-primary bg-light-surface-container-low' : 'text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low' }}"
+                        >
+                            <span>{{ $item['label'] }}</span>
+                        </a>
+                    @endforeach
+                </nav>
+
+                <!-- Header Primary Action + Mobile Menu Trigger -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <a href="{{ $activeNav === 'info-pelanggan' ? '#cek-tagihan' : ($isHome ? '#info-pelanggan' : route('info-pelanggan')) }}" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+                        <span>{{ $globalHeader['cta_label'] }}</span>
+                    </a>
+
+                    <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                        <span id="mobile-menu-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-4 py-4">
+                <nav aria-label="Menu Mobile" class="flex flex-col gap-1">
+                    @foreach ($navItems as $item)
+                        @php $isActive = $activeNav === $item['key']; @endphp
+                        <a
+                            href="{{ $item['href'] }}"
+                            @if ($isActive) aria-current="page" @endif
+                            class="mobile-nav-link px-3 py-2.5 rounded font-body text-label-lg {{ $isActive ? 'text-light-primary bg-light-surface-container-low' : 'text-light-on-surface' }}"
+                        >
+                            {{ $item['label'] }}
+                        </a>
+                    @endforeach
+                    <a href="{{ $activeNav === 'info-pelanggan' ? '#cek-tagihan' : ($isHome ? '#info-pelanggan' : route('info-pelanggan')) }}" class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+                        <span>{{ $globalHeader['cta_label'] }}</span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="flex-1">
+            {{ $slot }}
+        </main>
+
+        <!-- 4-Column Corporate Footer -->
+        <footer class="bg-light-inverse-surface text-light-inverse-on-surface pt-14 pb-8">
+            <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-light-outline-variant/20">
+                <!-- Column 1: Brand -->
+                <div class="flex flex-col gap-4">
+                    <div class="bg-light-surface-container-lowest rounded p-2.5 self-start">
+                        <img src="{{ $globalHeader['logo'] }}" alt="{{ $globalHeader['subjudul_brand'] }}" class="h-10 w-auto object-contain">
+                    </div>
+                    <p class="font-body text-body-md text-light-inverse-on-surface/85">
+                        {{ $globalFooter['deskripsi'] }}
+                    </p>
+                </div>
+
+                <!-- Column 2: Menu Utama -->
+                <div class="flex flex-col gap-3">
+                    <h4 class="font-headline text-title-md text-light-on-primary">Navigasi</h4>
+                    <ul class="flex flex-col gap-2">
+                        @foreach ($footerNavLinks as $link)
+                            <li>
+                                <a href="{{ $link['href'] }}" class="font-body text-body-md text-light-inverse-on-surface/85 hover:text-light-inverse-primary">
+                                    {{ $link['label'] }}
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+
+                <!-- Column 3: Layanan Pelanggan -->
+                <div class="flex flex-col gap-3">
+                    <h4 class="font-headline text-title-md text-light-on-primary">Layanan Pelanggan</h4>
+                    <ul class="flex flex-col gap-2">
+                        @foreach ($footerServiceLinks as $link)
+                            <li><a href="{{ $link['href'] }}" class="font-body text-body-md text-light-inverse-on-surface/85 hover:text-light-inverse-primary">{{ $link['label'] }}</a></li>
+                        @endforeach
+                    </ul>
+                </div>
+
+                <!-- Column 4: Alamat -->
+                <div class="flex flex-col gap-3">
+                    <h4 class="font-headline text-title-md text-light-on-primary">Kantor Pusat</h4>
+                    <p class="font-body text-body-md text-light-inverse-on-surface/85 text-balance">
+                        {{ $globalFooter['kantor']['alamat'] }}
+                    </p>
+                    <a href="tel:{{ $footerTel }}" class="font-mono text-mono-md text-light-inverse-primary tabular-nums hover:underline">
+                        {{ $globalFooter['kantor']['telepon'] }}
+                    </a>
+                    <a href="{{ $globalFooter['kantor']['peta_url'] }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-body text-label-sm text-light-inverse-on-surface/85 hover:text-light-inverse-primary">
+                        <span>Lihat Peta Lokasi</span>
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="max-w-[1200px] mx-auto px-4 md:px-6 pt-6 flex flex-wrap items-center justify-between gap-4">
+                <p class="font-body text-label-sm text-light-inverse-on-surface/75">
+                    {{ $globalFooter['hak_cipta'] }}
+                </p>
+                <p class="font-body text-label-sm text-light-inverse-on-surface/75">
+                    Budaya Bersih &amp; Melayani
+                </p>
+            </div>
+        </footer>
+
+    </div>
+</body>
+</html>
