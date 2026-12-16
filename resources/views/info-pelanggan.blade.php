@@ -15,6 +15,7 @@
     $tarifGroups = collect($tarif)->groupBy('kelompok');
     $dendaGroups = collect($dendaKeterlambatan)->groupBy('kelompok');
     $parseRupiah = static fn (string $value): int => (int) preg_replace('/\D/', '', $value);
+    $formatSimRp = static fn (int $amount): string => 'Rp '.number_format($amount, 0, ',', '.');
     $simulatorTarifs = collect($tarif)->map(function (array $row) use ($bebanByKey, $parseRupiah): array {
         return [
             'kode' => $row['kode'],
@@ -32,12 +33,6 @@
     $defaultSimTarif = collect($simulatorTarifs)->firstWhere('kode', '2.B') ?? $simulatorTarifs[0];
     $jadwalPengaliran = $content['jadwal_pengaliran'];
     $pasangBaru = $content['pasang_baru'];
-    $statusStyles = [
-        'Pemeliharaan' => 'bg-light-tertiary-container text-light-on-tertiary-container',
-        'Gangguan' => 'bg-light-error-container text-light-on-error-container',
-        'Bergilir' => 'bg-light-primary-container text-light-on-primary-container',
-        'Normal' => 'bg-light-secondary-container text-light-on-secondary-container',
-    ];
     $onlineIcons = [
         'shopping_bag',
         'shopping_cart',
@@ -350,7 +345,7 @@
 
                             <label class="sm:col-span-4 flex flex-col gap-1.5">
                                 <span class="font-body text-label-lg text-light-on-surface">Pemakaian (m³)</span>
-                                <input id="sim-pemakaian" type="number" min="0" step="1" value="22" placeholder="0" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                                <input id="sim-pemakaian" type="number" min="0" step="1" value="0" placeholder="0" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                             </label>
                         </form>
 
@@ -359,32 +354,32 @@
                                 <span class="font-body text-label-sm text-light-on-surface-variant">Estimasi Total Tagihan</span>
                                 <span id="sim-out-golongan" class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-body text-label-sm">{{ $defaultSimTarif['label'] }}</span>
                             </div>
-                            <p id="sim-out-total" class="font-mono text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums">Rp 111.400</p>
-                            <p id="sim-out-terbilang" class="font-body text-body-md text-light-on-surface-variant">Seratus sebelas ribu empat ratus rupiah</p>
+                            <p id="sim-out-total" class="font-mono text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums">Rp 0</p>
+                            <p id="sim-out-terbilang" class="font-body text-body-md text-light-on-surface-variant">Nol rupiah</p>
                         </div>
                     </div>
 
                     <!-- Rincian Perhitungan -->
                     <div class="h-full rounded bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-center divide-y divide-light-outline-variant">
                         <div class="py-2.5 first:pt-0 flex items-center justify-between gap-3">
-                            <span class="font-body text-body-md text-light-on-surface-variant">Blok I (0–10 m³) &middot; <span id="sim-out-b1-detail" class="font-mono text-label-sm text-light-on-surface">10 m³ &times; Rp 3.600</span></span>
-                            <span id="sim-out-b1-total" class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 36.000</span>
+                            <span class="font-body text-body-md text-light-on-surface-variant">Blok I (0–10 m³) &middot; <span id="sim-out-b1-detail" class="font-mono text-label-sm text-light-on-surface">0 m³ &times; {{ $formatSimRp($defaultSimTarif['tarif'][0]) }}</span></span>
+                            <span id="sim-out-b1-total" class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 0</span>
                         </div>
                         <div class="py-2.5 flex items-center justify-between gap-3">
-                            <span class="font-body text-body-md text-light-on-surface-variant">Blok II (11–20 m³) &middot; <span id="sim-out-b2-detail" class="font-mono text-label-sm text-light-on-surface">10 m³ &times; Rp 4.300</span></span>
-                            <span id="sim-out-b2-total" class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 43.000</span>
+                            <span class="font-body text-body-md text-light-on-surface-variant">Blok II (11–20 m³) &middot; <span id="sim-out-b2-detail" class="font-mono text-label-sm text-light-on-surface">0 m³ &times; {{ $formatSimRp($defaultSimTarif['tarif'][1]) }}</span></span>
+                            <span id="sim-out-b2-total" class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 0</span>
                         </div>
                         <div class="py-2.5 flex items-center justify-between gap-3">
-                            <span class="font-body text-body-md text-light-on-surface-variant">Blok III (21–30 m³) &middot; <span id="sim-out-b3-detail" class="font-mono text-label-sm text-light-on-surface">2 m³ &times; Rp 6.200</span></span>
-                            <span id="sim-out-b3-total" class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 12.400</span>
+                            <span class="font-body text-body-md text-light-on-surface-variant">Blok III (21–30 m³) &middot; <span id="sim-out-b3-detail" class="font-mono text-label-sm text-light-on-surface">0 m³ &times; {{ $formatSimRp($defaultSimTarif['tarif'][2]) }}</span></span>
+                            <span id="sim-out-b3-total" class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 0</span>
                         </div>
                         <div class="py-2.5 flex items-center justify-between gap-3">
-                            <span class="font-body text-body-md text-light-on-surface-variant">Blok IV (&gt; 30 m³) &middot; <span id="sim-out-b4-detail" class="font-mono text-label-sm text-light-on-surface">0 m³ &times; Rp 8.600</span></span>
+                            <span class="font-body text-body-md text-light-on-surface-variant">Blok IV (&gt; 30 m³) &middot; <span id="sim-out-b4-detail" class="font-mono text-label-sm text-light-on-surface">0 m³ &times; {{ $formatSimRp($defaultSimTarif['tarif'][3]) }}</span></span>
                             <span id="sim-out-b4-total" class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 0</span>
                         </div>
                         <div class="py-2.5 last:pb-0 flex items-center justify-between gap-3">
                             <span class="font-body text-label-lg text-light-on-surface">Beban Tetap Bulanan</span>
-                            <span id="sim-out-beban" class="font-mono text-mono-md text-light-primary tabular-nums">Rp 20.000</span>
+                            <span id="sim-out-beban" class="font-mono text-mono-md text-light-primary tabular-nums">Rp 0</span>
                         </div>
                     </div>
                 </div>
@@ -416,15 +411,9 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-fr items-stretch">
                 @foreach ($jadwalPengaliran as $item)
-                    @php
-                        $badgeClasses = $statusStyles[$item['status']] ?? 'bg-light-secondary-container text-light-on-secondary-container';
-                    @endphp
                     <article data-reveal="up" data-reveal-delay="{{ $loop->index * 80 }}" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col justify-between gap-4">
                         <div class="flex flex-col gap-3">
-                            <div class="flex items-center justify-between gap-2">
-                                <h3 class="font-headline text-title-md text-light-on-surface">{{ $item['wilayah'] }}</h3>
-                                <span class="px-2.5 py-0.5 rounded-full {{ $badgeClasses }} font-body text-label-sm">{{ $item['status'] }}</span>
-                            </div>
+                            <h3 class="font-headline text-title-md text-light-on-surface">{{ $item['wilayah'] }}</h3>
                             <x-advisory-details :text="$item['keterangan']" :title="$item['wilayah']" :columns="2" />
                         </div>
                         <span class="font-body text-label-sm text-light-on-surface-variant">Diperbarui: {{ $item['diperbarui'] }}</span>

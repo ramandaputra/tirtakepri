@@ -149,6 +149,7 @@ class AdminKontakTest extends TestCase
             'judul' => 'Draf Judul Jaringan Kantor',
         ];
         $draftPayload['cabang'][0]['wilayah'] = 'Area Pusat Draf';
+        $draftPayload['cabang'][0]['maps_url'] = 'https://maps.google.com/?cid=111111';
 
         $this->actingAs($admin)->put(route('admin.kontak.update'), $draftPayload)
             ->assertRedirect(route('admin.kontak.edit'))
@@ -176,6 +177,7 @@ class AdminKontakTest extends TestCase
             'judul' => 'Daftar Unit Pelayanan Wilayah',
         ];
         $publishPayload['cabang'][0]['wilayah'] = 'Zona Tanjungpinang Kota';
+        $publishPayload['cabang'][0]['maps_url'] = 'https://maps.google.com/?cid=9999999';
 
         $this->actingAs($admin)->put(route('admin.kontak.update'), $publishPayload)
             ->assertRedirect(route('admin.kontak.edit'));
@@ -188,7 +190,8 @@ class AdminKontakTest extends TestCase
             ->assertSee('Silakan lengkapi formulir di bawah untuk respons cepat.')
             ->assertSee('Kantor Pelayanan')
             ->assertSee('Daftar Unit Pelayanan Wilayah')
-            ->assertSee('Zona Tanjungpinang Kota');
+            ->assertSee('Zona Tanjungpinang Kota')
+            ->assertSee('https://maps.google.com/?cid=9999999', false);
     }
 
     /**

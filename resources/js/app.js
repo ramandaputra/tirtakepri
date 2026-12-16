@@ -231,13 +231,19 @@ document.addEventListener('DOMContentLoaded', () => {
             const parsedVol = parseInt(simVolumeInput.value, 10);
             const volume = Number.isNaN(parsedVol) || parsedVol < 0 ? 0 : parsedVol;
 
-            let remaining = Math.max(0, volume - 10);
-            const v2 = Math.min(10, remaining);
-            remaining -= v2;
-            const v3 = Math.min(10, remaining);
-            remaining -= v3;
-            const v4 = Math.max(0, remaining);
-            const blockVolumes = [10, v2, v3, v4];
+            let blockVolumes = [0, 0, 0, 0];
+            let beban = 0;
+
+            if (volume > 0) {
+                let remaining = Math.max(0, volume - 10);
+                const v2 = Math.min(10, remaining);
+                remaining -= v2;
+                const v3 = Math.min(10, remaining);
+                remaining -= v3;
+                const v4 = Math.max(0, remaining);
+                blockVolumes = [10, v2, v3, v4];
+                beban = selected.beban || 0;
+            }
 
             let usageSubtotal = 0;
             blockVolumes.forEach((vol, index) => {
@@ -247,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const el = blockOutputs[index];
                 if (el.detail) {
-                    const suffix = index === 0 && volume < 10 ? ' m³ (min.)' : ' m³';
+                    const suffix = index === 0 && volume > 0 && volume < 10 ? ' m³ (min.)' : ' m³';
                     el.detail.textContent = `${vol}${suffix} × ${formatRp(rate)}`;
                 }
                 if (el.total) {
@@ -255,7 +261,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
 
-            const beban = selected.beban || 0;
             const total = usageSubtotal + beban;
 
             if (outGolongan) outGolongan.textContent = selected.label;

@@ -99,7 +99,7 @@ class AdminInfoPelangganTest extends TestCase
             ->assertSee('Rp 22.000')
             ->assertSee('Rp 11.000')
             ->assertSee('Rp 12.000')
-            ->assertSee('Bergilir')
+            ->assertDontSee('>Bergilir</span>', false)
             ->assertSee('Pengaliran bergilir zona Timur setiap pukul 06.00 – 18.00 WIB.')
             ->assertSee('Instalasi meter air diselesaikan maksimal 5 hari kerja setelah pembayaran.');
     }

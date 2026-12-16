@@ -885,16 +885,16 @@ class LandingContentDefaults
             ],
             'saluran' => [
                 'call_center' => [
-                    'value' => '(0771) 21574',
-                    'keterangan' => 'Layanan pengaduan kebocoran pipa induk dan gangguan distribusi darurat.',
+                    'value' => '+62 (0771) 21574',
+                    'keterangan' => 'Respon cepat jam kerja untuk pengaduan kebocoran pipa induk dan gangguan distribusi darurat.',
                 ],
                 'whatsapp' => [
                     'value' => '+62 812-7018-2886',
-                    'keterangan' => 'Kirim foto angka meteran atau titik lokasi gangguan pipa melalui WhatsApp resmi 24 jam.',
+                    'keterangan' => 'Kirim foto angka meteran atau titik lokasi gangguan pipa melalui WhatsApp resmi.',
                 ],
                 'email' => [
                     'value' => 'perumda@tirtakepri.co.id',
-                    'keterangan' => 'Korespondensi resmi instansi, permohonan data, dan layanan administrasi pelanggan.',
+                    'keterangan' => 'Korespondensi resmi instansi, permohonan data, dan pengiriman pengaduan pelanggan.',
                 ],
             ],
             'kantor_pusat' => [
@@ -911,7 +911,7 @@ class LandingContentDefaults
                 'pesan_konfirmasi' => 'Terima kasih, pesan Anda telah diterima oleh tim layanan Tirta Kepri.',
             ],
             'cabang_section' => [
-                'badge' => 'Jaringan Kantor',
+                'badge' => 'Layanan Pelanggan',
                 'judul' => 'Kantor Cabang & Loket Resmi',
             ],
             'cabang' => [
@@ -919,8 +919,17 @@ class LandingContentDefaults
                     'wilayah' => 'Tanjungpinang',
                     'label' => 'Wilayah Tanjungpinang',
                     'color' => 'text-light-primary',
-                    'nama' => 'Kantor Pusat & Loket Utama',
+                    'nama' => 'Kantor Pusat',
                     'alamat' => 'Jl. MT Haryono No. 87, Tanjungpinang, Kepulauan Riau 29122.',
+                    'maps_url' => 'https://maps.google.com/?cid=9360486241988937357',
+                ],
+                [
+                    'wilayah' => 'Bintan Utara',
+                    'label' => 'Wilayah Bintan Utara',
+                    'color' => 'text-light-secondary',
+                    'nama' => 'Kantor Cabang Tanjung Uban',
+                    'alamat' => 'Jl. Bhakti Praja No. 69, Tanjung Uban, Kabupaten Bintan.',
+                    'maps_url' => 'https://maps.google.com/?cid=1819219183029372005',
                 ],
                 [
                     'wilayah' => 'Bintan Timur',
@@ -928,13 +937,7 @@ class LandingContentDefaults
                     'color' => 'text-light-secondary',
                     'nama' => 'Kantor Cabang Kijang',
                     'alamat' => 'Jl. Kolong Enam, Kijang, Kabupaten Bintan.',
-                ],
-                [
-                    'wilayah' => 'Bintan Utara',
-                    'label' => 'Wilayah Bintan Utara',
-                    'color' => 'text-light-secondary',
-                    'nama' => 'Kantor Cabang Tanjung Uban',
-                    'alamat' => 'Jl. Bhakti Praja Nomor 69, Tanjung Uban, Kabupaten Bintan.',
+                    'maps_url' => 'https://maps.google.com/?cid=5831706820487119074',
                 ],
             ],
         ];
@@ -1024,7 +1027,7 @@ class LandingContentDefaults
             'sosial' => [
                 'instagram' => 'https://www.instagram.com/tirtakepri',
                 'facebook' => 'https://www.facebook.com/pdamtirtakepri',
-                'twitter' => 'https://twitter.com/tirtakepri',
+                'twitter' => 'https://x.com/PDAMTirtaKepri',
             ],
             'pasang_baru_modal' => [
                 'judul' => 'Pendaftaran Pasang Baru',

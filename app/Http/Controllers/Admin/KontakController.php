@@ -41,6 +41,7 @@ class KontakController extends Controller
                 'label' => $item['label'] ?? null,
                 'nama' => $item['nama'],
                 'alamat' => $item['alamat'],
+                'maps_url' => $item['maps_url'] ?? null,
             ], static fn (mixed $value): bool => $value !== null));
         }
 

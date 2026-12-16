@@ -57,6 +57,7 @@ class UpdateKontakContentRequest extends FormRequest
             'cabang.*.label' => ['nullable', 'string', 'max:80'],
             'cabang.*.nama' => ['required', 'string', 'max:120'],
             'cabang.*.alamat' => ['required', 'string', 'max:250'],
+            'cabang.*.maps_url' => ['nullable', 'url', 'max:300'],
         ];
     }
 }

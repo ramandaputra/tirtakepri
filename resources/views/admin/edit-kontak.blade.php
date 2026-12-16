@@ -182,6 +182,10 @@
                             <label for="cabang-{{ $index }}-alamat" class="font-body text-label-sm text-light-on-surface-variant">Alamat Lengkap</label>
                             <input id="cabang-{{ $index }}-alamat" name="cabang[{{ $index }}][alamat]" type="text" required value="{{ old("cabang.{$index}.alamat", $item['alamat']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                         </div>
+                        <div class="flex flex-col gap-1">
+                            <label for="cabang-{{ $index }}-maps" class="font-body text-label-sm text-light-on-surface-variant">Tautan Google Maps</label>
+                            <input id="cabang-{{ $index }}-maps" name="cabang[{{ $index }}][maps_url]" type="url" required value="{{ old("cabang.{$index}.maps_url", $item['maps_url'] ?? '') }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-label-sm text-light-primary focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                        </div>
                     </div>
                 @endforeach
             </div>

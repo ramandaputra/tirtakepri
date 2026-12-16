@@ -38,43 +38,192 @@
         </div>
     </section>
 
-    <!-- SECTION 1: 3-COLUMN QUICK CONTACT CHANNELS -->
+    <!-- SECTION 1: 6-CARD SERVICE CHANNELS & BRANCH LOCATIONS + SOCIAL STRIP -->
     <section class="bg-light-surface-container-low py-12 md:py-16">
-        <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-fr items-stretch">
-            <a href="tel:{{ $callCenterTel }}" data-reveal="up" data-reveal-delay="0" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col gap-3 hover:border-light-primary transition-colors duration-state-change">
-                <div class="w-12 h-12 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center">
-                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">support_agent</span>
-                </div>
-                <h2 class="font-headline text-title-md text-light-on-surface">Call Center 24 Jam</h2>
-                <p class="font-mono text-mono-md text-light-primary tabular-nums">{{ $saluran['call_center']['value'] }}</p>
-                <p class="font-body text-body-md text-light-on-surface-variant">{{ $saluran['call_center']['keterangan'] }}</p>
-            </a>
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 flex flex-col gap-8">
+            <div class="flex flex-col gap-2 max-w-2xl" data-reveal="up">
+                <span class="font-body text-label-sm text-light-primary">{{ $cabangSection['badge'] }}</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{{ $cabangSection['judul'] }}</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                    Pilih kantor layanan atau saluran bantuan resmi Perumda Air Minum Tirta Kepri yang Anda butuhkan.
+                </p>
+            </div>
 
-            <a href="https://wa.me/{{ $waHref }}" target="_blank" rel="noopener noreferrer" data-reveal="up" data-reveal-delay="80" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col gap-3 hover:border-light-primary transition-colors duration-state-change">
-                <div class="w-12 h-12 rounded bg-light-surface-container-low text-light-secondary flex items-center justify-center">
-                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat</span>
-                </div>
-                <h2 class="font-headline text-title-md text-light-on-surface">WhatsApp Pengaduan</h2>
-                <p class="font-mono text-mono-md text-light-secondary tabular-nums">{{ $saluran['whatsapp']['value'] }}</p>
-                <p class="font-body text-body-md text-light-on-surface-variant">{{ $saluran['whatsapp']['keterangan'] }}</p>
-            </a>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr items-stretch">
+                @foreach ($cabang as $branch)
+                    @php
+                        $branchIcon = $loop->first ? 'apartment' : 'location_on';
+                        $branchMapsUrl = $branch['maps_url'] ?? 'https://maps.google.com/?q='.urlencode((string) $branch['alamat']);
+                    @endphp
+                    <article data-reveal="up" data-reveal-delay="{{ $loop->index * 70 }}" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col justify-between gap-5 hover:border-light-primary transition-colors duration-state-change">
+                        <div class="flex flex-col gap-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="w-11 h-11 rounded bg-light-surface-container-low {{ $branch['color'] }} flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">{{ $branchIcon }}</span>
+                                </div>
+                                <span class="font-body text-label-sm {{ $branch['color'] }}">{{ $branch['wilayah'] }}</span>
+                            </div>
+                            <h3 class="font-headline text-title-md text-light-on-surface">{{ $branch['nama'] }}</h3>
+                            <p class="font-body text-body-md text-light-on-surface-variant">{{ $branch['alamat'] }}</p>
+                        </div>
 
-            <a href="mailto:{{ $saluran['email']['value'] }}" data-reveal="up" data-reveal-delay="160" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col gap-3 hover:border-light-primary transition-colors duration-state-change">
-                <div class="w-12 h-12 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center">
-                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mail</span>
-                </div>
-                <h2 class="font-headline text-title-md text-light-on-surface">Email Resmi</h2>
-                <p class="font-body text-body-lg text-light-primary">{{ $saluran['email']['value'] }}</p>
-                <p class="font-body text-body-md text-light-on-surface-variant">{{ $saluran['email']['keterangan'] }}</p>
-            </a>
+                        <a
+                            href="{{ $branchMapsUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-primary font-body text-label-lg hover:border-light-primary hover:bg-light-surface-container transition-colors duration-state-change"
+                        >
+                            <span>Buka Maps</span>
+                            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">open_in_new</span>
+                        </a>
+                    </article>
+                @endforeach
+
+                <!-- Call Center -->
+                <article data-reveal="up" data-reveal-delay="210" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col justify-between gap-5 hover:border-light-primary transition-colors duration-state-change">
+                    <div class="flex flex-col gap-3">
+                        <div class="w-11 h-11 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center">
+                            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">support_agent</span>
+                        </div>
+                        <h3 class="font-headline text-title-md text-light-on-surface">Call Center 24 Jam</h3>
+                        <p class="font-mono text-mono-md text-light-primary tabular-nums">{{ $saluran['call_center']['value'] }}</p>
+                        <p class="font-body text-body-md text-light-on-surface-variant">{{ $saluran['call_center']['keterangan'] }}</p>
+                    </div>
+
+                    <a
+                        href="tel:{{ $callCenterTel }}"
+                        class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-primary font-body text-label-lg hover:border-light-primary hover:bg-light-surface-container transition-colors duration-state-change"
+                    >
+                        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">call</span>
+                        <span>Panggil</span>
+                    </a>
+                </article>
+
+                <!-- WhatsApp Pengaduan -->
+                <article data-reveal="up" data-reveal-delay="280" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col justify-between gap-5 hover:border-light-primary transition-colors duration-state-change">
+                    <div class="flex flex-col gap-3">
+                        <div class="w-11 h-11 rounded bg-light-surface-container-low text-light-secondary flex items-center justify-center">
+                            <i class="bi bi-whatsapp text-headline-sm" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="font-headline text-title-md text-light-on-surface">WhatsApp Pengaduan</h3>
+                        <p class="font-mono text-mono-md text-light-secondary tabular-nums">{{ $saluran['whatsapp']['value'] }}</p>
+                        <p class="font-body text-body-md text-light-on-surface-variant">{{ $saluran['whatsapp']['keterangan'] }}</p>
+                    </div>
+
+                    <a
+                        href="https://wa.me/{{ $waHref }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-secondary font-body text-label-lg hover:border-light-secondary hover:bg-light-surface-container transition-colors duration-state-change"
+                    >
+                        <i class="bi bi-whatsapp text-body-lg" aria-hidden="true"></i>
+                        <span>Chat WhatsApp</span>
+                    </a>
+                </article>
+
+                <!-- Email Resmi -->
+                <article data-reveal="up" data-reveal-delay="350" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col justify-between gap-5 hover:border-light-primary transition-colors duration-state-change">
+                    <div class="flex flex-col gap-3">
+                        <div class="w-11 h-11 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center">
+                            <i class="bi bi-envelope-fill text-headline-sm" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="font-headline text-title-md text-light-on-surface">Email Resmi</h3>
+                        <p class="font-body text-body-lg text-light-primary">{{ $saluran['email']['value'] }}</p>
+                        <p class="font-body text-body-md text-light-on-surface-variant">{{ $saluran['email']['keterangan'] }}</p>
+                    </div>
+
+                    <a
+                        href="mailto:{{ $saluran['email']['value'] }}"
+                        class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-primary font-body text-label-lg hover:border-light-primary hover:bg-light-surface-container transition-colors duration-state-change"
+                    >
+                        <i class="bi bi-send text-body-lg" aria-hidden="true"></i>
+                        <span>Kirim Email</span>
+                    </a>
+                </article>
+            </div>
         </div>
     </section>
 
-    <!-- SECTION 2: FORMULIR PENGADUAN & KANTOR PUSAT -->
-    <section id="formulir-kontak" class="bg-light-surface-container-lowest py-16">
+    <!-- SECTION 2: SOSIAL MEDIA KAMI (Instagram, Facebook, X) -->
+    <section id="sosial-media" class="bg-light-surface-container-lowest py-14 md:py-16">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 flex flex-col gap-8">
+            <div class="flex flex-col gap-2 max-w-xl" data-reveal="up">
+                <span class="font-body text-label-sm text-light-primary">Update &amp; Informasi Resmi</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Sosial Media Kami</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                    Ikuti kanal media sosial resmi Perumda Air Minum Tirta Kepri untuk pembaruan layanan dan pengumuman distribusi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-fr items-stretch">
+                <a
+                    href="{{ $sosial['instagram'] }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-reveal="up"
+                    data-reveal-delay="0"
+                    class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 flex items-center justify-between gap-4 hover:border-light-primary transition-colors duration-state-change"
+                >
+                    <div class="flex items-center gap-4 min-w-0">
+                        <div class="w-11 h-11 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-secondary flex items-center justify-center shrink-0">
+                            <i class="bi bi-instagram text-headline-sm" aria-hidden="true"></i>
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                            <h3 class="font-headline text-title-md text-light-on-surface">Instagram</h3>
+                            <span class="font-body text-body-md text-light-on-surface-variant truncate">@tirtakepri</span>
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">open_in_new</span>
+                </a>
+
+                <a
+                    href="{{ $sosial['facebook'] }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-reveal="up"
+                    data-reveal-delay="80"
+                    class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 flex items-center justify-between gap-4 hover:border-light-primary transition-colors duration-state-change"
+                >
+                    <div class="flex items-center gap-4 min-w-0">
+                        <div class="w-11 h-11 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+                            <i class="bi bi-facebook text-headline-sm" aria-hidden="true"></i>
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                            <h3 class="font-headline text-title-md text-light-on-surface">Facebook</h3>
+                            <span class="font-body text-body-md text-light-on-surface-variant truncate">@pdamtirtakepri</span>
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">open_in_new</span>
+                </a>
+
+                <a
+                    href="{{ $sosial['twitter'] }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-reveal="up"
+                    data-reveal-delay="160"
+                    class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 flex items-center justify-between gap-4 hover:border-light-primary transition-colors duration-state-change"
+                >
+                    <div class="flex items-center gap-4 min-w-0">
+                        <div class="w-11 h-11 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center shrink-0">
+                            <i class="bi bi-twitter-x text-headline-sm" aria-hidden="true"></i>
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                            <h3 class="font-headline text-title-md text-light-on-surface">X</h3>
+                            <span class="font-body text-body-md text-light-on-surface-variant truncate">@PDAMTirtaKepri</span>
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">open_in_new</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: FORMULIR PENGADUAN & KANTOR PUSAT -->
+    <section id="formulir-kontak" class="bg-light-surface-container-low py-16">
         <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
             <!-- Contact Form -->
-            <div data-reveal="left" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 md:p-8 flex flex-col justify-between">
+            <div data-reveal="left" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 md:p-8 flex flex-col justify-between">
                 <div class="flex flex-col gap-2 mb-6">
                     <span class="font-body text-label-sm text-light-primary">Formulir Daring</span>
                     <h2 class="font-headline text-headline-md text-light-on-surface">{{ $formulir['judul'] }}</h2>
@@ -162,26 +311,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 3: KANTOR CABANG & UNIT PELAYANAN -->
-    <section class="bg-light-surface-container-low py-16">
-        <div class="max-w-[1200px] mx-auto px-4 md:px-6">
-            <div class="flex flex-col gap-2 max-w-xl mb-10" data-reveal="up">
-                <span class="font-body text-label-sm text-light-primary">{{ $cabangSection['badge'] }}</span>
-                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{{ $cabangSection['judul'] }}</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-fr items-stretch">
-                @foreach ($cabang as $branch)
-                    <article data-reveal="up" data-reveal-delay="{{ $loop->index * 80 }}" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-2">
-                        <span class="font-body text-label-sm {{ $branch['color'] }}">{{ $branch['wilayah'] }}</span>
-                        <h3 class="font-headline text-title-md text-light-on-surface">{{ $branch['nama'] }}</h3>
-                        <p class="font-body text-body-md text-light-on-surface-variant">{{ $branch['alamat'] }}</p>
-                    </article>
-                @endforeach
             </div>
         </div>
     </section>
