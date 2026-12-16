@@ -41,4 +41,11 @@ return [
         'tma_timeout' => (int) env('PUSIMPEL_TMA_TIMEOUT', 5),
     ],
 
+    'deploy' => [
+        'github_secret' => env('DEPLOY_WEBHOOK_SECRET'),
+        'branch' => env('DEPLOY_WEBHOOK_BRANCH', 'main'),
+        'script' => base_path('scripts/cpanel-auto-pull.sh'),
+        'log_file' => storage_path('logs/auto-deploy.log'),
+    ],
+
 ];

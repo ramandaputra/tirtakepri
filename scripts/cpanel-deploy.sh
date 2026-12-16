@@ -3,7 +3,12 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_PATH="$(cd "$SCRIPT_DIR/.." && pwd)"
-HOME_CLEAN="${HOME%/}"
+if [ -n "${HOME:-}" ] && [ -d "${HOME%/}/public_html" ]; then
+    HOME_CLEAN="${HOME%/}"
+else
+    HOME_CLEAN="$(cd "$REPO_PATH/../.." && pwd)"
+    export HOME="$HOME_CLEAN"
+fi
 PUBLIC_HTML="${CPANEL_PUBLIC_HTML:-$HOME_CLEAN/public_html}"
 
 export PATH="/opt/cpanel/ea-php85/root/usr/bin:/opt/cpanel/ea-php84/root/usr/bin:/opt/cpanel/ea-php83/root/usr/bin:/opt/alt/php84/usr/bin:/opt/alt/php83/usr/bin:/opt/cpanel/composer/bin:/usr/local/cpanel/3rdparty/bin:/usr/local/bin:/usr/bin:/bin:${PATH:-}"
@@ -36,10 +41,23 @@ export PATH="$(dirname "$PHP_BIN"):$PATH"
 
 cd "$REPO_PATH"
 
-if COMPOSER_BIN="$(command -v composer || true)" && [ -n "$COMPOSER_BIN" ]; then
-    "$COMPOSER_BIN" install --no-dev --optimize-autoloader --no-interaction
-elif [ -x /opt/cpanel/composer/bin/composer ]; then
-    /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction
+NEED_COMPOSER=0
+if [ ! -f "$REPO_PATH/vendor/autoload.php" ]; then
+    NEED_COMPOSER=1
+elif [ -n "${DEPLOY_PREV_SHA:-}" ] && [ -n "${DEPLOY_NEW_SHA:-}" ]; then
+    if git -c "safe.directory=$REPO_PATH" diff --name-only "$DEPLOY_PREV_SHA" "$DEPLOY_NEW_SHA" | grep -qE '^composer\.(json|lock)$'; then
+        NEED_COMPOSER=1
+    fi
+else
+    NEED_COMPOSER=1
+fi
+
+if [ "$NEED_COMPOSER" -eq 1 ]; then
+    if COMPOSER_BIN="$(command -v composer || true)" && [ -n "$COMPOSER_BIN" ]; then
+        "$COMPOSER_BIN" install --no-dev --optimize-autoloader --no-interaction
+    elif [ -x /opt/cpanel/composer/bin/composer ]; then
+        /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction
+    fi
 fi
 
 mkdir -p "$PUBLIC_HTML"

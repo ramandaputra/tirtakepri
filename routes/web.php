@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\CekTagihanController;
 use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\GitHubDeployWebhookController;
 use App\Http\Controllers\InfoPelangganController;
 use App\Http\Controllers\KontakController;
 use App\Http\Controllers\LandingController;
@@ -38,6 +39,8 @@ Route::get('/kontak', KontakController::class)->name('kontak');
 Route::post('/cek-tagihan', CekTagihanController::class)->name('cek-tagihan.lookup');
 
 Route::post('/pesan-kontak', [ContactMessageController::class, 'store'])->name('contact-messages.store');
+
+Route::post('/deploy/github', GitHubDeployWebhookController::class)->name('deploy.github');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
