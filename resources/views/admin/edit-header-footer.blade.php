@@ -70,7 +70,7 @@
                     </div>
                     <div class="flex flex-col gap-1">
                         <label for="header-cta-url" class="font-body text-label-sm text-light-on-surface-variant">Tautan Tombol Aksi Utama</label>
-                        <input id="header-cta-url" name="header[cta_url]" type="text" required value="{{ old('header.cta_url', $header['cta_url'] ?? 'https://tirtakepri.co.id/tarif/') }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                        <input id="header-cta-url" name="header[cta_url]" type="text" required value="{{ old('header.cta_url', $header['cta_url'] ?? 'https://pusimpel.com/tarif/') }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                     </div>
                 </div>
             </section>

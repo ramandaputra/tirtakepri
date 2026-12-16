@@ -989,7 +989,7 @@ class LandingContentDefaults
                 'top_bar_kiri' => 'Call Center: (0771) 21574',
                 'top_bar_kanan' => 'Layanan Kantor: Senin–Jumat, 08.00–15.15 WIB',
                 'cta_label' => 'Simulasi Tagihan',
-                'cta_url' => 'https://tirtakepri.co.id/tarif/',
+                'cta_url' => 'https://pusimpel.com/tarif/',
             ],
             'navbar' => [
                 ['key' => 'beranda', 'label' => 'Beranda', 'visible' => true],

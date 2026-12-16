@@ -11,13 +11,6 @@
     $kontakSection = \App\Models\LandingContent::publishedDataFor('kontak');
     $latestArticles = \App\Models\Article::publishedList()->take(3)->values();
 
-    $advisoryBadgeClasses = [
-        'Pemeliharaan' => 'text-light-tertiary',
-        'Gangguan' => 'text-light-error',
-        'Normal' => 'text-light-secondary',
-        'Info' => 'text-light-primary',
-    ];
-
     $wadukStatusClasses = [
         'Normal' => 'text-light-secondary',
         'Siaga' => 'text-light-tertiary',
@@ -246,13 +239,9 @@
                             @foreach ($advisories as $advisory)
                                 @php
                                     $isWide = $hasMultiLineAdvisory && $isDetailed($advisory);
-                                    $statusColor = $advisoryBadgeClasses[$advisory['status']] ?? 'text-light-primary';
                                 @endphp
                                 <div class="{{ $isWide ? 'sm:col-span-2 pb-4 border-b border-light-outline-variant' : ($hasMultiLineAdvisory ? '' : 'pb-3.5 border-b border-light-outline-variant last:pb-0 last:border-b-0') }} flex flex-col gap-1.5">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span class="font-body text-label-lg text-light-on-surface">{{ $advisory['wilayah'] }}</span>
-                                        <span class="font-body text-label-sm {{ $statusColor }}">{{ $advisory['status'] }}</span>
-                                    </div>
+                                    <span class="font-body text-label-lg text-light-on-surface">{{ $advisory['wilayah'] }}</span>
                                     <x-advisory-details :text="$advisory['keterangan']" :title="$advisory['wilayah']" :columns="$isWide ? 2 : 1" />
                                 </div>
                             @endforeach

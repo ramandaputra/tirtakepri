@@ -129,7 +129,7 @@
 
                 <!-- Header Primary Action + Mobile Menu Trigger -->
                 <div class="flex items-center gap-3 shrink-0">
-                    <a href="{{ $globalHeader['cta_url'] ?? 'https://tirtakepri.co.id/tarif/' }}" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <a href="{{ $globalHeader['cta_url'] ?? 'https://pusimpel.com/tarif/' }}" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">calculate</span>
                         <span>{{ $globalHeader['cta_label'] }}</span>
                     </a>
@@ -153,7 +153,7 @@
                             {{ $item['label'] }}
                         </a>
                     @endforeach
-                    <a href="{{ $globalHeader['cta_url'] ?? 'https://tirtakepri.co.id/tarif/' }}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                    <a href="{{ $globalHeader['cta_url'] ?? 'https://pusimpel.com/tarif/' }}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">calculate</span>
                         <span>{{ $globalHeader['cta_label'] }}</span>
                     </a>
