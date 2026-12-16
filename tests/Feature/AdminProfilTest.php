@@ -133,6 +133,110 @@ class AdminProfilTest extends TestCase
         ]);
     }
 
+    public function test_admin_can_save_draft_and_publish_all_extended_profil_sections_and_descriptions(): void
+    {
+        $admin = User::factory()->create();
+
+        $draftPayload = $this->basePayload('draft');
+        $draftPayload['banner'] = [
+            'breadcrumb' => 'Draf Profil',
+            'judul' => 'Draf Banner Profil Perusahaan',
+            'deskripsi' => 'Draf keterangan banner halaman profil.',
+        ];
+        $draftPayload['identitas']['badge'] = 'Draf Identitas';
+        $draftPayload['identitas']['deskripsi_sekunder'] = 'Draf uraian sejarah lanjutan perusahaan.';
+        $draftPayload['identitas']['tahun_berdiri_label'] = 'Sejak Tahun (Draf)';
+        $draftPayload['identitas']['pelanggan_aktif_label'] = 'Pelanggan Terdaftar (Draf)';
+        $draftPayload['identitas']['kapasitas_produksi_label'] = 'Area Operasional (Draf)';
+        $draftPayload['visi_misi']['section_badge'] = 'Draf Visi Misi';
+        $draftPayload['visi_misi']['section_judul'] = 'Draf Arah Kebijakan';
+        $draftPayload['direksi']['section_badge'] = 'Draf Pimpinan';
+        $draftPayload['direksi']['section_judul'] = 'Draf Struktur Bidang';
+        $draftPayload['direksi']['bidang'] = array_map(
+            fn (int $i): array => [
+                'nama' => "Bidang Draf {$i}",
+                'deskripsi' => "Deskripsi draf bidang ke-{$i}.",
+            ],
+            range(1, 6),
+        );
+        $draftPayload['infrastruktur']['section_badge'] = 'Draf Infrastruktur';
+        $draftPayload['infrastruktur']['section_judul'] = 'Draf Fasilitas IPA';
+        $draftPayload['infrastruktur']['units'] = array_map(
+            fn (int $i): array => [
+                'kategori' => "Kategori Draf {$i}",
+                'nama' => "Unit Draf {$i}",
+                'deskripsi' => "Keterangan draf unit ke-{$i}.",
+            ],
+            range(1, 4),
+        );
+
+        $this->actingAs($admin)->put(route('admin.profil.update'), $draftPayload)
+            ->assertRedirect(route('admin.profil.edit'))
+            ->assertSessionHas('status', 'Draf perubahan Profil tersimpan.');
+
+        $this->get(route('profil'))
+            ->assertOk()
+            ->assertDontSee('Draf Banner Profil Perusahaan')
+            ->assertDontSee('Deskripsi draf bidang ke-1.');
+
+        $this->actingAs($admin)->get(route('admin.profil.edit'))
+            ->assertOk()
+            ->assertSee('Draf Banner Profil Perusahaan')
+            ->assertSee('Deskripsi draf bidang ke-1.')
+            ->assertSee('Keterangan draf unit ke-1.');
+
+        $publishPayload = $draftPayload;
+        $publishPayload['action'] = 'publish';
+        $publishPayload['banner'] = [
+            'breadcrumb' => 'Profil Korporasi',
+            'judul' => 'Tentang Perumda Air Minum Tirta Kepri',
+            'deskripsi' => 'Sejarah pengabdian dan penguatan infrastruktur air bersih.',
+        ];
+        $publishPayload['identitas']['badge'] = 'Jati Diri BUMD';
+        $publishPayload['identitas']['deskripsi_sekunder'] = 'Komitmen mutu dan pelayanan prima di Kepulauan Riau.';
+        $publishPayload['identitas']['tahun_berdiri_label'] = 'Tahun Pendirian';
+        $publishPayload['identitas']['pelanggan_aktif_label'] = 'Sambungan Pelanggan';
+        $publishPayload['identitas']['kapasitas_produksi_label'] = 'Cakupan Wilayah';
+        $publishPayload['visi_misi']['section_badge'] = 'Komitmen Strategis';
+        $publishPayload['visi_misi']['section_judul'] = 'Visi & Misi Utama';
+        $publishPayload['direksi']['section_badge'] = 'Tata Kelola';
+        $publishPayload['direksi']['section_judul'] = 'Direksi & Enam Bidang';
+        $publishPayload['direksi']['bidang'][0] = [
+            'nama' => 'Bidang Administrasi & Umum',
+            'deskripsi' => 'Mengelola SDM, tata usaha, dan aset perusahaan secara profesional.',
+        ];
+        $publishPayload['infrastruktur']['section_badge'] = 'Aset Produksi';
+        $publishPayload['infrastruktur']['section_judul'] = 'Waduk & Cabang Pelayanan';
+        $publishPayload['infrastruktur']['units'][0] = [
+            'kategori' => 'Sumber Air Utama',
+            'nama' => 'Waduk Sei Pulai Baru',
+            'deskripsi' => 'Menopang pasokan air baku wilayah inti Tanjungpinang.',
+        ];
+
+        $this->actingAs($admin)->put(route('admin.profil.update'), $publishPayload)
+            ->assertRedirect(route('admin.profil.edit'));
+
+        $this->get(route('profil'))
+            ->assertOk()
+            ->assertSee('Profil Korporasi')
+            ->assertSee('Tentang Perumda Air Minum Tirta Kepri')
+            ->assertSee('Jati Diri BUMD')
+            ->assertSee('Komitmen mutu dan pelayanan prima di Kepulauan Riau.')
+            ->assertSee('Tahun Pendirian')
+            ->assertSee('Sambungan Pelanggan')
+            ->assertSee('Cakupan Wilayah')
+            ->assertSee('Komitmen Strategis')
+            ->assertSee('Visi &amp; Misi Utama', false)
+            ->assertSee('Tata Kelola')
+            ->assertSee('Direksi &amp; Enam Bidang', false)
+            ->assertSee('Bidang Administrasi &amp; Umum', false)
+            ->assertSee('Mengelola SDM, tata usaha, dan aset perusahaan secara profesional.')
+            ->assertSee('Aset Produksi')
+            ->assertSee('Sumber Air Utama')
+            ->assertSee('Waduk Sei Pulai Baru')
+            ->assertSee('Menopang pasokan air baku wilayah inti Tanjungpinang.');
+    }
+
     /**
      * Build a valid Profil CMS update payload from defaults.
      *

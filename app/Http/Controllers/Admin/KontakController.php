@@ -36,16 +36,31 @@ class KontakController extends Controller
 
         $cabang = [];
         foreach (array_values($validated['cabang']) as $index => $item) {
-            $cabang[] = array_merge($existing['cabang'][$index] ?? [], [
+            $cabang[] = array_merge($existing['cabang'][$index] ?? [], array_filter([
+                'wilayah' => $item['wilayah'] ?? null,
+                'label' => $item['label'] ?? null,
                 'nama' => $item['nama'],
                 'alamat' => $item['alamat'],
-            ]);
+            ], static fn (mixed $value): bool => $value !== null));
         }
 
+        $bannerIncoming = isset($validated['banner'])
+            ? array_filter($validated['banner'], static fn (mixed $value): bool => $value !== null)
+            : [];
+        $formulirIncoming = array_filter(
+            $validated['formulir'],
+            static fn (mixed $value): bool => $value !== null,
+        );
+        $cabangSectionIncoming = isset($validated['cabang_section'])
+            ? array_filter($validated['cabang_section'], static fn (mixed $value): bool => $value !== null)
+            : [];
+
         $payload = LandingContentDefaults::mergeForSlug('kontak', [
+            'banner' => array_merge($existing['banner'], $bannerIncoming),
             'saluran' => $validated['saluran'],
             'kantor_pusat' => array_merge($existing['kantor_pusat'], $validated['kantor_pusat']),
-            'formulir' => $validated['formulir'],
+            'formulir' => array_merge($existing['formulir'], $formulirIncoming),
+            'cabang_section' => array_merge($existing['cabang_section'], $cabangSectionIncoming),
             'cabang' => $cabang,
         ]);
 

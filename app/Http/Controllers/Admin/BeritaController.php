@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\UpdateBeritaBannerContentRequest;
 use App\Http\Requests\UpdateBeritaContentRequest;
 use App\Models\Article;
+use App\Models\LandingContent;
 use App\Support\ArticleDefaults;
 use App\Support\CmsImageStorage;
+use App\Support\LandingContentDefaults;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 
@@ -30,10 +33,34 @@ class BeritaController extends Controller
             'Menunggu' => $articles->where('status', 'Menunggu')->count(),
         ];
 
+        $bannerRecord = LandingContent::findBySlug('berita-banner');
+
         return view('admin.berita.index', [
             'articles' => $articles,
             'counts' => $counts,
+            'banner' => LandingContent::editableDataFor('berita-banner'),
+            'bannerStatus' => $bannerRecord?->status ?? 'published',
         ]);
+    }
+
+    /**
+     * Persist draft or published updates for the Berita page header banner.
+     */
+    public function updateBanner(UpdateBeritaBannerContentRequest $request): RedirectResponse
+    {
+        $validated = $request->validated();
+        $existing = LandingContent::editableDataFor('berita-banner');
+        $payload = LandingContentDefaults::mergeForSlug('berita-banner', $validated['banner']);
+
+        LandingContent::saveContent('berita-banner', $validated['action'], $payload, $existing);
+
+        $message = $validated['action'] === 'publish'
+            ? 'Banner halaman Berita berhasil diterbitkan ke situs publik.'
+            : 'Draf perubahan banner Berita tersimpan.';
+
+        return redirect()
+            ->route('admin.berita.index')
+            ->with('status', $message);
     }
 
     /**

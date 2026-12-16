@@ -1,5 +1,5 @@
 @php
-    $content = $content ?? \App\Models\LandingContent::publishedDataFor('profil');
+    $banner = $content['banner'];
     $identitas = $content['identitas'];
     $visiMisi = $content['visi_misi'];
     $direksi = $content['direksi'];
@@ -19,15 +19,15 @@
             <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-label-sm text-light-inverse-on-surface/80">
                 <a href="{{ route('home') }}" class="hover:text-light-inverse-primary transition-colors duration-state-change">Beranda</a>
                 <span class="material-symbols-outlined text-label-sm" aria-hidden="true">chevron_right</span>
-                <span class="text-light-inverse-primary">Profil Perusahaan</span>
+                <span class="text-light-inverse-primary">{{ $banner['breadcrumb'] }}</span>
             </nav>
 
             <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance max-w-3xl">
-                Profil Perumda Air Minum Tirta Kepri
+                {{ $banner['judul'] }}
             </h1>
 
             <p class="font-body text-body-lg text-light-inverse-on-surface/90 max-w-prose text-pretty">
-                Mengenal sejarah, visi, misi, tata kelola organisasi, serta infrastruktur penyediaan air minum bersih di Provinsi Kepulauan Riau.
+                {{ $banner['deskripsi'] }}
             </p>
         </div>
     </section>
@@ -43,7 +43,7 @@
 
             <div class="lg:col-span-6 flex flex-col gap-5" data-reveal="right" data-reveal-delay="80">
                 <span class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-variant text-light-primary">
-                    <span class="font-body text-label-sm">Tentang Kami</span>
+                    <span class="font-body text-label-sm">{{ $identitas['badge'] }}</span>
                 </span>
 
                 <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
@@ -62,15 +62,15 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-light-outline-variant">
                     <div class="flex flex-col gap-1">
                         <span class="font-headline text-headline-md text-light-primary tabular-nums" data-countup data-countup-delay="120">{{ $identitas['tahun_berdiri'] }}</span>
-                        <span class="font-body text-label-sm text-light-on-surface-variant">Tahun Berdiri</span>
+                        <span class="font-body text-label-sm text-light-on-surface-variant">{{ $identitas['tahun_berdiri_label'] }}</span>
                     </div>
                     <div class="flex flex-col gap-1">
                         <span class="font-headline text-headline-md text-light-secondary tabular-nums" data-countup data-countup-delay="210">{{ $identitas['pelanggan_aktif'] }}</span>
-                        <span class="font-body text-label-sm text-light-on-surface-variant">Pelanggan Aktif</span>
+                        <span class="font-body text-label-sm text-light-on-surface-variant">{{ $identitas['pelanggan_aktif_label'] }}</span>
                     </div>
                     <div class="flex flex-col gap-1">
                         <span class="font-headline text-headline-md text-light-primary tabular-nums" data-countup data-countup-delay="300">{{ $identitas['kapasitas_produksi'] }}</span>
-                        <span class="font-body text-label-sm text-light-on-surface-variant">Wilayah Layanan</span>
+                        <span class="font-body text-label-sm text-light-on-surface-variant">{{ $identitas['kapasitas_produksi_label'] }}</span>
                     </div>
                 </div>
             </div>
@@ -81,8 +81,8 @@
     <section class="bg-light-surface-container-low py-16">
         <div class="max-w-[1200px] mx-auto px-4 md:px-6">
             <div class="flex flex-col gap-2 max-w-xl mb-10" data-reveal="up">
-                <span class="font-body text-label-sm text-light-secondary">Arah &amp; Komitmen</span>
-                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Visi &amp; Misi Perusahaan</h2>
+                <span class="font-body text-label-sm text-light-secondary">{{ $visiMisi['section_badge'] }}</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{{ $visiMisi['section_judul'] }}</h2>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
@@ -126,8 +126,8 @@
     <section class="bg-light-surface-container-lowest py-16">
         <div class="max-w-[1200px] mx-auto px-4 md:px-6">
             <div class="flex flex-col gap-2 max-w-xl mb-10" data-reveal="up">
-                <span class="font-body text-label-sm text-light-primary">Kepemimpinan</span>
-                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Direksi &amp; Bidang Operasional</h2>
+                <span class="font-body text-label-sm text-light-primary">{{ $direksi['section_badge'] }}</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{{ $direksi['section_judul'] }}</h2>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start lg:items-stretch">
@@ -169,8 +169,8 @@
         <div class="max-w-[1200px] mx-auto px-4 md:px-6">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10" data-reveal="up">
                 <div class="flex flex-col gap-2 max-w-xl">
-                    <span class="font-body text-label-sm text-light-primary">Infrastruktur Utama</span>
-                    <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Unit Produksi &amp; Wilayah Layanan</h2>
+                    <span class="font-body text-label-sm text-light-primary">{{ $infrastruktur['section_badge'] }}</span>
+                    <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{{ $infrastruktur['section_judul'] }}</h2>
                     <p class="font-body text-body-md text-light-on-surface-variant">{{ $infrastruktur['wilayah_layanan'] }}</p>
                 </div>
                 <a href="{{ route('kontak') }}" class="self-start md:self-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">

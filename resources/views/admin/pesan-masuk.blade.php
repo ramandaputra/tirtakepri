@@ -18,7 +18,7 @@
 >
     <x-slot:toolbar>
         <!-- Top Admin Toolbar -->
-        <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+        <header class="lg:sticky lg:top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 md:px-8 h-16 flex items-center justify-between gap-4">
             <div class="flex items-center gap-3 flex-1 max-w-md">
                 <button id="sidebar-toggle-btn" type="button" aria-label="Tutup menu navigasi admin" aria-controls="admin-sidebar" aria-expanded="true" title="Buka/Tutup navigasi" class="hidden lg:inline-flex items-center justify-center p-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-light-primary/20 shrink-0">
                     <span id="sidebar-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">menu_open</span>
@@ -52,11 +52,30 @@
             <h1 class="font-headline text-headline-md text-light-on-surface">Pesan Masuk Formulir Kontak</h1>
             <p class="font-body text-body-md text-light-on-surface-variant">Pantau, disposisikan, dan perbarui status tindak lanjut pesan pelanggan yang masuk dari halaman Kontak.</p>
         </div>
-        <a href="{{ route('kontak') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low transition-colors">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
-            <span>Lihat Halaman Kontak</span>
-        </a>
+        <div class="flex flex-wrap items-center gap-3">
+            @if ($counts['all'] > 0)
+                <form id="clear-pesan-masuk-form" method="POST" action="{{ route('admin.pesan-masuk.clear') }}" onsubmit="return confirm('Kosongkan seluruh pesan masuk? Tindakan ini tidak dapat dibatalkan.');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-light-error/40 bg-light-surface-container-lowest text-light-error font-body text-label-lg hover:bg-light-error-container/60 transition-colors">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_sweep</span>
+                        <span>Kosongkan Semua</span>
+                    </button>
+                </form>
+            @endif
+            <a href="{{ route('kontak') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                <span>Lihat Halaman Kontak</span>
+            </a>
+        </div>
     </div>
+
+    @if (session('status'))
+        <div role="status" class="rounded-md border border-light-secondary/30 bg-light-secondary-container text-light-on-secondary-container px-4 py-3 flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span class="font-body text-label-lg">{{ session('status') }}</span>
+        </div>
+    @endif
 
     <!-- Filter & Category Bar -->
     <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-wrap items-center justify-between gap-4">
@@ -99,6 +118,7 @@
                     type="button"
                     data-msg-id="{{ $item->reference_code }}"
                     data-update-url="{{ route('admin.pesan-masuk.update', $item) }}"
+                    data-delete-url="{{ route('admin.pesan-masuk.destroy', $item) }}"
                     data-status="{{ $item->status }}"
                     data-category="{{ $item->category }}"
                     data-sender="{{ $item->sender_name }}"
@@ -148,10 +168,20 @@
                         <span id="detail-time" class="font-body text-label-sm text-light-on-surface-variant">Dikirim pada {{ $selectedMessage->created_at?->format('d M Y, H:i') }} WIB</span>
                     </div>
 
-                    <a id="detail-wa-link" href="{{ $selectedPhoneTel !== '' ? 'tel:'.$selectedPhoneTel : '#process-message-form' }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low transition-colors">
-                        <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
-                        <span>Hubungi Pengirim</span>
-                    </a>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a id="detail-wa-link" href="{{ $selectedPhoneTel !== '' ? 'tel:'.$selectedPhoneTel : '#process-message-form' }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low transition-colors">
+                            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
+                            <span>Hubungi Pengirim</span>
+                        </a>
+                        <form id="delete-message-form" method="POST" action="{{ route('admin.pesan-masuk.destroy', $selectedMessage) }}" onsubmit="return confirm('Hapus pesan ini?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-error/40 bg-light-surface-container-lowest text-light-error font-body text-label-lg hover:bg-light-error-container/60 transition-colors">
+                                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                                <span>Hapus</span>
+                            </button>
+                        </form>
+                    </div>
                 </div>
 
                 <!-- Sender Metadata Grid -->

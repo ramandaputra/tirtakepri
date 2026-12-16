@@ -11,6 +11,8 @@
     $globalKontak = \App\Models\LandingContent::publishedDataFor('kontak');
     $globalHeader = $globalLayout['header'];
     $globalFooter = $globalLayout['footer'];
+    $globalSosial = $globalLayout['sosial'];
+    $pasangBaruModal = $globalLayout['pasang_baru_modal'];
     $topBarTel = preg_replace('/[^0-9+]/', '', (string) $globalHeader['top_bar_kiri']) ?: '077121574';
     $topBarEmail = $globalKontak['saluran']['email']['value'] ?? 'perumda@tirtakepri.co.id';
     $footerTel = preg_replace('/[^0-9+]/', '', (string) $globalFooter['kantor']['telepon']) ?: '077121574';
@@ -214,11 +216,11 @@
                         <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
                     </a>
                     <div class="flex flex-wrap items-center gap-3 pt-1 font-body text-label-sm text-light-inverse-on-surface/80">
-                        <a href="https://www.instagram.com/tirtakepri" target="_blank" rel="noopener noreferrer" class="hover:text-light-inverse-primary transition-colors">Instagram</a>
+                        <a href="{{ $globalSosial['instagram'] }}" target="_blank" rel="noopener noreferrer" class="hover:text-light-inverse-primary transition-colors">Instagram</a>
                         <span aria-hidden="true">&middot;</span>
-                        <a href="https://www.facebook.com/pdamtirtakepri" target="_blank" rel="noopener noreferrer" class="hover:text-light-inverse-primary transition-colors">Facebook</a>
+                        <a href="{{ $globalSosial['facebook'] }}" target="_blank" rel="noopener noreferrer" class="hover:text-light-inverse-primary transition-colors">Facebook</a>
                         <span aria-hidden="true">&middot;</span>
-                        <a href="https://twitter.com/tirtakepri" target="_blank" rel="noopener noreferrer" class="hover:text-light-inverse-primary transition-colors">X / Twitter</a>
+                        <a href="{{ $globalSosial['twitter'] }}" target="_blank" rel="noopener noreferrer" class="hover:text-light-inverse-primary transition-colors">X / Twitter</a>
                     </div>
                 </div>
             </div>
@@ -228,7 +230,7 @@
                     {{ $globalFooter['hak_cipta'] }}
                 </p>
                 <p class="font-body text-label-sm text-light-inverse-on-surface/75">
-                    Budaya Bersih &amp; Melayani
+                    {{ $globalFooter['tagline'] }}
                 </p>
             </div>
         </footer>
@@ -253,7 +255,7 @@
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">info</span>
                     </div>
                     <h2 id="pasang-baru-modal-title" class="font-headline text-headline-sm text-light-on-surface">
-                        Pendaftaran Pasang Baru
+                        {{ $pasangBaruModal['judul'] }}
                     </h2>
                 </div>
                 <button
@@ -267,7 +269,7 @@
             </div>
 
             <p id="pasang-baru-modal-desc" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
-                Mohon maaf, saat ini ajukan pasang baru belum tersedia secara online, harap mendatangi Kantor Pusat Perumda Air Minum Tirta Kepri di Jl. M.T. Haryono Km. 3 Tanjungpinang, atau unit cabang terdekat.
+                {{ $pasangBaruModal['pesan'] }}
             </p>
 
             <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-light-outline-variant">

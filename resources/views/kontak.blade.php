@@ -1,9 +1,12 @@
 @php
-    $content = $content ?? \App\Models\LandingContent::publishedDataFor('kontak');
+    $banner = $content['banner'];
     $saluran = $content['saluran'];
     $kantorPusat = $content['kantor_pusat'];
     $formulir = $content['formulir'];
+    $cabangSection = $content['cabang_section'];
     $cabang = $content['cabang'];
+    $globalHeaderFooter = \App\Models\LandingContent::publishedDataFor('header-footer');
+    $sosial = $globalHeaderFooter['sosial'];
     $callCenterTel = preg_replace('/[^0-9+]/', '', $saluran['call_center']['value']) ?: '077121574';
     $rawWaDigits = preg_replace('/[^0-9]/', '', $saluran['whatsapp']['value']) ?: '6281270182886';
     $waHref = str_starts_with($rawWaDigits, '0') ? '62'.substr($rawWaDigits, 1) : $rawWaDigits;
@@ -22,15 +25,15 @@
             <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-label-sm text-light-inverse-on-surface/80">
                 <a href="{{ route('home') }}" class="hover:text-light-inverse-primary transition-colors duration-state-change">Beranda</a>
                 <span class="material-symbols-outlined text-label-sm" aria-hidden="true">chevron_right</span>
-                <span class="text-light-inverse-primary">Kontak</span>
+                <span class="text-light-inverse-primary">{{ $banner['breadcrumb'] }}</span>
             </nav>
 
             <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance max-w-3xl">
-                Hubungi Perumda Air Minum Tirta Kepri
+                {{ $banner['judul'] }}
             </h1>
 
             <p class="font-body text-body-lg text-light-inverse-on-surface/90 max-w-prose text-pretty">
-                Sampaikan pengaduan gangguan pipa, permohonan sambungan baru, atau pertanyaan seputar tagihan melalui kanal layanan resmi kami.
+                {{ $banner['deskripsi'] }}
             </p>
         </div>
     </section>
@@ -76,7 +79,7 @@
                     <span class="font-body text-label-sm text-light-primary">Formulir Daring</span>
                     <h2 class="font-headline text-headline-md text-light-on-surface">{{ $formulir['judul'] }}</h2>
                     <p class="font-body text-body-md text-light-on-surface-variant">
-                        Isi data diri dan detail keperluan Anda. Tim pelayanan pelanggan akan menindaklanjuti pada jam kerja.
+                        {{ $formulir['deskripsi'] }}
                     </p>
                 </div>
 
@@ -152,9 +155,9 @@
                         <div class="py-2.5 flex items-center justify-between gap-2 flex-wrap">
                             <span class="font-body text-body-md text-light-on-surface">Media Sosial Resmi</span>
                             <div class="flex items-center gap-3 font-body text-label-sm text-light-primary">
-                                <a href="https://www.instagram.com/tirtakepri" target="_blank" rel="noopener noreferrer" class="hover:underline">Instagram</a>
-                                <a href="https://www.facebook.com/pdamtirtakepri" target="_blank" rel="noopener noreferrer" class="hover:underline">Facebook</a>
-                                <a href="https://twitter.com/tirtakepri" target="_blank" rel="noopener noreferrer" class="hover:underline">X</a>
+                                <a href="{{ $sosial['instagram'] }}" target="_blank" rel="noopener noreferrer" class="hover:underline">Instagram</a>
+                                <a href="{{ $sosial['facebook'] }}" target="_blank" rel="noopener noreferrer" class="hover:underline">Facebook</a>
+                                <a href="{{ $sosial['twitter'] }}" target="_blank" rel="noopener noreferrer" class="hover:underline">X</a>
                             </div>
                         </div>
                     </div>
@@ -167,8 +170,8 @@
     <section class="bg-light-surface-container-low py-16">
         <div class="max-w-[1200px] mx-auto px-4 md:px-6">
             <div class="flex flex-col gap-2 max-w-xl mb-10" data-reveal="up">
-                <span class="font-body text-label-sm text-light-primary">Jaringan Kantor</span>
-                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Kantor Cabang &amp; Loket Resmi</h2>
+                <span class="font-body text-label-sm text-light-primary">{{ $cabangSection['badge'] }}</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{{ $cabangSection['judul'] }}</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-fr items-stretch">

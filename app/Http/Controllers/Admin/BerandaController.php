@@ -34,29 +34,76 @@ class BerandaController extends Controller
         $validated = $request->validated();
         $existing = LandingContent::editableBerandaData();
 
+        $infoPelangganIncoming = array_filter(
+            $validated['info_pelanggan'],
+            static fn (mixed $value): bool => $value !== null,
+        );
+        $infoPelangganIncoming['advisories'] = array_values($validated['info_pelanggan']['advisories']);
+
+        $profilIncoming = array_filter(
+            $validated['profil'],
+            static fn (mixed $value): bool => $value !== null,
+        );
+        $profilIncoming['metrics'] = array_values($validated['profil']['metrics']);
+
+        $wadukIncoming = array_filter(
+            $validated['waduk'],
+            static fn (mixed $value): bool => $value !== null,
+        );
+        $wadukIncoming['items'] = $this->mergeIndexedItems(
+            $existing['waduk']['items'],
+            $validated['waduk']['items'],
+        );
+
+        $mitraPayload = $existing['mitra'];
+        if (isset($validated['mitra']) && is_array($validated['mitra'])) {
+            $hasMitraItemsField = ! empty($validated['mitra']['has_items']) || array_key_exists('items', $validated['mitra']);
+            $mitraIncoming = array_filter(
+                $validated['mitra'],
+                static fn (mixed $value): bool => $value !== null,
+            );
+            unset($mitraIncoming['has_items']);
+            $mitraPayload = array_merge($mitraPayload, $mitraIncoming);
+
+            if ($hasMitraItemsField) {
+                $mitraItems = [];
+                foreach ($validated['mitra']['items'] ?? [] as $index => $partner) {
+                    $image = trim((string) ($partner['existing_image'] ?? ''));
+
+                    if ($request->hasFile("mitra_images.{$index}")) {
+                        $image = CmsImageStorage::storePublic($request->file("mitra_images.{$index}"), 'beranda/mitra');
+                    }
+
+                    $mitraItems[] = [
+                        'nama' => $partner['nama'],
+                        'image' => $image !== '' ? $image : '/images/logo.png',
+                    ];
+                }
+
+                $mitraPayload['items'] = $mitraItems;
+            }
+        }
+
+        $beritaSectionIncoming = isset($validated['berita_section'])
+            ? array_filter($validated['berita_section'], static fn (mixed $value): bool => $value !== null)
+            : [];
+
+        $kontakSectionIncoming = isset($validated['kontak_section'])
+            ? array_filter($validated['kontak_section'], static fn (mixed $value): bool => $value !== null)
+            : [];
+
         $payload = LandingContentDefaults::mergeWithDefaults([
             'hero' => array_merge($existing['hero'], $validated['hero']),
             'quick_services' => $this->mergeIndexedItems(
                 $existing['quick_services'],
                 $validated['quick_services'],
             ),
-            'info_pelanggan' => [
-                'periode' => $validated['info_pelanggan']['periode'],
-                'advisories' => array_values($validated['info_pelanggan']['advisories']),
-            ],
-            'profil' => array_merge($existing['profil'], [
-                'judul' => $validated['profil']['judul'],
-                'isi' => $validated['profil']['isi'],
-                'metrics' => array_values($validated['profil']['metrics']),
-            ]),
-            'waduk' => array_merge($existing['waduk'], [
-                'judul' => $validated['waduk']['judul'],
-                'deskripsi' => $validated['waduk']['deskripsi'],
-                'items' => $this->mergeIndexedItems(
-                    $existing['waduk']['items'],
-                    $validated['waduk']['items'],
-                ),
-            ]),
+            'info_pelanggan' => array_merge($existing['info_pelanggan'], $infoPelangganIncoming),
+            'profil' => array_merge($existing['profil'], $profilIncoming),
+            'waduk' => array_merge($existing['waduk'], $wadukIncoming),
+            'mitra' => $mitraPayload,
+            'berita_section' => array_merge($existing['berita_section'], $beritaSectionIncoming),
+            'kontak_section' => array_merge($existing['kontak_section'], $kontakSectionIncoming),
         ]);
 
         if ($request->hasFile('hero_image')) {

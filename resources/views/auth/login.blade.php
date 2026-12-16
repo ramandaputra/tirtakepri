@@ -1,3 +1,6 @@
+@php
+    $heroImage = \App\Models\LandingContent::publishedBerandaData()['hero']['image'] ?? '/images/herobg.png';
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -17,7 +20,7 @@
     <main class="relative min-h-screen w-full flex flex-col items-center justify-center p-6 overflow-hidden">
 
         <!-- Full-Bleed Background Image & Overlay -->
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-rGZThcK4fNKrw6NfKJp3RcuhHdANAF1ywxpEG8Xp3S2WtgfBj4_Gvn_I61wJ8stHkkCbPwhgOgf2_1ZpW9IWso4AtA0QWOCtzSp6SiGGayJwdiQRLzQufyaefZ_Icv1dQwd6QRf1x0x4PSGFeJmGyV0rkhXC7aDjrGb3W06zPyeTRsJfRlG7QD5gDgCRbkB09Wk-Ne7nkBbEHy9xqQZ3s5epA57ZcAcaQF-hGDU1J7fVQpcykBNcsi0" alt="Instalasi Pengolahan Air Minum Tirta Kepri" class="absolute inset-0 w-full h-full object-cover">
+        <img src="{{ $heroImage }}" alt="Instalasi Pengolahan Air Bersih Perumda Air Minum Tirta Kepri" class="absolute inset-0 w-full h-full object-cover object-right md:object-center">
         <div class="absolute inset-0 bg-light-inverse-surface/75 backdrop-blur-[2px]" aria-hidden="true"></div>
 
         <!-- Centered Login Card -->

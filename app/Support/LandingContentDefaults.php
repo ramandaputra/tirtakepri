@@ -18,6 +18,7 @@ class LandingContentDefaults
             'profil' => self::profil(),
             'info-pelanggan' => self::infoPelanggan(),
             'berita' => self::berita(),
+            'berita-banner' => self::beritaBanner(),
             'kontak' => self::kontak(),
             'header-footer' => self::headerFooter(),
             default => throw new InvalidArgumentException("Unknown CMS content slug: {$slug}"),
@@ -71,6 +72,11 @@ class LandingContentDefaults
                 ],
             ],
             'info_pelanggan' => [
+                'badge' => 'Info Pelanggan',
+                'judul' => 'Layanan Tagihan & Informasi Distribusi',
+                'deskripsi' => 'Masukkan nomor sambungan (9 atau 5 digit terakhir) untuk mengecek tagihan pascabayar serta memantau jadwal distribusi air terkini.',
+                'gangguan_judul' => 'Info Gangguan & Giliran Air',
+                'gangguan_subjudul' => 'Status distribusi & pengaliran wilayah layanan Tirta Kepri',
                 'periode' => 'Desember 2026',
                 'advisories' => [
                     [
@@ -91,10 +97,12 @@ class LandingContentDefaults
                 ],
             ],
             'profil' => [
+                'badge' => 'Profil Perusahaan',
                 'image' => '/images/SEI PULAI.png',
                 'judul' => 'Mengelola Sumber Air Baku Secara Berkelanjutan di Kepulauan Riau',
                 'isi' => 'Perumda Air Minum Tirta Kepri merupakan badan usaha milik daerah yang bertugas menyediakan air minum bersih, sehat, dan terjangkau bagi masyarakat Tanjungpinang, Bintan, dan wilayah layanan Kepulauan Riau.',
                 'isi_sekunder' => 'Berlandaskan nilai Budaya Bersih & Melayani, kami terus memperluas jaringan perpipaan dan meningkatkan efisiensi pengolahan air minum berstandar nasional.',
+                'metrics_judul' => 'Kami memiliki pelanggan aktif di 3 wilayah Pulau Bintan',
                 'metrics' => [
                     ['value' => '18.907', 'label' => 'Wilayah Tanjungpinang'],
                     ['value' => '2.703', 'label' => 'Wilayah Tanjung Uban'],
@@ -151,6 +159,17 @@ class LandingContentDefaults
                     ['nama' => 'Shopee', 'image' => '/images/mitra/mitra-8.png'],
                 ],
             ],
+            'berita_section' => [
+                'badge' => 'Berita & Pengumuman',
+                'judul' => 'Kabar Terbaru Tirta Kepri',
+                'cta_label' => 'Lihat Semua Arsip',
+            ],
+            'kontak_section' => [
+                'badge' => 'Kontak Kami',
+                'judul' => 'Pusat Layanan & Pengaduan Pelanggan',
+                'deskripsi' => 'Hubungi kantor pusat atau sampaikan laporan gangguan distribusi air bersih melalui formulir di samping.',
+                'form_judul' => 'Kirim Pesan atau Laporan',
+            ],
         ];
     }
 
@@ -162,16 +181,27 @@ class LandingContentDefaults
     public static function profil(): array
     {
         return [
+            'banner' => [
+                'breadcrumb' => 'Profil Perusahaan',
+                'judul' => 'Profil Perumda Air Minum Tirta Kepri',
+                'deskripsi' => 'Mengenal sejarah, visi, misi, tata kelola organisasi, serta infrastruktur penyediaan air minum bersih di Provinsi Kepulauan Riau.',
+            ],
             'identitas' => [
+                'badge' => 'Tentang Kami',
                 'image' => '/images/kantor.png',
                 'judul' => 'Melayani Kebutuhan Air Minum Masyarakat Kepulauan Riau',
                 'deskripsi' => 'Perusahaan Umum Daerah Air Minum Tirta Kepri adalah Badan Usaha Milik Daerah (BUMD) Pemerintah Provinsi Kepulauan Riau yang berfokus pada pengelolaan sumber air baku, pengolahan air minum, dan distribusi ke pelanggan.',
                 'deskripsi_sekunder' => 'Beroperasi dengan semangat Budaya Bersih & Melayani, kami melayani wilayah Kota Tanjungpinang dan Kabupaten Bintan melalui sistem perpipaan terpadu dan pemantauan kualitas air berkelanjutan.',
                 'tahun_berdiri' => '1971',
+                'tahun_berdiri_label' => 'Tahun Berdiri',
                 'pelanggan_aktif' => '23.032',
+                'pelanggan_aktif_label' => 'Pelanggan Aktif',
                 'kapasitas_produksi' => '3 Wilayah',
+                'kapasitas_produksi_label' => 'Wilayah Layanan',
             ],
             'visi_misi' => [
+                'section_badge' => 'Arah & Komitmen',
+                'section_judul' => 'Visi & Misi Perusahaan',
                 'visi' => 'Menjadi Salah Satu Perusahaan Umum Daerah Air Minum Unggulan Di Provinsi Kepulauan Riau.',
                 'misi' => [
                     'Memberikan pelayanan air minum kepada masyarakat dengan kuantitas, kontinuitas dan kualitas yang memenuhi persyaratan.',
@@ -184,6 +214,8 @@ class LandingContentDefaults
                 ],
             ],
             'direksi' => [
+                'section_badge' => 'Kepemimpinan',
+                'section_judul' => 'Direksi & Bidang Operasional',
                 'image' => '/images/direktur.png',
                 'nama' => 'Ir. H. Abdul Kholik Fajdawani, M. M.',
                 'kutipan' => 'Assalamualaikum Wr. Wb. Sejak 1971, Perumda Air Minum Tirta Kepri terus meningkatkan pelayanan air minum melalui pembangunan Waduk Sungai Gesek dan perbaikan jaringan distribusi. Melalui situs www.tirtakepri.co.id, pelanggan dapat mengikuti perkembangan kami sekaligus mendukung Budaya Bersih dan Melayani untuk menjadi salah satu perusahaan air minum unggulan di Provinsi Kepulauan Riau.',
@@ -227,6 +259,8 @@ class LandingContentDefaults
                 ],
             ],
             'infrastruktur' => [
+                'section_badge' => 'Infrastruktur Utama',
+                'section_judul' => 'Unit Produksi & Wilayah Layanan',
                 'units' => [
                     [
                         'kategori' => 'Waduk & IPA',
@@ -262,10 +296,29 @@ class LandingContentDefaults
     public static function infoPelanggan(): array
     {
         return [
+            'banner' => [
+                'breadcrumb' => 'Info Pelanggan',
+                'judul' => 'Pusat Informasi & Layanan Pelanggan',
+                'deskripsi' => 'Periksa tagihan rekening air bulanan, daftar tarif golongan pelanggan, jadwal distribusi air, serta panduan pasang sambungan baru.',
+            ],
             'cek_tagihan' => [
                 'periode' => 'Desember 2026',
                 'batas_bayar' => 'Tanggal 1 – 20 setiap bulan',
                 'contoh_id' => '090802891',
+            ],
+            'tarif_section' => [
+                'badge' => 'Transparansi Tarif',
+                'judul' => 'Tarif Air Minum per Golongan',
+                'deskripsi' => 'Struktur tarif progresif per blok pemakaian, beban tetap bulanan, biaya administrasi, dan denda keterlambatan resmi Perumda Air Minum Tirta Kepri.',
+            ],
+            'jadwal_section' => [
+                'badge' => 'Status Distribusi',
+                'judul' => 'Jadwal Pengaliran & Pemeliharaan',
+            ],
+            'pasang_baru_section' => [
+                'badge' => 'Sambungan Baru',
+                'judul' => 'Alur Pendaftaran Pasang Baru',
+                'cta_label' => 'Ajukan Pasang Baru',
             ],
             'kanal_pembayaran' => [
                 [
@@ -825,6 +878,11 @@ class LandingContentDefaults
     public static function kontak(): array
     {
         return [
+            'banner' => [
+                'breadcrumb' => 'Kontak',
+                'judul' => 'Hubungi Perumda Air Minum Tirta Kepri',
+                'deskripsi' => 'Sampaikan pengaduan gangguan pipa, permohonan sambungan baru, atau pertanyaan seputar tagihan melalui kanal layanan resmi kami.',
+            ],
             'saluran' => [
                 'call_center' => [
                     'value' => '(0771) 21574',
@@ -848,8 +906,13 @@ class LandingContentDefaults
             ],
             'formulir' => [
                 'judul' => 'Kirim Pesan atau Laporan Gangguan',
+                'deskripsi' => 'Isi data diri dan detail keperluan Anda. Tim pelayanan pelanggan akan menindaklanjuti pada jam kerja.',
                 'kategori' => 'Pengaduan Gangguan / Kebocoran Pipa | Pendaftaran Pasang Baru | Informasi Tagihan & Koreksi Meter | Permohonan Informasi & Kerja Sama',
                 'pesan_konfirmasi' => 'Terima kasih, pesan Anda telah diterima oleh tim layanan Tirta Kepri.',
+            ],
+            'cabang_section' => [
+                'badge' => 'Jaringan Kantor',
+                'judul' => 'Kantor Cabang & Loket Resmi',
             ],
             'cabang' => [
                 [
@@ -898,6 +961,20 @@ class LandingContentDefaults
     }
 
     /**
+     * Default structured content for the Berita page header banner.
+     *
+     * @return array<string, mixed>
+     */
+    public static function beritaBanner(): array
+    {
+        return [
+            'breadcrumb' => 'Berita & Pengumuman',
+            'judul' => 'Berita & Pengumuman Resmi',
+            'deskripsi' => 'Informasi terkini seputar pemeliharaan jaringan distribusi, pemantauan waduk tadah hujan, dan peningkatan layanan pelanggan Tirta Kepri.',
+        ];
+    }
+
+    /**
      * Default structured content for the global Header & Footer.
      *
      * @return array<string, mixed>
@@ -942,6 +1019,16 @@ class LandingContentDefaults
                     ['label' => 'Info Waduk Tadah Hujan', 'tautan' => 'Beranda → Waduk Tadah Hujan'],
                 ],
                 'hak_cipta' => '© 2026 Perusahaan Umum Daerah Air Minum Tirta Kepri. Hak Cipta Dilindungi.',
+                'tagline' => 'Budaya Bersih & Melayani',
+            ],
+            'sosial' => [
+                'instagram' => 'https://www.instagram.com/tirtakepri',
+                'facebook' => 'https://www.facebook.com/pdamtirtakepri',
+                'twitter' => 'https://twitter.com/tirtakepri',
+            ],
+            'pasang_baru_modal' => [
+                'judul' => 'Pendaftaran Pasang Baru',
+                'pesan' => 'Mohon maaf, saat ini ajukan pasang baru belum tersedia secara online, harap mendatangi Kantor Pusat Perumda Air Minum Tirta Kepri di Jl. M.T. Haryono Km. 3 Tanjungpinang, atau unit cabang terdekat.',
             ],
         ];
     }
@@ -994,6 +1081,10 @@ class LandingContentDefaults
                     $merged['waduk']['items'][$idx]['tinggi_muka_air'] = self::formatTmaDisplay($wadukItem['tinggi_muka_air']);
                 }
             }
+        }
+
+        if ($slug === 'beranda' && isset($stored['mitra']['items']) && is_array($stored['mitra']['items'])) {
+            $merged['mitra']['items'] = array_values($stored['mitra']['items']);
         }
 
         if ($slug === 'berita' && isset($stored['kategori']) && is_array($stored['kategori'])) {

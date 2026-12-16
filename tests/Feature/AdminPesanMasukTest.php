@@ -24,6 +24,12 @@ class AdminPesanMasukTest extends TestCase
             'assigned_unit' => 'Tim Reaksi Cepat Distribusi',
             'admin_notes' => 'Diproses',
         ])->assertRedirect(route('login'));
+
+        $this->delete(route('admin.pesan-masuk.destroy', $message))
+            ->assertRedirect(route('login'));
+
+        $this->delete(route('admin.pesan-masuk.clear'))
+            ->assertRedirect(route('login'));
     }
 
     public function test_public_visitors_can_submit_contact_and_landing_forms_to_inbox(): void
@@ -154,5 +160,35 @@ class AdminPesanMasukTest extends TestCase
             ])
             ->assertRedirect(route('admin.pesan-masuk.index'))
             ->assertSessionHasErrors(['status', 'assigned_unit']);
+    }
+
+    public function test_admin_can_delete_single_message_or_clear_all_inbox_messages(): void
+    {
+        $this->seed(ContactMessageSeeder::class);
+        $admin = User::factory()->create();
+        $first = ContactMessage::query()->where('reference_code', 'MSG-2026-041')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->delete(route('admin.pesan-masuk.destroy', $first))
+            ->assertRedirect(route('admin.pesan-masuk.index'))
+            ->assertSessionHas('status', 'Pesan MSG-2026-041 berhasil dihapus.');
+
+        $this->assertDatabaseMissing('contact_messages', ['id' => $first->id]);
+        $this->assertSame(4, ContactMessage::query()->count());
+
+        $this->actingAs($admin)
+            ->delete(route('admin.pesan-masuk.clear'))
+            ->assertRedirect(route('admin.pesan-masuk.index'))
+            ->assertSessionHas('status', 'Seluruh pesan masuk berhasil dikosongkan.');
+
+        $this->assertDatabaseCount('contact_messages', 0);
+
+        $this->actingAs($admin)
+            ->get(route('admin.pesan-masuk.index'))
+            ->assertOk()
+            ->assertSee('Semua (0)')
+            ->assertSee('0 Pesan Baru')
+            ->assertSee('Belum ada pesan masuk dari formulir kontak.')
+            ->assertDontSee('id="clear-pesan-masuk-form"', false);
     }
 }

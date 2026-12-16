@@ -36,6 +36,47 @@
         </div>
     @endif
 
+    <!-- Header Banner Halaman Berita -->
+    <form id="edit-berita-banner-form" method="POST" action="{{ route('admin.berita.banner.update') }}" data-editor-section="banner header berita breadcrumb judul deskripsi" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+        @csrf
+        @method('PUT')
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+                <h2 class="font-headline text-title-md text-light-on-surface">Banner Halaman Berita</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Kelola judul dan keterangan atas pada halaman daftar Berita publik.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full {{ ($bannerStatus ?? 'published') === 'published' ? 'bg-light-secondary-container text-light-on-secondary-container' : 'bg-light-surface-variant text-light-primary' }} font-body text-label-sm">
+                {{ ($bannerStatus ?? 'published') === 'published' ? 'Terbit' : 'Draf' }}
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="flex flex-col gap-1">
+                <label for="berita-banner-breadcrumb" class="font-body text-label-sm text-light-on-surface-variant">Teks Breadcrumb</label>
+                <input id="berita-banner-breadcrumb" name="banner[breadcrumb]" type="text" required value="{{ old('banner.breadcrumb', $banner['breadcrumb']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+            <div class="md:col-span-2 flex flex-col gap-1">
+                <label for="berita-banner-judul" class="font-body text-label-sm text-light-on-surface-variant">Judul Utama Banner</label>
+                <input id="berita-banner-judul" name="banner[judul]" type="text" required value="{{ old('banner.judul', $banner['judul']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+            <div class="md:col-span-3 flex flex-col gap-1">
+                <label for="berita-banner-deskripsi" class="font-body text-label-sm text-light-on-surface-variant">Deskripsi Singkat Banner</label>
+                <textarea id="berita-banner-deskripsi" name="banner[deskripsi]" rows="2" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">{{ old('banner.deskripsi', $banner['deskripsi']) }}</textarea>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-3 pt-1">
+            <button type="submit" name="action" value="draft" class="px-4 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low transition-colors">
+                Simpan Draf Banner
+            </button>
+            <button type="submit" name="action" value="publish" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">save</span>
+                <span>Simpan Banner</span>
+            </button>
+        </div>
+    </form>
+
     <!-- Status Filter Tabs -->
     <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-wrap items-center justify-between gap-4">
         <div id="berita-status-tabs" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter status berita">

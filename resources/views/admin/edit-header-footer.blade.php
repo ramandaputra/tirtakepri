@@ -2,6 +2,8 @@
     $header = $content['header'];
     $navbar = $content['navbar'];
     $footer = $content['footer'];
+    $sosial = $content['sosial'];
+    $pasangBaruModal = $content['pasang_baru_modal'];
 @endphp
 
 <x-layouts.admin
@@ -61,9 +63,15 @@
                     <input id="header-topbar-kanan" name="header[top_bar_kanan]" type="text" required value="{{ old('header.top_bar_kanan', $header['top_bar_kanan']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                 </div>
 
-                <div class="flex flex-col gap-1">
-                    <label for="header-cta-label" class="font-body text-label-sm text-light-on-surface-variant">Tombol Aksi Utama Header</label>
-                    <input id="header-cta-label" name="header[cta_label]" type="text" required value="{{ old('header.cta_label', $header['cta_label']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="flex flex-col gap-1">
+                        <label for="header-cta-label" class="font-body text-label-sm text-light-on-surface-variant">Tombol Aksi Utama Header</label>
+                        <input id="header-cta-label" name="header[cta_label]" type="text" required value="{{ old('header.cta_label', $header['cta_label']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label for="header-cta-url" class="font-body text-label-sm text-light-on-surface-variant">Tautan Tombol Aksi Utama</label>
+                        <input id="header-cta-url" name="header[cta_url]" type="text" required value="{{ old('header.cta_url', $header['cta_url'] ?? 'https://tirtakepri.co.id/tarif/') }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    </div>
                 </div>
             </section>
 
@@ -152,11 +160,56 @@
                 </div>
             </div>
 
-            <div class="flex flex-col gap-1">
-                <label for="footer-hak-cipta" class="font-body text-label-sm text-light-on-surface-variant">Teks Hak Cipta (Bottom Bar Footer)</label>
-                <input id="footer-hak-cipta" name="footer[hak_cipta]" type="text" required value="{{ old('footer.hak_cipta', $footer['hak_cipta']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1">
+                    <label for="footer-hak-cipta" class="font-body text-label-sm text-light-on-surface-variant">Teks Hak Cipta (Bottom Bar Footer)</label>
+                    <input id="footer-hak-cipta" name="footer[hak_cipta]" type="text" required value="{{ old('footer.hak_cipta', $footer['hak_cipta']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label for="footer-tagline" class="font-body text-label-sm text-light-on-surface-variant">Tagline Budaya Kerja (Kanan Bawah)</label>
+                    <input id="footer-tagline" name="footer[tagline]" type="text" required value="{{ old('footer.tagline', $footer['tagline']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                </div>
             </div>
         </section>
+
+        <!-- Row 3: Tautan Media Sosial & Pop-up Pasang Baru -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <section data-editor-section="media sosial resmi instagram facebook twitter x footer kontak" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+                <h2 class="font-headline text-headline-sm text-light-on-surface">4. Tautan Media Sosial Resmi</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Digunakan pada footer situs dan halaman Kontak.</p>
+
+                <div class="flex flex-col gap-3">
+                    <div class="flex flex-col gap-1">
+                        <label for="sosial-instagram" class="font-body text-label-sm text-light-on-surface-variant">URL Instagram</label>
+                        <input id="sosial-instagram" name="sosial[instagram]" type="url" required value="{{ old('sosial.instagram', $sosial['instagram']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label for="sosial-facebook" class="font-body text-label-sm text-light-on-surface-variant">URL Facebook</label>
+                        <input id="sosial-facebook" name="sosial[facebook]" type="url" required value="{{ old('sosial.facebook', $sosial['facebook']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label for="sosial-twitter" class="font-body text-label-sm text-light-on-surface-variant">URL X / Twitter</label>
+                        <input id="sosial-twitter" name="sosial[twitter]" type="url" required value="{{ old('sosial.twitter', $sosial['twitter']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    </div>
+                </div>
+            </section>
+
+            <section data-editor-section="popup pop up pemberitahuan pendaftaran pasang baru sambungan" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+                <h2 class="font-headline text-headline-sm text-light-on-surface">5. Pop-up Pemberitahuan Pasang Baru</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Teks dialog saat pengunjung menekan tombol Ajukan Pasang Baru di Beranda atau Info Pelanggan.</p>
+
+                <div class="flex flex-col gap-3">
+                    <div class="flex flex-col gap-1">
+                        <label for="pasang-modal-judul" class="font-body text-label-sm text-light-on-surface-variant">Judul Dialog</label>
+                        <input id="pasang-modal-judul" name="pasang_baru_modal[judul]" type="text" required value="{{ old('pasang_baru_modal.judul', $pasangBaruModal['judul']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label for="pasang-modal-pesan" class="font-body text-label-sm text-light-on-surface-variant">Isi Pemberitahuan</label>
+                        <textarea id="pasang-modal-pesan" name="pasang_baru_modal[pesan]" rows="4" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">{{ old('pasang_baru_modal.pesan', $pasangBaruModal['pesan']) }}</textarea>
+                    </div>
+                </div>
+            </section>
+        </div>
 
         <!-- Bottom Save Action Bar -->
         <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-wrap items-center justify-between gap-4">

@@ -1,6 +1,10 @@
 @php
     $content = $content ?? \App\Models\LandingContent::publishedDataFor('info-pelanggan');
+    $banner = $content['banner'];
     $cekTagihan = $content['cek_tagihan'];
+    $tarifSection = $content['tarif_section'];
+    $jadwalSection = $content['jadwal_section'];
+    $pasangBaruSection = $content['pasang_baru_section'];
     $kanalPembayaran = $content['kanal_pembayaran'];
     $pembayaranOnline = $content['pembayaran_online'];
     $tarif = $content['tarif'];
@@ -61,15 +65,15 @@
             <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-label-sm text-light-inverse-on-surface/80">
                 <a href="{{ route('home') }}" class="hover:text-light-inverse-primary transition-colors duration-state-change">Beranda</a>
                 <span class="material-symbols-outlined text-label-sm" aria-hidden="true">chevron_right</span>
-                <span class="text-light-inverse-primary">Info Pelanggan</span>
+                <span class="text-light-inverse-primary">{{ $banner['breadcrumb'] }}</span>
             </nav>
 
             <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance max-w-3xl">
-                Pusat Informasi &amp; Layanan Pelanggan
+                {{ $banner['judul'] }}
             </h1>
 
             <p class="font-body text-body-lg text-light-inverse-on-surface/90 max-w-prose text-pretty">
-                Periksa tagihan rekening air bulanan, daftar tarif golongan pelanggan, jadwal distribusi air, serta panduan pasang sambungan baru.
+                {{ $banner['deskripsi'] }}
             </p>
         </div>
     </section>
@@ -139,10 +143,10 @@
     <section class="bg-light-surface-container-lowest py-16">
         <div class="max-w-[1200px] mx-auto px-4 md:px-6">
             <div class="flex flex-col gap-2 max-w-2xl mb-8" data-reveal="up">
-                <span class="font-body text-label-sm text-light-primary">Transparansi Tarif</span>
-                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Tarif Air Minum per Golongan</h2>
+                <span class="font-body text-label-sm text-light-primary">{{ $tarifSection['badge'] }}</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{{ $tarifSection['judul'] }}</h2>
                 <p class="font-body text-body-md text-light-on-surface-variant">
-                    Struktur tarif progresif per blok pemakaian, beban tetap bulanan, biaya administrasi, dan denda keterlambatan resmi Perumda Air Minum Tirta Kepri.
+                    {{ $tarifSection['deskripsi'] }}
                 </p>
             </div>
 
@@ -397,8 +401,8 @@
         @endphp
         <div class="max-w-[1200px] mx-auto px-4 md:px-6">
             <div class="flex flex-col gap-2 max-w-xl mb-8" data-reveal="up">
-                <span class="font-body text-label-sm text-light-primary">Status Distribusi</span>
-                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Jadwal Pengaliran &amp; Pemeliharaan</h2>
+                <span class="font-body text-label-sm text-light-primary">{{ $jadwalSection['badge'] }}</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{{ $jadwalSection['judul'] }}</h2>
             </div>
 
             @if (! $hasDisruptionOrRationing)
@@ -435,8 +439,8 @@
         <div class="max-w-[1200px] mx-auto px-4 md:px-6">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10" data-reveal="up">
                 <div class="flex flex-col gap-2 max-w-xl">
-                    <span class="font-body text-label-sm text-light-secondary">Sambungan Baru</span>
-                    <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Alur Pendaftaran Pasang Baru</h2>
+                    <span class="font-body text-label-sm text-light-secondary">{{ $pasangBaruSection['badge'] }}</span>
+                    <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{{ $pasangBaruSection['judul'] }}</h2>
                 </div>
                 <button
                     type="button"
@@ -445,7 +449,7 @@
                     aria-controls="pasang-baru-modal"
                     class="self-start md:self-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                 >
-                    <span>Ajukan Pasang Baru</span>
+                    <span>{{ $pasangBaruSection['cta_label'] }}</span>
                 </button>
             </div>
 

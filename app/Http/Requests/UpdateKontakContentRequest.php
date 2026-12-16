@@ -24,6 +24,10 @@ class UpdateKontakContentRequest extends FormRequest
     {
         return [
             'action' => ['required', 'in:draft,publish'],
+            'banner' => ['nullable', 'array'],
+            'banner.breadcrumb' => ['nullable', 'string', 'max:80'],
+            'banner.judul' => ['nullable', 'string', 'max:200'],
+            'banner.deskripsi' => ['nullable', 'string', 'max:500'],
             'saluran' => ['required', 'array'],
             'saluran.call_center' => ['required', 'array'],
             'saluran.call_center.value' => ['required', 'string', 'max:40'],
@@ -42,9 +46,15 @@ class UpdateKontakContentRequest extends FormRequest
             'kantor_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'formulir' => ['required', 'array'],
             'formulir.judul' => ['required', 'string', 'max:150'],
+            'formulir.deskripsi' => ['nullable', 'string', 'max:500'],
             'formulir.kategori' => ['required', 'string', 'max:500'],
             'formulir.pesan_konfirmasi' => ['required', 'string', 'max:300'],
+            'cabang_section' => ['nullable', 'array'],
+            'cabang_section.badge' => ['nullable', 'string', 'max:80'],
+            'cabang_section.judul' => ['nullable', 'string', 'max:160'],
             'cabang' => ['required', 'array', 'size:3'],
+            'cabang.*.wilayah' => ['nullable', 'string', 'max:80'],
+            'cabang.*.label' => ['nullable', 'string', 'max:80'],
             'cabang.*.nama' => ['required', 'string', 'max:120'],
             'cabang.*.alamat' => ['required', 'string', 'max:250'],
         ];

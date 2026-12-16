@@ -1,4 +1,5 @@
 @php
+    $banner = $banner ?? \App\Models\LandingContent::publishedDataFor('berita-banner');
     $activeCategory = $activeCategory ?? 'semua';
     $searchQuery = $searchQuery ?? '';
     $articles = $articles ?? \App\Models\Article::publishedList();
@@ -30,15 +31,15 @@
             <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-label-sm text-light-inverse-on-surface/80">
                 <a href="{{ route('home') }}" class="hover:text-light-inverse-primary transition-colors duration-state-change">Beranda</a>
                 <span class="material-symbols-outlined text-label-sm" aria-hidden="true">chevron_right</span>
-                <span class="text-light-inverse-primary">Berita &amp; Pengumuman</span>
+                <span class="text-light-inverse-primary">{{ $banner['breadcrumb'] }}</span>
             </nav>
 
             <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance max-w-3xl">
-                Berita &amp; Pengumuman Resmi
+                {{ $banner['judul'] }}
             </h1>
 
             <p class="font-body text-body-lg text-light-inverse-on-surface/90 max-w-prose text-pretty">
-                Informasi terkini seputar pemeliharaan jaringan distribusi, pemantauan waduk tadah hujan, dan peningkatan layanan pelanggan Tirta Kepri.
+                {{ $banner['deskripsi'] }}
             </p>
         </div>
     </section>

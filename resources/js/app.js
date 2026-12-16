@@ -410,6 +410,26 @@ document.addEventListener('DOMContentLoaded', () => {
             setMobileAdminNav(!isOpen);
         });
 
+        adminNav.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 1024) {
+                    setMobileAdminNav(false);
+                }
+            });
+        });
+
+        document.addEventListener('click', (event) => {
+            if (
+                window.innerWidth < 1024
+                && adminNav.classList.contains('flex')
+                && !adminNav.classList.contains('hidden')
+                && adminSidebar
+                && !adminSidebar.contains(event.target)
+            ) {
+                setMobileAdminNav(false);
+            }
+        });
+
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && adminNav.classList.contains('flex') && !adminNav.classList.contains('hidden')) {
                 setMobileAdminNav(false);
@@ -420,13 +440,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const adminSidebar = document.getElementById('admin-sidebar');
     const desktopToggleBtn = document.getElementById('sidebar-toggle-btn');
     const desktopToggleIcon = document.getElementById('sidebar-toggle-icon');
+    const sidebarResizeHandle = document.getElementById('sidebar-resize-handle');
     const sidebarStorageKey = 'tirta-admin-sidebar-collapsed';
+    const sidebarWidthStorageKey = 'tirta-admin-sidebar-width';
+    const minSidebarWidth = 200;
+    const maxSidebarWidth = 360;
+    const defaultSidebarWidth = 256;
 
     if (adminSidebar && desktopToggleBtn) {
+        const setSidebarWidth = (widthPx) => {
+            const clamped = Math.max(minSidebarWidth, Math.min(maxSidebarWidth, Math.round(widthPx)));
+            document.documentElement.style.setProperty('--admin-sidebar-width', `${clamped}px`);
+            try {
+                window.localStorage.setItem(sidebarWidthStorageKey, String(clamped));
+            } catch {
+                // Ignore storage errors.
+            }
+        };
+
         const applyDesktopSidebarState = (collapsed) => {
-            adminSidebar.classList.toggle('lg:hidden', collapsed);
+            document.documentElement.classList.toggle('sidebar-is-collapsed', collapsed);
+            adminSidebar.setAttribute('data-collapsed', collapsed ? 'true' : 'false');
             desktopToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-            desktopToggleBtn.setAttribute('aria-label', collapsed ? 'Buka menu navigasi admin' : 'Tutup menu navigasi admin');
+            desktopToggleBtn.setAttribute('aria-label', collapsed ? 'Buka penuh menu navigasi admin' : 'Kecilkan menu navigasi admin');
             if (desktopToggleIcon) {
                 desktopToggleIcon.textContent = collapsed ? 'menu' : 'menu_open';
             }
@@ -434,15 +470,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             const savedCollapsed = window.localStorage.getItem(sidebarStorageKey) === '1';
-            if (savedCollapsed) {
-                applyDesktopSidebarState(true);
-            }
+            applyDesktopSidebarState(savedCollapsed);
         } catch {
-            // Ignore storage errors in restricted environments.
+            applyDesktopSidebarState(false);
         }
 
         const toggleDesktopSidebar = () => {
-            const nextCollapsed = !adminSidebar.classList.contains('lg:hidden');
+            const nextCollapsed = adminSidebar.getAttribute('data-collapsed') !== 'true';
             applyDesktopSidebarState(nextCollapsed);
             try {
                 window.localStorage.setItem(sidebarStorageKey, nextCollapsed ? '1' : '0');
@@ -452,6 +486,63 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         desktopToggleBtn.addEventListener('click', toggleDesktopSidebar);
+
+        if (sidebarResizeHandle) {
+            let dragging = false;
+
+            const stopDragging = () => {
+                if (!dragging) return;
+                dragging = false;
+                adminSidebar.classList.remove('is-resizing');
+                document.body.style.cursor = '';
+                document.body.style.userSelect = '';
+            };
+
+            sidebarResizeHandle.addEventListener('pointerdown', (event) => {
+                if (window.innerWidth < 1024) return;
+                dragging = true;
+                adminSidebar.classList.add('is-resizing');
+                document.body.style.cursor = 'col-resize';
+                document.body.style.userSelect = 'none';
+                event.preventDefault();
+            });
+
+            window.addEventListener('pointermove', (event) => {
+                if (!dragging) return;
+                if (adminSidebar.getAttribute('data-collapsed') === 'true' && event.clientX > 120) {
+                    applyDesktopSidebarState(false);
+                    try {
+                        window.localStorage.setItem(sidebarStorageKey, '0');
+                    } catch {
+                        // Ignore storage errors.
+                    }
+                }
+                setSidebarWidth(event.clientX);
+            });
+
+            window.addEventListener('pointerup', stopDragging);
+            window.addEventListener('pointercancel', stopDragging);
+
+            sidebarResizeHandle.addEventListener('dblclick', () => {
+                setSidebarWidth(defaultSidebarWidth);
+                applyDesktopSidebarState(false);
+                try {
+                    window.localStorage.setItem(sidebarStorageKey, '0');
+                } catch {
+                    // Ignore storage errors.
+                }
+            });
+
+            sidebarResizeHandle.addEventListener('keydown', (event) => {
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                event.preventDefault();
+                const current = parseInt(
+                    getComputedStyle(document.documentElement).getPropertyValue('--admin-sidebar-width') || String(defaultSidebarWidth),
+                    10,
+                ) || defaultSidebarWidth;
+                setSidebarWidth(current + (event.key === 'ArrowRight' ? 16 : -16));
+            });
+        }
     }
 
     const adminSearchInput = document.getElementById('admin-search-input');
@@ -666,6 +757,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const detailCategory = document.getElementById('detail-category');
         const detailBody = document.getElementById('detail-body');
         const detailWaLink = document.getElementById('detail-wa-link');
+        const deleteMessageForm = document.getElementById('delete-message-form');
         const processStatus = document.getElementById('process-status');
         const processUnit = document.getElementById('process-unit');
         const processNotes = document.getElementById('process-notes');
@@ -781,6 +873,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const updateUrl = item.getAttribute('data-update-url');
             if (updateUrl) {
                 processForm.setAttribute('action', updateUrl);
+            }
+            const deleteUrl = item.getAttribute('data-delete-url');
+            if (deleteUrl && deleteMessageForm) {
+                deleteMessageForm.setAttribute('action', deleteUrl);
             }
 
             applyBadgeStyle(detailBadge, status);

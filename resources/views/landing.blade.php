@@ -6,6 +6,8 @@
     $profil = $content['profil'];
     $waduk = $content['waduk'];
     $mitra = $content['mitra'];
+    $beritaSection = $content['berita_section'];
+    $kontakIntro = $content['kontak_section'];
     $kontakSection = \App\Models\LandingContent::publishedDataFor('kontak');
     $latestArticles = \App\Models\Article::publishedList()->take(3)->values();
 
@@ -100,7 +102,7 @@
             </div>
 
             <div class="lg:col-span-6 flex flex-col gap-5" data-reveal="right" data-reveal-delay="80">
-                <span class="font-body text-label-sm text-light-secondary">Profil Perusahaan</span>
+                <span class="font-body text-label-sm text-light-secondary">{{ $profil['badge'] }}</span>
                 <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
                     {{ $profil['judul'] }}
                 </h2>
@@ -114,7 +116,7 @@
                 <!-- 3 Key Metrics -->
                 <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
                     <p class="font-body text-label-lg text-light-on-surface">
-                        Kami memiliki pelanggan aktif di 3 wilayah Pulau Bintan
+                        {{ $profil['metrics_judul'] }}
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         @foreach ($profil['metrics'] as $index => $metric)
@@ -185,12 +187,12 @@
     <section id="info-pelanggan" class="bg-light-surface-container-low py-16">
         <div class="max-w-[1200px] mx-auto px-4 md:px-6">
             <div class="flex flex-col gap-2 max-w-2xl mb-10" data-reveal="up">
-                <span class="font-body text-label-sm text-light-primary">Info Pelanggan</span>
+                <span class="font-body text-label-sm text-light-primary">{{ $infoPelanggan['badge'] }}</span>
                 <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-                    Layanan Tagihan &amp; Informasi Distribusi
+                    {{ $infoPelanggan['judul'] }}
                 </h2>
                 <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    Masukkan nomor sambungan (9 atau 5 digit terakhir) untuk mengecek tagihan pascabayar serta memantau jadwal distribusi air terkini.
+                    {{ $infoPelanggan['deskripsi'] }}
                 </p>
             </div>
 
@@ -218,9 +220,9 @@
                                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
                                 </div>
                                 <div>
-                                    <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">Info Gangguan &amp; Giliran Air</h3>
+                                    <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">{{ $infoPelanggan['gangguan_judul'] }}</h3>
                                     <p class="font-body text-body-md text-light-on-surface-variant">
-                                        Status distribusi &amp; pengaliran wilayah layanan Tirta Kepri
+                                        {{ $infoPelanggan['gangguan_subjudul'] }}
                                     </p>
                                 </div>
                             </div>
@@ -266,11 +268,11 @@
         <div class="max-w-[1200px] mx-auto px-4 md:px-6">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10" data-reveal="up">
                 <div class="flex flex-col gap-2">
-                    <span class="font-body text-label-sm text-light-primary">Berita &amp; Pengumuman</span>
-                    <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Kabar Terbaru Tirta Kepri</h2>
+                    <span class="font-body text-label-sm text-light-primary">{{ $beritaSection['badge'] }}</span>
+                    <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{{ $beritaSection['judul'] }}</h2>
                 </div>
                 <a href="{{ route('berita') }}" class="inline-flex items-center gap-1.5 font-body text-label-lg text-light-primary hover:underline">
-                    <span>Lihat Semua Arsip</span>
+                    <span>{{ $beritaSection['cta_label'] }}</span>
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                 </a>
             </div>
@@ -369,10 +371,10 @@
             <!-- Contact Info Column -->
             <div class="h-full flex flex-col gap-6" data-reveal="left">
                 <div class="flex flex-col gap-2">
-                    <span class="font-body text-label-sm text-light-primary">Kontak Kami</span>
-                    <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Pusat Layanan &amp; Pengaduan Pelanggan</h2>
+                    <span class="font-body text-label-sm text-light-primary">{{ $kontakIntro['badge'] }}</span>
+                    <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{{ $kontakIntro['judul'] }}</h2>
                     <p class="font-body text-body-md text-light-on-surface-variant">
-                        Hubungi kantor pusat atau sampaikan laporan gangguan distribusi air bersih melalui formulir di samping.
+                        {{ $kontakIntro['deskripsi'] }}
                     </p>
                 </div>
 
@@ -414,7 +416,7 @@
 
             <!-- Contact / Complaint Form -->
             <div data-reveal="right" data-reveal-delay="100" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md shadow-sm p-6 md:p-8 flex flex-col justify-between">
-                <h3 class="font-headline text-headline-sm text-light-on-surface mb-6">Kirim Pesan atau Laporan</h3>
+                <h3 class="font-headline text-headline-sm text-light-on-surface mb-6">{{ $kontakIntro['form_judul'] }}</h3>
                 <form id="contact-form" method="POST" action="{{ route('contact-messages.store') }}" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     @csrf
                     <input type="hidden" name="source" value="beranda">

@@ -135,6 +135,69 @@ class AdminHeaderFooterTest extends TestCase
         ]);
     }
 
+    public function test_admin_can_save_draft_and_publish_cta_url_tagline_sosial_and_pasang_baru_modal(): void
+    {
+        $admin = User::factory()->create();
+
+        $draftPayload = $this->basePayload('draft');
+        $draftPayload['header']['cta_url'] = 'https://tirtakepri.co.id/draf-tarif';
+        $draftPayload['footer']['tagline'] = 'Tagline Draf Global';
+        $draftPayload['sosial'] = [
+            'instagram' => 'https://instagram.com/draf_tirtakepri',
+            'facebook' => 'https://facebook.com/draf_tirtakepri',
+            'twitter' => 'https://x.com/draf_tirtakepri',
+        ];
+        $draftPayload['pasang_baru_modal'] = [
+            'judul' => 'Judul Modal Draf',
+            'pesan' => 'Isi pesan pop-up draf pasang baru.',
+        ];
+
+        $this->actingAs($admin)->put(route('admin.header-footer.update'), $draftPayload)
+            ->assertRedirect(route('admin.header-footer.edit'))
+            ->assertSessionHas('status', 'Draf perubahan Header & Footer tersimpan.');
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertDontSee('Tagline Draf Global')
+            ->assertDontSee('Judul Modal Draf');
+
+        $this->actingAs($admin)->get(route('admin.header-footer.edit'))
+            ->assertOk()
+            ->assertSee('Tagline Draf Global')
+            ->assertSee('Judul Modal Draf');
+
+        $publishPayload = $draftPayload;
+        $publishPayload['action'] = 'publish';
+        $publishPayload['header']['cta_url'] = 'https://tirtakepri.co.id/simulasi-baru';
+        $publishPayload['footer']['tagline'] = 'Pelayanan Prima Sepanjang Masa';
+        $publishPayload['sosial'] = [
+            'instagram' => 'https://instagram.com/tirtakepri_official',
+            'facebook' => 'https://facebook.com/tirtakepri_official',
+            'twitter' => 'https://x.com/tirtakepri_official',
+        ];
+        $publishPayload['pasang_baru_modal'] = [
+            'judul' => 'Informasi Pasang Baru Terkini',
+            'pesan' => 'Kunjungi loket kantor pusat pada jam kerja untuk registrasi.',
+        ];
+
+        $this->actingAs($admin)->put(route('admin.header-footer.update'), $publishPayload)
+            ->assertRedirect(route('admin.header-footer.edit'));
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('https://tirtakepri.co.id/simulasi-baru', false)
+            ->assertSee('Pelayanan Prima Sepanjang Masa')
+            ->assertSee('https://instagram.com/tirtakepri_official', false)
+            ->assertSee('https://facebook.com/tirtakepri_official', false)
+            ->assertSee('https://x.com/tirtakepri_official', false)
+            ->assertSee('Informasi Pasang Baru Terkini')
+            ->assertSee('Kunjungi loket kantor pusat pada jam kerja untuk registrasi.');
+
+        $this->get(route('kontak'))
+            ->assertOk()
+            ->assertSee('https://instagram.com/tirtakepri_official', false);
+    }
+
     /**
      * Build a valid Header & Footer CMS update payload from defaults.
      *

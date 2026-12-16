@@ -75,22 +75,44 @@ class InfoPelangganController extends Controller
         $updatedDate = now()->locale('id')->translatedFormat('d M Y');
         $jadwal = [];
         foreach (array_values($validated['jadwal_pengaliran']) as $index => $item) {
-            $jadwal[] = array_merge($existing['jadwal_pengaliran'][$index] ?? [], [
+            $itemUpdate = [
                 'status' => $item['status'],
                 'keterangan' => $item['keterangan'],
-                'diperbarui' => $updatedDate,
-            ]);
+                'diperbarui' => filled($item['diperbarui'] ?? null) ? trim((string) $item['diperbarui']) : $updatedDate,
+            ];
+            if (filled($item['wilayah'] ?? null)) {
+                $itemUpdate['wilayah'] = $item['wilayah'];
+            }
+            $jadwal[] = array_merge($existing['jadwal_pengaliran'][$index] ?? [], $itemUpdate);
         }
 
         $pasangBaru = [];
-        foreach (array_values($validated['pasang_baru']) as $index => $deskripsi) {
-            $pasangBaru[] = array_merge($existing['pasang_baru'][$index] ?? [], [
-                'deskripsi' => $deskripsi,
-            ]);
+        foreach (array_values($validated['pasang_baru']) as $index => $step) {
+            $stepData = is_array($step)
+                ? array_filter($step, static fn (mixed $value): bool => $value !== null)
+                : ['deskripsi' => $step];
+            $pasangBaru[] = array_merge($existing['pasang_baru'][$index] ?? [], $stepData);
         }
 
+        $bannerIncoming = isset($validated['banner'])
+            ? array_filter($validated['banner'], static fn (mixed $value): bool => $value !== null)
+            : [];
+        $tarifSectionIncoming = isset($validated['tarif_section'])
+            ? array_filter($validated['tarif_section'], static fn (mixed $value): bool => $value !== null)
+            : [];
+        $jadwalSectionIncoming = isset($validated['jadwal_section'])
+            ? array_filter($validated['jadwal_section'], static fn (mixed $value): bool => $value !== null)
+            : [];
+        $pasangBaruSectionIncoming = isset($validated['pasang_baru_section'])
+            ? array_filter($validated['pasang_baru_section'], static fn (mixed $value): bool => $value !== null)
+            : [];
+
         $payload = LandingContentDefaults::mergeForSlug('info-pelanggan', [
+            'banner' => array_merge($existing['banner'], $bannerIncoming),
             'cek_tagihan' => $validated['cek_tagihan'],
+            'tarif_section' => array_merge($existing['tarif_section'], $tarifSectionIncoming),
+            'jadwal_section' => array_merge($existing['jadwal_section'], $jadwalSectionIncoming),
+            'pasang_baru_section' => array_merge($existing['pasang_baru_section'], $pasangBaruSectionIncoming),
             'kanal_pembayaran' => $kanal,
             'pembayaran_online' => array_values($validated['pembayaran_online']),
             'tarif' => $tarif,

@@ -42,6 +42,10 @@ class AdminControlPanelNavigationTest extends TestCase
                 ->assertSee('id="admin-nav"', false)
                 ->assertSee('id="sidebar-mobile-toggle"', false)
                 ->assertSee('id="sidebar-toggle-btn"', false)
+                ->assertSee('id="sidebar-resize-handle"', false)
+                ->assertSee('sticky top-0 z-40 lg:h-screen', false)
+                ->assertSee('data-sidebar-item', false)
+                ->assertSee('data-sidebar-label', false)
                 ->assertDontSee('id="sidebar-desktop-close-btn"', false)
                 ->assertDontSee('cursor-not-allowed', false);
         }

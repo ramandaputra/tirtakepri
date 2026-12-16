@@ -20,6 +20,14 @@ class AdminBeritaTest extends TestCase
         $article = Article::factory()->create();
 
         $this->get(route('admin.berita.index'))->assertRedirect(route('login'));
+        $this->put(route('admin.berita.banner.update'), [
+            'action' => 'publish',
+            'banner' => [
+                'breadcrumb' => 'Berita',
+                'judul' => 'Judul',
+                'deskripsi' => 'Deskripsi',
+            ],
+        ])->assertRedirect(route('login'));
         $this->get(route('admin.berita.create'))->assertRedirect(route('login'));
         $this->post(route('admin.berita.store'), $this->basePayload('publish'))->assertRedirect(route('login'));
         $this->get(route('admin.berita.edit', $article))->assertRedirect(route('login'));
@@ -174,6 +182,49 @@ class AdminBeritaTest extends TestCase
             'status_artikel',
             'kategori.0',
         ]);
+    }
+
+    public function test_admin_can_save_draft_and_publish_berita_page_banner(): void
+    {
+        $admin = User::factory()->create();
+
+        $draftResponse = $this->actingAs($admin)->put(route('admin.berita.banner.update'), [
+            'action' => 'draft',
+            'banner' => [
+                'breadcrumb' => 'Arsip Warta',
+                'judul' => 'Draf Judul Banner Berita Baru',
+                'deskripsi' => 'Draf deskripsi banner berita yang belum diterbitkan.',
+            ],
+        ]);
+
+        $draftResponse->assertRedirect(route('admin.berita.index'));
+        $draftResponse->assertSessionHas('status', 'Draf perubahan banner Berita tersimpan.');
+
+        $this->get(route('berita'))
+            ->assertOk()
+            ->assertDontSee('Draf Judul Banner Berita Baru');
+
+        $this->actingAs($admin)->get(route('admin.berita.index'))
+            ->assertOk()
+            ->assertSee('Draf Judul Banner Berita Baru');
+
+        $publishResponse = $this->actingAs($admin)->put(route('admin.berita.banner.update'), [
+            'action' => 'publish',
+            'banner' => [
+                'breadcrumb' => 'Warta Tirta',
+                'judul' => 'Kabar & Informasi Resmi Tirta Kepri',
+                'deskripsi' => 'Laporan resmi kegiatan operasional dan pengumuman pelayanan air minum.',
+            ],
+        ]);
+
+        $publishResponse->assertRedirect(route('admin.berita.index'));
+        $publishResponse->assertSessionHas('status', 'Banner halaman Berita berhasil diterbitkan ke situs publik.');
+
+        $this->get(route('berita'))
+            ->assertOk()
+            ->assertSee('Warta Tirta')
+            ->assertSee('Kabar &amp; Informasi Resmi Tirta Kepri', false)
+            ->assertSee('Laporan resmi kegiatan operasional dan pengumuman pelayanan air minum.');
     }
 
     /**

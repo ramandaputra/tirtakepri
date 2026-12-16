@@ -42,16 +42,36 @@ class HeaderFooterController extends Controller
             ]);
         }
 
+        $headerIncoming = array_filter(
+            $validated['header'],
+            static fn (mixed $value): bool => $value !== null,
+        );
+
+        $footerIncoming = array_merge($existing['footer'], [
+            'deskripsi' => $validated['footer']['deskripsi'],
+            'kantor' => $validated['footer']['kantor'],
+            'navigasi' => array_values($validated['footer']['navigasi']),
+            'layanan' => array_values($validated['footer']['layanan']),
+            'hak_cipta' => $validated['footer']['hak_cipta'],
+        ]);
+        if (filled($validated['footer']['tagline'] ?? null)) {
+            $footerIncoming['tagline'] = $validated['footer']['tagline'];
+        }
+
+        $sosialIncoming = isset($validated['sosial'])
+            ? array_filter($validated['sosial'], static fn (mixed $value): bool => $value !== null)
+            : [];
+
+        $modalIncoming = isset($validated['pasang_baru_modal'])
+            ? array_filter($validated['pasang_baru_modal'], static fn (mixed $value): bool => $value !== null)
+            : [];
+
         $payload = LandingContentDefaults::mergeForSlug('header-footer', [
-            'header' => array_merge($existing['header'], $validated['header']),
+            'header' => array_merge($existing['header'], $headerIncoming),
             'navbar' => $navbar,
-            'footer' => [
-                'deskripsi' => $validated['footer']['deskripsi'],
-                'kantor' => $validated['footer']['kantor'],
-                'navigasi' => array_values($validated['footer']['navigasi']),
-                'layanan' => array_values($validated['footer']['layanan']),
-                'hak_cipta' => $validated['footer']['hak_cipta'],
-            ],
+            'footer' => $footerIncoming,
+            'sosial' => array_merge($existing['sosial'], $sosialIncoming),
+            'pasang_baru_modal' => array_merge($existing['pasang_baru_modal'], $modalIncoming),
         ]);
 
         if ($request->hasFile('logo_image')) {

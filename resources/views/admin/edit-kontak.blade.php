@@ -1,7 +1,9 @@
 @php
+    $banner = $content['banner'];
     $saluran = $content['saluran'];
     $kantorPusat = $content['kantor_pusat'];
     $formulir = $content['formulir'];
+    $cabangSection = $content['cabang_section'];
     $cabang = $content['cabang'];
 @endphp
 
@@ -9,16 +11,36 @@
     title="Edit Kontak — Control Panel CMS Tirta Kepri"
     active-nav="kontak"
     :record-status="$recordStatus"
-    search-placeholder="Cari saluran kontak, jam layanan, atau cabang..."
+    search-placeholder="Cari banner, saluran kontak, jam layanan, atau cabang..."
     search-aria-label="Cari bagian editor kontak"
     page-title="Edit Halaman Kontak"
-    page-description="Perbarui saluran kontak cepat, formulir pengaduan daring, jam operasional kantor pusat, dan alamat kantor cabang."
+    page-description="Perbarui banner halaman, saluran kontak cepat, formulir pengaduan daring, jam operasional kantor pusat, dan kantor cabang."
     :preview-url="route('kontak')"
     preview-label="Pratinjau Kontak"
 >
     <form id="edit-kontak-form" method="POST" action="{{ route('admin.kontak.update') }}" enctype="multipart/form-data" class="flex flex-col gap-6">
         @csrf
         @method('PUT')
+
+        <!-- Banner Halaman Kontak -->
+        <section data-editor-section="banner header kontak breadcrumb deskripsi" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-light-on-surface">Banner Halaman Kontak</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="flex flex-col gap-1.5">
+                    <label for="kontak-banner-breadcrumb" class="font-body text-label-sm text-light-on-surface-variant">Teks Breadcrumb</label>
+                    <input id="kontak-banner-breadcrumb" name="banner[breadcrumb]" type="text" required value="{{ old('banner.breadcrumb', $banner['breadcrumb']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                </div>
+                <div class="md:col-span-2 flex flex-col gap-1.5">
+                    <label for="kontak-banner-judul" class="font-body text-label-sm text-light-on-surface-variant">Judul Utama Banner</label>
+                    <input id="kontak-banner-judul" name="banner[judul]" type="text" required value="{{ old('banner.judul', $banner['judul']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-1.5">
+                    <label for="kontak-banner-deskripsi" class="font-body text-label-sm text-light-on-surface-variant">Deskripsi Singkat Banner</label>
+                    <textarea id="kontak-banner-deskripsi" name="banner[deskripsi]" rows="2" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">{{ old('banner.deskripsi', $banner['deskripsi']) }}</textarea>
+                </div>
+            </div>
+        </section>
 
         <!-- Section 1: 3 Saluran Kontak Cepat -->
         <section data-editor-section="saluran kontak cepat call center whatsapp pengaduan email resmi" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
@@ -111,6 +133,11 @@
                 </div>
 
                 <div class="flex flex-col gap-1">
+                    <label for="formulir-deskripsi" class="font-body text-label-sm text-light-on-surface-variant">Pengantar Formulir</label>
+                    <textarea id="formulir-deskripsi" name="formulir[deskripsi]" rows="2" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">{{ old('formulir.deskripsi', $formulir['deskripsi']) }}</textarea>
+                </div>
+
+                <div class="flex flex-col gap-1">
                     <label for="formulir-kategori" class="font-body text-label-sm text-light-on-surface-variant">Daftar Kategori Keperluan (pisahkan dengan tanda |)</label>
                     <input id="formulir-kategori" name="formulir[kategori]" type="text" required value="{{ old('formulir.kategori', $formulir['kategori']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                 </div>
@@ -124,13 +151,31 @@
 
         <!-- Section 4: Kantor Cabang & Loket Resmi -->
         <section data-editor-section="kantor cabang loket resmi tanjungpinang kijang bintan timur tanjung uban utara" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
-            <h2 class="font-headline text-headline-sm text-light-on-surface">4. Kantor Cabang &amp; Loket Resmi</h2>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-headline text-headline-sm text-light-on-surface">4. Kantor Cabang &amp; Loket Resmi</h2>
+                <a href="{{ route('admin.header-footer.edit') }}" class="font-body text-label-sm text-light-primary hover:underline">Kelola Tautan Media Sosial</a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1">
+                    <label for="cabang-section-badge" class="font-body text-label-sm text-light-on-surface-variant">Label Atas Bagian</label>
+                    <input id="cabang-section-badge" name="cabang_section[badge]" type="text" required value="{{ old('cabang_section.badge', $cabangSection['badge']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label for="cabang-section-judul" class="font-body text-label-sm text-light-on-surface-variant">Judul Bagian Cabang</label>
+                    <input id="cabang-section-judul" name="cabang_section[judul]" type="text" required value="{{ old('cabang_section.judul', $cabangSection['judul']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                </div>
+            </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 @foreach ($cabang as $index => $item)
                     <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
                         <div class="flex flex-col gap-1">
-                            <label for="cabang-{{ $index }}-nama" class="font-body text-label-sm {{ $item['color'] }}">{{ $item['label'] }}</label>
+                            <label for="cabang-{{ $index }}-wilayah" class="font-body text-label-sm {{ $item['color'] }}">Wilayah Cabang {{ $index + 1 }}</label>
+                            <input id="cabang-{{ $index }}-wilayah" name="cabang[{{ $index }}][wilayah]" type="text" required value="{{ old("cabang.{$index}.wilayah", $item['wilayah']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-label-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label for="cabang-{{ $index }}-nama" class="font-body text-label-sm text-light-on-surface-variant">Nama Kantor / Loket</label>
                             <input id="cabang-{{ $index }}-nama" name="cabang[{{ $index }}][nama]" type="text" required value="{{ old("cabang.{$index}.nama", $item['nama']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                         </div>
                         <div class="flex flex-col gap-1">

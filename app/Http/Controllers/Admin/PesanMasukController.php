@@ -81,4 +81,29 @@ class PesanMasukController extends Controller
             ->route('admin.pesan-masuk.index', ['pesan' => $contactMessage->id])
             ->with('status', $feedback);
     }
+
+    /**
+     * Delete a single inbox message.
+     */
+    public function destroy(ContactMessage $contactMessage): RedirectResponse
+    {
+        $code = $contactMessage->reference_code;
+        $contactMessage->delete();
+
+        return redirect()
+            ->route('admin.pesan-masuk.index')
+            ->with('status', "Pesan {$code} berhasil dihapus.");
+    }
+
+    /**
+     * Delete all inbox messages.
+     */
+    public function clear(): RedirectResponse
+    {
+        ContactMessage::query()->delete();
+
+        return redirect()
+            ->route('admin.pesan-masuk.index')
+            ->with('status', 'Seluruh pesan masuk berhasil dikosongkan.');
+    }
 }

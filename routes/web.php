@@ -59,6 +59,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function (): v
     Route::get('/info-pelanggan', [AdminInfoPelangganController::class, 'edit'])->name('info-pelanggan.edit');
     Route::put('/info-pelanggan', [AdminInfoPelangganController::class, 'update'])->name('info-pelanggan.update');
     Route::get('/berita', [AdminBeritaController::class, 'index'])->name('berita.index');
+    Route::put('/berita/banner', [AdminBeritaController::class, 'updateBanner'])->name('berita.banner.update');
     Route::get('/berita/tambah', [AdminBeritaController::class, 'create'])->name('berita.create');
     Route::post('/berita', [AdminBeritaController::class, 'store'])->name('berita.store');
     Route::get('/berita/{article}/edit', [AdminBeritaController::class, 'edit'])->name('berita.edit');
@@ -67,7 +68,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function (): v
     Route::get('/kontak', [AdminKontakController::class, 'edit'])->name('kontak.edit');
     Route::put('/kontak', [AdminKontakController::class, 'update'])->name('kontak.update');
     Route::get('/pesan-masuk', [PesanMasukController::class, 'index'])->name('pesan-masuk.index');
+    Route::delete('/pesan-masuk', [PesanMasukController::class, 'clear'])->name('pesan-masuk.clear');
     Route::put('/pesan-masuk/{contactMessage}', [PesanMasukController::class, 'update'])->name('pesan-masuk.update');
+    Route::delete('/pesan-masuk/{contactMessage}', [PesanMasukController::class, 'destroy'])->name('pesan-masuk.destroy');
     Route::get('/header-footer', [AdminHeaderFooterController::class, 'edit'])->name('header-footer.edit');
     Route::put('/header-footer', [AdminHeaderFooterController::class, 'update'])->name('header-footer.update');
 });

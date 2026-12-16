@@ -134,6 +134,107 @@ class AdminInfoPelangganTest extends TestCase
         ]);
     }
 
+    public function test_admin_can_save_draft_and_publish_banner_section_headers_wilayah_and_pasang_baru_steps(): void
+    {
+        $admin = User::factory()->create();
+
+        $draftPayload = $this->basePayload('draft');
+        $draftPayload['banner'] = [
+            'breadcrumb' => 'Draf Layanan',
+            'judul' => 'Draf Judul Info Pelanggan',
+            'deskripsi' => 'Draf pengantar halaman layanan pelanggan.',
+        ];
+        $draftPayload['tarif_section'] = [
+            'badge' => 'Draf Tarif',
+            'judul' => 'Draf Tabel Tarif Air',
+            'deskripsi' => 'Draf keterangan tarif progresif.',
+        ];
+        $draftPayload['jadwal_section'] = [
+            'badge' => 'Draf Jadwal',
+            'judul' => 'Draf Jadwal Pengaliran Wilayah',
+        ];
+        $draftPayload['pasang_baru_section'] = [
+            'badge' => 'Draf Pasang Baru',
+            'judul' => 'Draf Alur Sambungan Baru',
+            'cta_label' => 'Draf Tombol Daftar',
+        ];
+        $draftPayload['jadwal_pengaliran'][1]['wilayah'] = 'Zona Bintan Timur Draf';
+        $draftPayload['jadwal_pengaliran'][1]['diperbarui'] = '20 Des 2026';
+        $draftPayload['pasang_baru'] = array_map(
+            fn (int $i): array => [
+                'tahap' => "Langkah {$i}",
+                'judul' => "Judul Langkah {$i} Draf",
+                'deskripsi' => "Uraian langkah {$i} draf pasang baru.",
+            ],
+            range(1, 4),
+        );
+
+        $this->actingAs($admin)->put(route('admin.info-pelanggan.update'), $draftPayload)
+            ->assertRedirect(route('admin.info-pelanggan.edit'))
+            ->assertSessionHas('status', 'Draf perubahan Info Pelanggan tersimpan.');
+
+        $this->get(route('info-pelanggan'))
+            ->assertOk()
+            ->assertDontSee('Draf Judul Info Pelanggan')
+            ->assertDontSee('Zona Bintan Timur Draf');
+
+        $this->actingAs($admin)->get(route('admin.info-pelanggan.edit'))
+            ->assertOk()
+            ->assertSee('Draf Judul Info Pelanggan')
+            ->assertSee('Zona Bintan Timur Draf')
+            ->assertSee('Judul Langkah 1 Draf');
+
+        $publishPayload = $draftPayload;
+        $publishPayload['action'] = 'publish';
+        $publishPayload['banner'] = [
+            'breadcrumb' => 'Pelayanan Pelanggan',
+            'judul' => 'Portal Informasi & Tarif Pelanggan',
+            'deskripsi' => 'Panduan lengkap tagihan, tarif, dan jadwal distribusi Tirta Kepri.',
+        ];
+        $publishPayload['tarif_section'] = [
+            'badge' => 'Struktur Tarif',
+            'judul' => 'Daftar Tarif Resmi Tahun Berlaku',
+            'deskripsi' => 'Rincian biaya pemakaian per meter kubik dan ketentuan denda.',
+        ];
+        $publishPayload['jadwal_section'] = [
+            'badge' => 'Pembaruan Aliran',
+            'judul' => 'Status Distribusi Setiap Wilayah',
+        ];
+        $publishPayload['pasang_baru_section'] = [
+            'badge' => 'Registrasi Sambungan',
+            'judul' => 'Tahapan Permohonan Sambungan Baru',
+            'cta_label' => 'Info Pendaftaran Baru',
+        ];
+        $publishPayload['jadwal_pengaliran'][1]['wilayah'] = 'Wilayah Bintan Utara Terpadu';
+        $publishPayload['jadwal_pengaliran'][1]['diperbarui'] = '22 Des 2026';
+        $publishPayload['pasang_baru'][0] = [
+            'tahap' => 'Tahap 01',
+            'judul' => 'Lengkapi Persyaratan',
+            'deskripsi' => 'Bawa dokumen identitas dan surat kepemilikan ke kantor cabang.',
+        ];
+
+        $this->actingAs($admin)->put(route('admin.info-pelanggan.update'), $publishPayload)
+            ->assertRedirect(route('admin.info-pelanggan.edit'));
+
+        $this->get(route('info-pelanggan'))
+            ->assertOk()
+            ->assertSee('Pelayanan Pelanggan')
+            ->assertSee('Portal Informasi &amp; Tarif Pelanggan', false)
+            ->assertSee('Panduan lengkap tagihan, tarif, dan jadwal distribusi Tirta Kepri.')
+            ->assertSee('Struktur Tarif')
+            ->assertSee('Daftar Tarif Resmi Tahun Berlaku')
+            ->assertSee('Pembaruan Aliran')
+            ->assertSee('Status Distribusi Setiap Wilayah')
+            ->assertSee('Wilayah Bintan Utara Terpadu')
+            ->assertSee('Diperbarui: 22 Des 2026')
+            ->assertSee('Registrasi Sambungan')
+            ->assertSee('Tahapan Permohonan Sambungan Baru')
+            ->assertSee('Info Pendaftaran Baru')
+            ->assertSee('Tahap 01')
+            ->assertSee('Lengkapi Persyaratan')
+            ->assertSee('Bawa dokumen identitas dan surat kepemilikan ke kantor cabang.');
+    }
+
     /**
      * Build a valid Info Pelanggan CMS update payload from defaults.
      *

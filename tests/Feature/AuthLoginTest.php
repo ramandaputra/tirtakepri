@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\LandingContent;
 use App\Models\User;
+use App\Support\LandingContentDefaults;
 use Database\Seeders\AdminUserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -20,6 +22,8 @@ class AuthLoginTest extends TestCase
             ->assertViewIs('auth.login')
             ->assertSee('/images/favicon.png', false)
             ->assertSee('/images/logo.png', false)
+            ->assertSee('/images/herobg.png', false)
+            ->assertDontSee('lh3.googleusercontent.com', false)
             ->assertSee('Masuk ke Control Panel')
             ->assertSee('id="admin-login-form"', false)
             ->assertSee('id="login-username"', false)
@@ -107,5 +111,17 @@ class AuthLoginTest extends TestCase
         $response->assertRedirect(route('login'));
         $response->assertSessionHas('status', 'Anda telah keluar dari Panel Admin CMS.');
         $this->assertGuest();
+    }
+
+    public function test_login_page_background_follows_published_beranda_hero_image(): void
+    {
+        $customPayload = LandingContentDefaults::beranda();
+        $customPayload['hero']['image'] = '/images/SEI PULAI.png';
+
+        LandingContent::saveContent('beranda', 'publish', $customPayload, LandingContentDefaults::beranda());
+
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('/images/SEI PULAI.png', false);
     }
 }

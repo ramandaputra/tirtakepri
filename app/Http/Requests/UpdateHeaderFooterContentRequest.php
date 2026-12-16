@@ -31,6 +31,7 @@ class UpdateHeaderFooterContentRequest extends FormRequest
             'header.top_bar_kiri' => ['required', 'string', 'max:100'],
             'header.top_bar_kanan' => ['required', 'string', 'max:120'],
             'header.cta_label' => ['required', 'string', 'max:50'],
+            'header.cta_url' => ['nullable', 'string', 'max:300'],
             'navbar' => ['required', 'array', 'size:5'],
             'navbar.*.label' => ['required', 'string', 'max:50'],
             'navbar.*.visible' => ['nullable', 'boolean'],
@@ -47,6 +48,14 @@ class UpdateHeaderFooterContentRequest extends FormRequest
             'footer.layanan.*.label' => ['required', 'string', 'max:80'],
             'footer.layanan.*.tautan' => ['required', 'string', 'max:180'],
             'footer.hak_cipta' => ['required', 'string', 'max:200'],
+            'footer.tagline' => ['nullable', 'string', 'max:120'],
+            'sosial' => ['nullable', 'array'],
+            'sosial.instagram' => ['nullable', 'url', 'max:300'],
+            'sosial.facebook' => ['nullable', 'url', 'max:300'],
+            'sosial.twitter' => ['nullable', 'url', 'max:300'],
+            'pasang_baru_modal' => ['nullable', 'array'],
+            'pasang_baru_modal.judul' => ['nullable', 'string', 'max:120'],
+            'pasang_baru_modal.pesan' => ['nullable', 'string', 'max:600'],
         ];
     }
 }

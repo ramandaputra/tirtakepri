@@ -133,6 +133,64 @@ class AdminKontakTest extends TestCase
         ]);
     }
 
+    public function test_admin_can_save_draft_and_publish_kontak_banner_form_intro_and_cabang_labels(): void
+    {
+        $admin = User::factory()->create();
+
+        $draftPayload = $this->basePayload('draft');
+        $draftPayload['banner'] = [
+            'breadcrumb' => 'Draf Hubungi',
+            'judul' => 'Draf Banner Halaman Kontak',
+            'deskripsi' => 'Draf deskripsi pengaduan halaman kontak.',
+        ];
+        $draftPayload['formulir']['deskripsi'] = 'Draf instruksi formulir pengaduan kontak.';
+        $draftPayload['cabang_section'] = [
+            'badge' => 'Draf Cabang',
+            'judul' => 'Draf Judul Jaringan Kantor',
+        ];
+        $draftPayload['cabang'][0]['wilayah'] = 'Area Pusat Draf';
+
+        $this->actingAs($admin)->put(route('admin.kontak.update'), $draftPayload)
+            ->assertRedirect(route('admin.kontak.edit'))
+            ->assertSessionHas('status', 'Draf perubahan Kontak tersimpan.');
+
+        $this->get(route('kontak'))
+            ->assertOk()
+            ->assertDontSee('Draf Banner Halaman Kontak');
+
+        $this->actingAs($admin)->get(route('admin.kontak.edit'))
+            ->assertOk()
+            ->assertSee('Draf Banner Halaman Kontak')
+            ->assertSee('Area Pusat Draf');
+
+        $publishPayload = $draftPayload;
+        $publishPayload['action'] = 'publish';
+        $publishPayload['banner'] = [
+            'breadcrumb' => 'Pusat Kontak',
+            'judul' => 'Layanan Pengaduan & Informasi Tirta Kepri',
+            'deskripsi' => 'Terhubung langsung dengan kantor pelayanan kami.',
+        ];
+        $publishPayload['formulir']['deskripsi'] = 'Silakan lengkapi formulir di bawah untuk respons cepat.';
+        $publishPayload['cabang_section'] = [
+            'badge' => 'Kantor Pelayanan',
+            'judul' => 'Daftar Unit Pelayanan Wilayah',
+        ];
+        $publishPayload['cabang'][0]['wilayah'] = 'Zona Tanjungpinang Kota';
+
+        $this->actingAs($admin)->put(route('admin.kontak.update'), $publishPayload)
+            ->assertRedirect(route('admin.kontak.edit'));
+
+        $this->get(route('kontak'))
+            ->assertOk()
+            ->assertSee('Pusat Kontak')
+            ->assertSee('Layanan Pengaduan &amp; Informasi Tirta Kepri', false)
+            ->assertSee('Terhubung langsung dengan kantor pelayanan kami.')
+            ->assertSee('Silakan lengkapi formulir di bawah untuk respons cepat.')
+            ->assertSee('Kantor Pelayanan')
+            ->assertSee('Daftar Unit Pelayanan Wilayah')
+            ->assertSee('Zona Tanjungpinang Kota');
+    }
+
     /**
      * Build a valid Kontak CMS update payload from defaults.
      *
