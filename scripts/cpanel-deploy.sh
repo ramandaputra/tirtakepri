@@ -6,13 +6,18 @@ REPO_PATH="$(cd "$SCRIPT_DIR/.." && pwd)"
 HOME_CLEAN="${HOME%/}"
 PUBLIC_HTML="${CPANEL_PUBLIC_HTML:-$HOME_CLEAN/public_html}"
 
-export PATH="/opt/cpanel/ea-php84/root/usr/bin:/opt/cpanel/ea-php83/root/usr/bin:/opt/cpanel/composer/bin:/usr/local/bin:$PATH"
+export PATH="/opt/cpanel/ea-php85/root/usr/bin:/opt/cpanel/ea-php84/root/usr/bin:/opt/cpanel/ea-php83/root/usr/bin:/opt/alt/php84/usr/bin:/opt/alt/php83/usr/bin:/opt/cpanel/composer/bin:/usr/local/cpanel/3rdparty/bin:/usr/local/bin:/usr/bin:/bin:${PATH:-}"
 
 resolve_php() {
     for candidate in \
         "$(command -v php || true)" \
+        /opt/cpanel/ea-php85/root/usr/bin/php \
         /opt/cpanel/ea-php84/root/usr/bin/php \
-        /opt/cpanel/ea-php83/root/usr/bin/php
+        /opt/cpanel/ea-php83/root/usr/bin/php \
+        /opt/alt/php84/usr/bin/php \
+        /opt/alt/php83/usr/bin/php \
+        /usr/local/bin/php \
+        /usr/bin/php
     do
         if [ -n "$candidate" ] && [ -x "$candidate" ]; then
             if "$candidate" -r 'exit(PHP_VERSION_ID >= 80300 ? 0 : 1);' >/dev/null 2>&1; then
@@ -27,6 +32,7 @@ resolve_php() {
 }
 
 PHP_BIN="$(resolve_php)"
+export PATH="$(dirname "$PHP_BIN"):$PATH"
 
 cd "$REPO_PATH"
 
@@ -37,6 +43,7 @@ elif [ -x /opt/cpanel/composer/bin/composer ]; then
 fi
 
 mkdir -p "$PUBLIC_HTML"
+rm -rf "$PUBLIC_HTML/build"
 cp -a "$REPO_PATH/public/." "$PUBLIC_HTML/"
 rm -f "$PUBLIC_HTML/hot"
 
