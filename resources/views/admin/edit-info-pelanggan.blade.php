@@ -225,7 +225,7 @@
         <!-- Row 5: Jadwal Pengaliran & Alur Pasang Baru -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <!-- 7. Jadwal Pengaliran & Pemeliharaan -->
-            <section data-editor-section="jadwal pengaliran pemeliharaan tanjungpinang timur bukit bestari bintan kijang" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <section data-editor-section="jadwal pengaliran pemeliharaan tanjungpinang tanjung uban kijang" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
                 <h2 class="font-headline text-headline-sm text-light-on-surface">8. Jadwal Pengaliran &amp; Pemeliharaan</h2>
 
                 <div class="flex flex-col gap-3">

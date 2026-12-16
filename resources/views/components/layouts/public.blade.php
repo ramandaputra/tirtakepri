@@ -127,8 +127,8 @@
 
                 <!-- Header Primary Action + Mobile Menu Trigger -->
                 <div class="flex items-center gap-3 shrink-0">
-                    <a href="{{ $activeNav === 'info-pelanggan' ? '#cek-tagihan' : ($isHome ? '#info-pelanggan' : route('info-pelanggan')) }}" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+                    <a href="{{ $globalHeader['cta_url'] ?? 'https://tirtakepri.co.id/tarif/' }}" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">calculate</span>
                         <span>{{ $globalHeader['cta_label'] }}</span>
                     </a>
 
@@ -151,8 +151,8 @@
                             {{ $item['label'] }}
                         </a>
                     @endforeach
-                    <a href="{{ $activeNav === 'info-pelanggan' ? '#cek-tagihan' : ($isHome ? '#info-pelanggan' : route('info-pelanggan')) }}" class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
-                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+                    <a href="{{ $globalHeader['cta_url'] ?? 'https://tirtakepri.co.id/tarif/' }}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">calculate</span>
                         <span>{{ $globalHeader['cta_label'] }}</span>
                     </a>
                 </nav>
@@ -233,6 +233,58 @@
             </div>
         </footer>
 
+    </div>
+
+    <!-- Modal Pemberitahuan Pendaftaran Pasang Baru -->
+    <div
+        id="pasang-baru-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pasang-baru-modal-title"
+        aria-describedby="pasang-baru-modal-desc"
+        hidden
+        class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-light-inverse-surface/60"
+    >
+        <div data-modal-panel class="w-full max-w-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-6 md:p-7 flex flex-col gap-5">
+            <div class="flex items-start justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">info</span>
+                    </div>
+                    <h2 id="pasang-baru-modal-title" class="font-headline text-headline-sm text-light-on-surface">
+                        Pendaftaran Pasang Baru
+                    </h2>
+                </div>
+                <button
+                    type="button"
+                    data-modal-close="pasang-baru-modal"
+                    aria-label="Tutup pemberitahuan"
+                    class="p-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                >
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                </button>
+            </div>
+
+            <p id="pasang-baru-modal-desc" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Mohon maaf, saat ini ajukan pasang baru belum tersedia secara online, harap mendatangi Kantor Pusat Perumda Air Minum Tirta Kepri di Jl. M.T. Haryono Km. 3 Tanjungpinang, atau unit cabang terdekat.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-light-outline-variant">
+                <a
+                    href="{{ route('kontak') }}"
+                    class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low transition-colors"
+                >
+                    Lihat Alamat Kantor
+                </a>
+                <button
+                    type="button"
+                    data-modal-close="pasang-baru-modal"
+                    class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                >
+                    Mengerti
+                </button>
+            </div>
+        </div>
     </div>
 </body>
 </html>

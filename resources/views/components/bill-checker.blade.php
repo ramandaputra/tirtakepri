@@ -20,33 +20,49 @@
     </div>
 
     <div class="{{ $landscape ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch' : 'flex-1 flex flex-col gap-4' }}">
-        <div class="{{ $landscape ? 'lg:col-span-6 flex flex-col justify-between gap-4' : 'flex flex-col gap-4' }}">
-            <div class="flex flex-col gap-3">
-                <form id="bill-check-form" method="POST" action="{{ route('cek-tagihan.lookup') }}" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
-                    @csrf
-                    <label class="flex-1 flex flex-col gap-1.5">
-                        <span class="font-body text-label-lg text-light-on-surface">Nomor Sambungan / ID Pelanggan</span>
-                        <input id="customer-id-input" name="nosamb" type="text" maxlength="12" autocomplete="off" placeholder="Contoh: {{ $contohId }} (9 atau 5 digit)" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                    </label>
-                    <button id="bill-check-submit" type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+        <div class="{{ $landscape ? 'lg:col-span-6 flex flex-col justify-center gap-3' : 'flex flex-col gap-3' }}">
+            <form id="bill-check-form" method="POST" action="{{ route('cek-tagihan.lookup') }}" class="flex flex-col gap-2">
+                @csrf
+                <label for="customer-id-input" class="font-body text-label-lg text-light-on-surface">
+                    Nomor Sambungan
+                </label>
+
+                <div class="flex flex-col sm:flex-row items-stretch gap-2.5">
+                    <input
+                        id="customer-id-input"
+                        name="nosamb"
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="12"
+                        autocomplete="off"
+                        placeholder="Contoh: {{ $contohId }}"
+                        class="flex-1 h-11 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 font-mono text-mono-md text-light-on-surface placeholder:font-body placeholder:text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+                    >
+                    <button
+                        id="bill-check-submit"
+                        type="submit"
+                        class="h-11 inline-flex items-center justify-center gap-2 px-5 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg whitespace-nowrap hover:bg-light-primary-container transition-colors duration-state-change shrink-0"
+                    >
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
                         <span>Periksa Tagihan</span>
                     </button>
-                </form>
-
-                <div id="bill-feedback" hidden role="alert" class="rounded border border-light-error/40 bg-light-error-container text-light-on-error-container px-4 py-2.5 font-body text-body-md"></div>
-
-                <div id="bill-matches-panel" hidden class="rounded bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-2.5">
-                    <p id="bill-matches-message" class="font-body text-label-lg text-light-on-surface"></p>
-                    <div id="bill-matches-list" class="flex flex-col divide-y divide-light-outline-variant max-h-52 overflow-y-auto"></div>
                 </div>
-            </div>
 
-            @if ($landscape)
                 <p class="font-body text-label-sm text-light-on-surface-variant">
-                    Masukkan 9 digit nomor sambungan atau 5 digit terakhir. Data terhubung ke <a href="https://pusimpel.com/cek_tagihan/" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline">Pusimpel Tirta Kepri</a>.
+                    @if ($landscape)
+                        Masukkan 9 digit penuh atau 5 digit terakhir &middot; Terhubung ke <a href="https://pusimpel.com/cek_tagihan/" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline">Pusimpel Tirta Kepri</a>
+                    @else
+                        Masukkan 9 digit penuh atau 5 digit terakhir
+                    @endif
                 </p>
-            @endif
+            </form>
+
+            <div id="bill-feedback" hidden role="alert" class="rounded border border-light-error/40 bg-light-error-container text-light-on-error-container px-4 py-2.5 font-body text-body-md"></div>
+
+            <div id="bill-matches-panel" hidden class="rounded bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-2.5">
+                <p id="bill-matches-message" class="font-body text-label-lg text-light-on-surface"></p>
+                <div id="bill-matches-list" class="flex flex-col divide-y divide-light-outline-variant max-h-52 overflow-y-auto"></div>
+            </div>
         </div>
 
         <!-- Bill Result Panel (Privacy-first: Nama, Pemakaian Bulan Lalu, Total Tagihan) -->

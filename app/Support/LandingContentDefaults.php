@@ -74,19 +74,19 @@ class LandingContentDefaults
                 'periode' => 'Desember 2026',
                 'advisories' => [
                     [
-                        'wilayah' => 'Kec. Tanjungpinang Timur',
-                        'status' => 'Pemeliharaan',
-                        'keterangan' => 'Perbaikan katup pipa induk Jl. DI Panjaitan Km. 9, estimasi normal pukul 17.00 WIB.',
-                    ],
-                    [
-                        'wilayah' => 'Kec. Bukit Bestari',
+                        'wilayah' => 'Wilayah Tanjungpinang',
                         'status' => 'Normal',
-                        'keterangan' => 'Distribusi air mengalir lancar sesuai jadwal zona layanan harian.',
+                        'keterangan' => 'Saat ini belum ada gangguan maupun jadwal giliran air; suplai berjalan normal.',
                     ],
                     [
-                        'wilayah' => 'Tarif Golongan & Pembayaran',
-                        'status' => 'Info',
-                        'keterangan' => 'Pembayaran tersedia melalui Loket Kantor Pusat & Cabang, POSPay, Griya Bayar, Bank Riau Kepri, Indomaret, serta kanal online (Shopee, Tokopedia, Dana, Gojek, LinkAja, dll).',
+                        'wilayah' => 'Wilayah Tanjung Uban',
+                        'status' => 'Normal',
+                        'keterangan' => 'Saat ini belum ada gangguan maupun pemeliharaan jaringan; distribusi normal.',
+                    ],
+                    [
+                        'wilayah' => 'Wilayah Kijang',
+                        'status' => 'Normal',
+                        'keterangan' => 'Saat ini belum ada gangguan maupun jadwal giliran air; aliran tetap stabil.',
                     ],
                 ],
             ],
@@ -108,28 +108,28 @@ class LandingContentDefaults
                 'items' => [
                     [
                         'nama' => 'Waduk Sei Pulai',
-                        'lokasi' => 'Tanjungpinang - Bintan',
+                        'lokasi' => '',
                         'tinggi_muka_air' => '2.50 m',
                         'status' => 'Normal',
                         'image' => '/images/SEI PULAI.png',
                     ],
                     [
                         'nama' => 'Waduk Sei Gesek',
-                        'lokasi' => 'Kabupaten Bintan',
+                        'lokasi' => '',
                         'tinggi_muka_air' => '1.85 m',
                         'status' => 'Normal',
                         'image' => '/images/SEI GESEK.png',
                     ],
                     [
                         'nama' => 'Waduk Sei Jago',
-                        'lokasi' => 'Tanjung Uban',
+                        'lokasi' => '',
                         'tinggi_muka_air' => '1.40 m',
                         'status' => 'Siaga',
                         'image' => '/images/SEI JAGO.png',
                     ],
                     [
                         'nama' => 'Waduk Kolong Enam',
-                        'lokasi' => 'Kijang, Bintan Timur',
+                        'lokasi' => '',
                         'tinggi_muka_air' => '2.10 m',
                         'status' => 'Normal',
                         'image' => '/images/Kolong Enam.png',
@@ -167,9 +167,9 @@ class LandingContentDefaults
                 'judul' => 'Melayani Kebutuhan Air Minum Masyarakat Kepulauan Riau',
                 'deskripsi' => 'Perusahaan Umum Daerah Air Minum Tirta Kepri adalah Badan Usaha Milik Daerah (BUMD) Pemerintah Provinsi Kepulauan Riau yang berfokus pada pengelolaan sumber air baku, pengolahan air minum, dan distribusi ke pelanggan.',
                 'deskripsi_sekunder' => 'Beroperasi dengan semangat Budaya Bersih & Melayani, kami melayani wilayah Kota Tanjungpinang dan Kabupaten Bintan melalui sistem perpipaan terpadu dan pemantauan kualitas air berkelanjutan.',
-                'tahun_berdiri' => '1982',
-                'pelanggan_aktif' => '42.500+',
-                'kapasitas_produksi' => '450 L/dt',
+                'tahun_berdiri' => '1971',
+                'pelanggan_aktif' => '23.032',
+                'kapasitas_produksi' => '3 Wilayah',
             ],
             'visi_misi' => [
                 'visi' => 'Menjadi Salah Satu Perusahaan Umum Daerah Air Minum Unggulan Di Provinsi Kepulauan Riau.',
@@ -185,8 +185,8 @@ class LandingContentDefaults
             ],
             'direksi' => [
                 'image' => '/images/direktur.png',
-                'nama' => 'Ir. Ahmad Fauzi, M.T.',
-                'kutipan' => 'Fokus utama kami adalah menjaga keandalan pasokan air baku dari waduk tadah hujan serta mempercepat respons tim teknis terhadap setiap kebutuhan pelanggan.',
+                'nama' => 'Ir. H. Abdul Kholik Fajdawani, M. M.',
+                'kutipan' => 'Assalamualaikum Wr. Wb. Sejak 1971, Perumda Air Minum Tirta Kepri terus meningkatkan pelayanan air minum melalui pembangunan Waduk Sungai Gesek dan perbaikan jaringan distribusi. Melalui situs www.tirtakepri.co.id, pelanggan dapat mengikuti perkembangan kami sekaligus mendukung Budaya Bersih dan Melayani untuk menjadi salah satu perusahaan air minum unggulan di Provinsi Kepulauan Riau.',
                 'bidang' => [
                     [
                         'nama' => 'Umum',
@@ -770,22 +770,22 @@ class LandingContentDefaults
             ],
             'jadwal_pengaliran' => [
                 [
-                    'wilayah' => 'Tanjungpinang Timur',
-                    'status' => 'Pemeliharaan',
-                    'keterangan' => 'Perbaikan katup pipa induk Jl. DI Panjaitan Km. 9. Normal kembali pukul 17.00 WIB.',
-                    'diperbarui' => '14 Des 2026',
+                    'wilayah' => 'Wilayah Tanjungpinang',
+                    'status' => 'Normal',
+                    'keterangan' => 'Saat ini belum ada gangguan maupun jadwal giliran air; distribusi berjalan normal.',
+                    'diperbarui' => '16 Des 2026',
                 ],
                 [
-                    'wilayah' => 'Bukit Bestari',
+                    'wilayah' => 'Wilayah Tanjung Uban',
                     'status' => 'Normal',
-                    'keterangan' => 'Distribusi air bersih mengalir normal sesuai jadwal zona layanan harian dari Waduk Sei Pulai.',
-                    'diperbarui' => '14 Des 2026',
+                    'keterangan' => 'Saat ini belum ada pemeliharaan jaringan atau jadwal giliran air; pasokan berjalan normal.',
+                    'diperbarui' => '16 Des 2026',
                 ],
                 [
-                    'wilayah' => 'Bintan Timur (Kijang)',
+                    'wilayah' => 'Wilayah Kijang',
                     'status' => 'Normal',
-                    'keterangan' => 'Tekanan pipa distribusi stabil untuk seluruh area pelanggan rumah tangga dan pelabuhan.',
-                    'diperbarui' => '14 Des 2026',
+                    'keterangan' => 'Saat ini belum ada gangguan distribusi; tekanan dan pengaliran air tetap stabil.',
+                    'diperbarui' => '16 Des 2026',
                 ],
             ],
             'pasang_baru' => [
@@ -842,8 +842,8 @@ class LandingContentDefaults
             'kantor_pusat' => [
                 'image' => '/images/kantor.png',
                 'alamat' => 'Jl. MT Haryono No. 87, Tanjungpinang, Kepulauan Riau 29122',
-                'senin_kamis' => '08.00 – 16.00 WIB',
-                'jumat' => '08.00 – 16.30 WIB',
+                'senin_kamis' => '08.00 – 15.15 WIB',
+                'jumat' => '08.00 – 15.15 WIB',
                 'urc' => 'Siaga 24 Jam',
             ],
             'formulir' => [
@@ -910,8 +910,9 @@ class LandingContentDefaults
                 'nama_instansi' => 'Perumda Air Minum',
                 'subjudul_brand' => 'Tirta Kepri',
                 'top_bar_kiri' => 'Call Center: (0771) 21574',
-                'top_bar_kanan' => 'Layanan Kantor: Senin–Jumat, 08.00–16.00 WIB',
-                'cta_label' => 'Cek Tagihan',
+                'top_bar_kanan' => 'Layanan Kantor: Senin–Jumat, 08.00–15.15 WIB',
+                'cta_label' => 'Simulasi Tagihan',
+                'cta_url' => 'https://tirtakepri.co.id/tarif/',
             ],
             'navbar' => [
                 ['key' => 'beranda', 'label' => 'Beranda', 'visible' => true],

@@ -67,7 +67,15 @@ class InfoPelangganPageTest extends TestCase
             ->assertDontSee('id="pusimpel-simulator-link"', false)
             ->assertDontSee('Buka Simulasi Pusimpel')
             ->assertSee('Jadwal Pengaliran &amp; Pemeliharaan', false)
+            ->assertSee('Saat ini belum ada gangguan maupun jadwal giliran air. Seluruh wilayah layanan mengalir normal.')
+            ->assertSee('Wilayah Tanjungpinang')
+            ->assertSee('Wilayah Tanjung Uban')
+            ->assertSee('Wilayah Kijang')
+            ->assertDontSee('Jl. DI Panjaitan Km. 9')
             ->assertSee('Alur Pendaftaran Pasang Baru')
+            ->assertSee('data-pasang-baru-trigger', false)
+            ->assertSee('id="pasang-baru-modal"', false)
+            ->assertSee('Mohon maaf, saat ini ajukan pasang baru belum tersedia secara online, harap mendatangi Kantor Pusat Perumda Air Minum Tirta Kepri di Jl. M.T. Haryono Km. 3 Tanjungpinang, atau unit cabang terdekat.')
             ->assertSee('aria-current="page"', false)
             ->assertSee(route('kontak').'#formulir-kontak', false);
     }

@@ -1236,4 +1236,86 @@ document.addEventListener('DOMContentLoaded', () => {
 
         window.setInterval(refreshLiveTma, 30000);
     }
+
+    const pasangBaruModal = document.getElementById('pasang-baru-modal');
+    const pasangBaruTriggers = Array.from(document.querySelectorAll('[data-pasang-baru-trigger]'));
+
+    if (pasangBaruModal && pasangBaruTriggers.length > 0) {
+        let lastFocusedTrigger = null;
+        let closeTimer = null;
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const closeButtons = Array.from(pasangBaruModal.querySelectorAll('[data-modal-close="pasang-baru-modal"]'));
+
+        const finishCloseModal = () => {
+            closeTimer = null;
+            pasangBaruModal.classList.remove('flex', 'is-open', 'is-closing');
+            pasangBaruModal.classList.add('hidden');
+            pasangBaruModal.hidden = true;
+            document.body.style.overflow = '';
+            if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+                lastFocusedTrigger.focus();
+            }
+        };
+
+        const openPasangBaruModal = (trigger) => {
+            if (closeTimer !== null) {
+                window.clearTimeout(closeTimer);
+                closeTimer = null;
+            }
+            lastFocusedTrigger = trigger;
+            pasangBaruModal.hidden = false;
+            pasangBaruModal.classList.remove('hidden', 'is-closing');
+            pasangBaruModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            if (prefersReducedMotion) {
+                pasangBaruModal.classList.add('is-open');
+            } else {
+                window.requestAnimationFrame(() => {
+                    window.requestAnimationFrame(() => {
+                        pasangBaruModal.classList.add('is-open');
+                    });
+                });
+            }
+
+            const primaryClose = closeButtons[closeButtons.length - 1] || closeButtons[0];
+            if (primaryClose) {
+                primaryClose.focus();
+            }
+        };
+
+        const closePasangBaruModal = () => {
+            if (pasangBaruModal.hidden || pasangBaruModal.classList.contains('is-closing')) return;
+            if (prefersReducedMotion) {
+                finishCloseModal();
+                return;
+            }
+            pasangBaruModal.classList.remove('is-open');
+            pasangBaruModal.classList.add('is-closing');
+            closeTimer = window.setTimeout(finishCloseModal, 1000);
+        };
+
+        pasangBaruTriggers.forEach((btn) => {
+            btn.addEventListener('click', (event) => {
+                event.preventDefault();
+                openPasangBaruModal(btn);
+            });
+        });
+
+        closeButtons.forEach((btn) => {
+            btn.addEventListener('click', closePasangBaruModal);
+        });
+
+        pasangBaruModal.addEventListener('click', (event) => {
+            if (event.target === pasangBaruModal) {
+                closePasangBaruModal();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !pasangBaruModal.hidden) {
+                closePasangBaruModal();
+            }
+        });
+    }
 });

@@ -33,7 +33,7 @@ class AdminInfoPelangganTest extends TestCase
             ->assertSee('Rp 2.000')
             ->assertSee('Rp 17.000')
             ->assertSee('Sticker barcode')
-            ->assertSee('Tanjungpinang Timur')
+            ->assertSee('Wilayah Tanjungpinang')
             ->assertSee(route('admin.beranda.edit'), false)
             ->assertSee(route('admin.profil.edit'), false)
             ->assertSee('Simpan &amp; Terbitkan Info Pelanggan', false)

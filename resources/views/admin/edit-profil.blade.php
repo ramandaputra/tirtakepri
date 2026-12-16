@@ -61,7 +61,7 @@
                     <input id="identitas-pelanggan" name="identitas[pelanggan_aktif]" type="text" required value="{{ old('identitas.pelanggan_aktif', $identitas['pelanggan_aktif']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                 </div>
                 <div class="flex flex-col gap-1">
-                    <label for="identitas-produksi" class="font-body text-label-sm text-light-on-surface-variant">Produksi</label>
+                    <label for="identitas-produksi" class="font-body text-label-sm text-light-on-surface-variant">Wilayah Layanan</label>
                     <input id="identitas-produksi" name="identitas[kapasitas_produksi]" type="text" required value="{{ old('identitas.kapasitas_produksi', $identitas['kapasitas_produksi']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                 </div>
             </div>
@@ -106,7 +106,7 @@
 
             <div class="flex flex-col gap-1.5">
                 <label for="direksi-kutipan" class="font-body text-label-lg text-light-on-surface">Kutipan Sambutan Direktur</label>
-                <textarea id="direksi-kutipan" name="direksi[kutipan]" rows="2" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">{{ old('direksi.kutipan', $direksi['kutipan']) }}</textarea>
+                <textarea id="direksi-kutipan" name="direksi[kutipan]" rows="4" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">{{ old('direksi.kutipan', $direksi['kutipan']) }}</textarea>
             </div>
 
             <div class="flex flex-col gap-2">

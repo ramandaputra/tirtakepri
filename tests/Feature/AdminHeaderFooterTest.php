@@ -62,7 +62,7 @@ class AdminHeaderFooterTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Cek Tagihan')
+            ->assertSee('Simulasi Tagihan')
             ->assertDontSee('Tagihan Draf')
             ->assertDontSee('© 2027 Draf Tirta Kepri');
     }

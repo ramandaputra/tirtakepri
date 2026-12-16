@@ -209,11 +209,6 @@
                                             <input id="waduk-{{ $index }}-nama" name="waduk[items][{{ $index }}][nama]" type="text" required value="{{ old("waduk.items.{$index}.nama", $item['nama']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                                         </div>
 
-                                        <div class="flex flex-col gap-1">
-                                            <label for="waduk-{{ $index }}-lokasi" class="font-body text-label-sm text-light-on-surface-variant">Lokasi</label>
-                                            <input id="waduk-{{ $index }}-lokasi" name="waduk[items][{{ $index }}][lokasi]" type="text" required value="{{ old("waduk.items.{$index}.lokasi", $item['lokasi']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1 font-body text-label-sm text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                                        </div>
-
                                         <div class="grid grid-cols-2 gap-2">
                                             <div class="flex flex-col gap-1">
                                                 <label for="waduk-{{ $index }}-tma" class="font-body text-label-sm text-light-on-surface-variant">Tinggi Muka Air</label>

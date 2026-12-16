@@ -70,7 +70,7 @@
                     </div>
                     <div class="flex flex-col gap-1">
                         <span class="font-headline text-headline-md text-light-primary tabular-nums" data-countup data-countup-delay="300">{{ $identitas['kapasitas_produksi'] }}</span>
-                        <span class="font-body text-label-sm text-light-on-surface-variant">Kapasitas Produksi</span>
+                        <span class="font-body text-label-sm text-light-on-surface-variant">Wilayah Layanan</span>
                     </div>
                 </div>
             </div>

@@ -389,11 +389,25 @@
 
     <!-- SECTION 3: INFO GANGGUAN & JADWAL GILIRAN AIR -->
     <section class="bg-light-surface-container-low py-16">
+        @php
+            $hasDisruptionOrRationing = collect($jadwalPengaliran)->contains(
+                fn (array $item): bool => in_array($item['status'] ?? '', ['Pemeliharaan', 'Bergilir'], true)
+            );
+        @endphp
         <div class="max-w-[1200px] mx-auto px-4 md:px-6">
-            <div class="flex flex-col gap-2 max-w-xl mb-10" data-reveal="up">
+            <div class="flex flex-col gap-2 max-w-xl mb-8" data-reveal="up">
                 <span class="font-body text-label-sm text-light-primary">Status Distribusi</span>
                 <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Jadwal Pengaliran &amp; Pemeliharaan</h2>
             </div>
+
+            @if (! $hasDisruptionOrRationing)
+                <div data-reveal="up" data-reveal-delay="40" class="mb-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-5 py-4 flex items-center gap-3">
+                    <span class="material-symbols-outlined text-headline-sm text-light-secondary shrink-0" aria-hidden="true">check_circle</span>
+                    <p class="font-body text-body-md text-light-on-surface">
+                        Saat ini belum ada gangguan maupun jadwal giliran air. Seluruh wilayah layanan mengalir normal.
+                    </p>
+                </div>
+            @endif
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-fr items-stretch">
                 @foreach ($jadwalPengaliran as $item)
@@ -423,9 +437,15 @@
                     <span class="font-body text-label-sm text-light-secondary">Sambungan Baru</span>
                     <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Alur Pendaftaran Pasang Baru</h2>
                 </div>
-                <a href="{{ route('kontak') }}#formulir-kontak" class="self-start md:self-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <button
+                    type="button"
+                    data-pasang-baru-trigger
+                    aria-haspopup="dialog"
+                    aria-controls="pasang-baru-modal"
+                    class="self-start md:self-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                >
                     <span>Ajukan Pasang Baru</span>
-                </a>
+                </button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 auto-rows-fr items-stretch">

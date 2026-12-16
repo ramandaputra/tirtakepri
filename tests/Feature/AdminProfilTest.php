@@ -31,7 +31,7 @@ class AdminProfilTest extends TestCase
         $response->assertOk()
             ->assertViewIs('admin.edit-profil')
             ->assertSee('Edit Halaman Profil')
-            ->assertSee('Ir. Ahmad Fauzi, M.T.')
+            ->assertSee('Ir. H. Abdul Kholik Fajdawani, M. M.')
             ->assertSee('Pusat Informasi dan Pelaporan')
             ->assertSee('Waduk Sei Pulai')
             ->assertSee(route('admin.beranda.edit'), false)
@@ -60,7 +60,7 @@ class AdminProfilTest extends TestCase
         $this->get(route('profil'))
             ->assertOk()
             ->assertSee('Melayani Kebutuhan Air Minum Masyarakat Kepulauan Riau')
-            ->assertSee('Ir. Ahmad Fauzi, M.T.')
+            ->assertSee('Ir. H. Abdul Kholik Fajdawani, M. M.')
             ->assertDontSee('Judul Draf Profil Tirta Kepri');
     }
 

@@ -55,10 +55,16 @@
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
                         <span>{{ $hero['cta_1'] }}</span>
                     </a>
-                    <a href="#kontak" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <button
+                        type="button"
+                        data-pasang-baru-trigger
+                        aria-haspopup="dialog"
+                        aria-controls="pasang-baru-modal"
+                        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                    >
                         <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">add_home</span>
                         <span>{{ $hero['cta_2'] }}</span>
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -108,13 +114,29 @@
 
                 <!-- Info Gangguan & Jadwal Distribusi -->
                 <div class="h-full flex flex-col" data-reveal="right" data-reveal-delay="100">
+                    @php
+                        $hasActiveDisruption = collect($infoPelanggan['advisories'])->contains(
+                            fn (array $item): bool => ($item['status'] ?? '') === 'Pemeliharaan'
+                        );
+                    @endphp
                     <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 md:p-8 flex flex-col gap-5">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-3">
                             <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">Info Gangguan &amp; Giliran Air</h3>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-variant text-light-primary shrink-0">
-                                <span class="font-body text-label-sm">Terkini</span>
-                            </span>
+                            @if ($hasActiveDisruption)
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-variant text-light-primary shrink-0">
+                                    <span class="font-body text-label-sm">Terkini</span>
+                                </span>
+                            @endif
                         </div>
+
+                        @if (! $hasActiveDisruption)
+                            <div class="rounded bg-light-surface-container-low border border-light-outline-variant px-4 py-3 flex items-start gap-2.5">
+                                <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                                <p class="font-body text-body-md text-light-on-surface">
+                                    Saat ini belum ada gangguan maupun jadwal giliran air di seluruh wilayah layanan.
+                                </p>
+                            </div>
+                        @endif
 
                         <div class="flex flex-col divide-y divide-light-outline-variant">
                             @foreach ($infoPelanggan['advisories'] as $advisory)
@@ -198,13 +220,12 @@
                             $tmaStatusColor = $wadukStatusClasses[$item['status']] ?? 'text-light-secondary';
                             $tmaKey = $item['key'] ?? \Illuminate\Support\Str::slug((string) $item['nama']);
                         @endphp
-                        <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-1" data-reveal="up" data-reveal-delay="{{ $loop->index * 70 }}">
+                        <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-2" data-reveal="up" data-reveal-delay="{{ $loop->index * 70 }}">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="font-body text-label-lg text-light-on-surface">{{ $item['nama'] }}</span>
                                 <span class="font-body text-label-sm {{ $tmaStatusColor }}" data-tma-status="{{ $tmaKey }}">{{ $item['status'] }}</span>
                             </div>
                             <span class="font-mono text-headline-sm text-light-primary tabular-nums" data-countup data-countup-delay="{{ 100 + ($loop->index * 70) }}" data-tma-value="{{ $tmaKey }}">{{ $item['tinggi_muka_air'] }}</span>
-                            <span class="font-body text-label-sm text-light-on-surface-variant">{{ $item['lokasi'] }}</span>
                         </div>
                     @endforeach
                 </div>
@@ -217,7 +238,7 @@
                         $tmaKey = $item['key'] ?? \Illuminate\Support\Str::slug((string) $item['nama']);
                     @endphp
                     <figure class="h-full rounded-md overflow-hidden border border-light-outline-variant shadow-sm bg-light-surface-container-lowest flex flex-col" data-reveal="right" data-reveal-delay="{{ $loop->index * 90 }}">
-                        <img src="{{ $item['image'] }}" alt="Foto {{ $item['nama'] }} di {{ $item['lokasi'] }}" class="w-full h-36 sm:h-44 object-cover">
+                        <img src="{{ $item['image'] }}" alt="Foto {{ $item['nama'] }}" class="w-full h-36 sm:h-44 object-cover">
                         <figcaption class="px-3 py-2 flex items-center justify-between gap-2 border-t border-light-outline-variant">
                             <span class="font-body text-label-sm text-light-on-surface truncate">{{ $item['nama'] }}</span>
                             <span class="font-mono text-label-sm text-light-primary tabular-nums shrink-0" data-countup data-countup-delay="{{ 140 + ($loop->index * 90) }}" data-tma-value="{{ $tmaKey }}">{{ $item['tinggi_muka_air'] }}</span>

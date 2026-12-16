@@ -163,7 +163,6 @@ class AdminBerandaTest extends TestCase
                 'items' => array_map(
                     fn (array $item): array => [
                         'nama' => $item['nama'],
-                        'lokasi' => $item['lokasi'],
                         'tinggi_muka_air' => $item['tinggi_muka_air'],
                         'status' => $item['status'],
                     ],

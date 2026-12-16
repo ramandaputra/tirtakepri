@@ -52,7 +52,7 @@ class UpdateBerandaContentRequest extends FormRequest
             'waduk.deskripsi' => ['required', 'string', 'max:500'],
             'waduk.items' => ['required', 'array', 'size:4'],
             'waduk.items.*.nama' => ['required', 'string', 'max:100'],
-            'waduk.items.*.lokasi' => ['required', 'string', 'max:120'],
+            'waduk.items.*.lokasi' => ['nullable', 'string', 'max:120'],
             'waduk.items.*.tinggi_muka_air' => ['required', 'string', 'max:40'],
             'waduk.items.*.status' => ['required', 'in:Normal,Siaga,Kritis'],
             'waduk_images' => ['nullable', 'array'],
