@@ -116,7 +116,7 @@
                                 @php
                                     $selectedStatus = old("info_pelanggan.advisories.{$index}.status", $advisory['status']);
                                 @endphp
-                                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-3.5 rounded border border-light-outline-variant bg-light-surface-container-low/40 items-center">
+                                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-3.5 rounded border border-light-outline-variant bg-light-surface-container-low/40 items-start">
                                     <div class="md:col-span-4 flex flex-col gap-1">
                                         <label for="distribusi-{{ $index + 1 }}-wilayah" class="font-body text-label-sm text-light-on-surface-variant">Wilayah / Topik</label>
                                         <input id="distribusi-{{ $index + 1 }}-wilayah" name="info_pelanggan[advisories][{{ $index }}][wilayah]" type="text" required value="{{ old("info_pelanggan.advisories.{$index}.wilayah", $advisory['wilayah']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
@@ -125,13 +125,14 @@
                                         <label for="distribusi-{{ $index + 1 }}-status" class="font-body text-label-sm text-light-on-surface-variant">Status</label>
                                         <select id="distribusi-{{ $index + 1 }}-status" name="info_pelanggan[advisories][{{ $index }}][status]" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-3 pr-8 py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                                             <option value="Pemeliharaan" @selected($selectedStatus === 'Pemeliharaan')>Pemeliharaan</option>
+                                            <option value="Gangguan" @selected($selectedStatus === 'Gangguan')>Gangguan</option>
                                             <option value="Normal" @selected($selectedStatus === 'Normal')>Normal</option>
                                             <option value="Info" @selected($selectedStatus === 'Info')>Info</option>
                                         </select>
                                     </div>
                                     <div class="md:col-span-5 flex flex-col gap-1">
                                         <label for="distribusi-{{ $index + 1 }}-ket" class="font-body text-label-sm text-light-on-surface-variant">Ringkasan Keterangan</label>
-                                        <input id="distribusi-{{ $index + 1 }}-ket" name="info_pelanggan[advisories][{{ $index }}][keterangan]" type="text" required value="{{ old("info_pelanggan.advisories.{$index}.keterangan", $advisory['keterangan']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                                        <textarea id="distribusi-{{ $index + 1 }}-ket" name="info_pelanggan[advisories][{{ $index }}][keterangan]" rows="{{ str_contains((string) old("info_pelanggan.advisories.{$index}.keterangan", $advisory['keterangan']), "\n") ? 6 : 2 }}" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">{{ old("info_pelanggan.advisories.{$index}.keterangan", $advisory['keterangan']) }}</textarea>
                                     </div>
                                 </div>
                             @endforeach

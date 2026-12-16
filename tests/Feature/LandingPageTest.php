@@ -21,6 +21,16 @@ class LandingPageTest extends TestCase
         $response->assertOk()
             ->assertSee('Perusahaan Umum Daerah Air Minum Tirta Kepri')
             ->assertSee('Air Bersih Berkualitas untuk Masyarakat Kepulauan Riau')
+            ->assertSeeInOrder([
+                'id="beranda"',
+                'id="profil"',
+                'id="lab"',
+                'id="info-pelanggan"',
+                'Info Gangguan &amp; Giliran Air',
+                'id="berita"',
+                'id="mitra"',
+                'id="kontak"',
+            ], false)
             ->assertSee('id="beranda"', false)
             ->assertSee('id="info-pelanggan"', false)
             ->assertSee('id="profil"', false)
@@ -70,7 +80,20 @@ class LandingPageTest extends TestCase
             ->assertSee('1 bulan sebelumnya')
             ->assertSee('Info Gangguan &amp; Giliran Air', false)
             ->assertDontSee('<span class="font-body text-label-sm">Normal</span>', false)
-            ->assertSee('Saat ini belum ada gangguan maupun jadwal giliran air di seluruh wilayah layanan.')
+            ->assertDontSee('<span class="font-body text-label-sm">Terkini</span>', false)
+            ->assertDontSee('Saat ini belum ada gangguan maupun jadwal giliran air di seluruh wilayah layanan.')
+            ->assertSee('Wilayah Tanjungpinang')
+            ->assertSee('Gangguan')
+            ->assertSee('produksi IPA PCM tidak optimal')
+            ->assertSee('data-advisory-toggle', false)
+            ->assertSee('id="advisory-detail-modal"', false)
+            ->assertSee('Lihat Detail (17 Wilayah Terdampak)')
+            ->assertSee('data-advisory-panel', false)
+            ->assertSee('Wilayah Terdampak')
+            ->assertSee('17 wilayah')
+            ->assertSee('Jl. Handjoyo Putro')
+            ->assertSee('Jl. DI Panjaitan, Gg. Putri Balkis 1, 2, 3, dan 4')
+            ->assertSee('Perumnas Sei Jang')
             ->assertDontSee('Jl. DI Panjaitan Km. 9')
             ->assertSee('id="contact-form"', false)
             ->assertSee('data-pasang-baru-trigger', false)

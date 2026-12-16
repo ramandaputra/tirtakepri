@@ -238,6 +238,7 @@
     <!-- Modal Pemberitahuan Pendaftaran Pasang Baru -->
     <div
         id="pasang-baru-modal"
+        data-site-modal
         role="dialog"
         aria-modal="true"
         aria-labelledby="pasang-baru-modal-title"
@@ -282,6 +283,55 @@
                     class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                 >
                     Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Wilayah Terdampak -->
+    <div
+        id="advisory-detail-modal"
+        data-site-modal
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="advisory-detail-modal-title"
+        hidden
+        class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-light-inverse-surface/60"
+    >
+        <div data-modal-panel class="w-full max-w-2xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-6 md:p-7 flex flex-col gap-4 max-h-[85vh]">
+            <div class="flex items-start justify-between gap-4 pb-3 border-b border-light-outline-variant shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+                    </div>
+                    <div>
+                        <h2 id="advisory-detail-modal-title" class="font-headline text-headline-sm text-light-on-surface">
+                            Detail Wilayah Terdampak
+                        </h2>
+                        <p class="font-body text-body-md text-light-on-surface-variant">
+                            Daftar area terdampak gangguan distribusi air minum
+                        </p>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    data-modal-close="advisory-detail-modal"
+                    aria-label="Tutup daftar wilayah terdampak"
+                    class="p-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                >
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                </button>
+            </div>
+
+            <div id="advisory-detail-modal-body" class="overflow-y-auto pr-1"></div>
+
+            <div class="flex items-center justify-end pt-3 border-t border-light-outline-variant shrink-0">
+                <button
+                    type="button"
+                    data-modal-close="advisory-detail-modal"
+                    class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                >
+                    Tutup
                 </button>
             </div>
         </div>

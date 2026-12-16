@@ -243,7 +243,7 @@ html.reveal-init [data-reveal].is-revealed {
     will-change: auto;
 }
 
-#pasang-baru-modal {
+[data-site-modal] {
     opacity: 0;
     backdrop-filter: blur(0px);
     transition-property: opacity, backdrop-filter;
@@ -251,7 +251,7 @@ html.reveal-init [data-reveal].is-revealed {
     transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-#pasang-baru-modal [data-modal-panel] {
+[data-site-modal] [data-modal-panel] {
     opacity: 0;
     transform: translate3d(0, 18px, 0) scale(0.95);
     transition-property: opacity, transform;
@@ -260,25 +260,25 @@ html.reveal-init [data-reveal].is-revealed {
     will-change: opacity, transform;
 }
 
-#pasang-baru-modal.is-open {
+[data-site-modal].is-open {
     opacity: 1;
     backdrop-filter: blur(4px);
 }
 
-#pasang-baru-modal.is-open [data-modal-panel] {
+[data-site-modal].is-open [data-modal-panel] {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
     will-change: auto;
 }
 
-#pasang-baru-modal.is-closing {
+[data-site-modal].is-closing {
     opacity: 0;
     backdrop-filter: blur(0px);
     transition-duration: 1000ms;
     transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-#pasang-baru-modal.is-closing [data-modal-panel] {
+[data-site-modal].is-closing [data-modal-panel] {
     opacity: 0;
     transform: translate3d(0, 14px, 0) scale(0.95);
     transition-duration: 1000ms;

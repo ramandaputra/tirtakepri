@@ -30,6 +30,7 @@
     $pasangBaru = $content['pasang_baru'];
     $statusStyles = [
         'Pemeliharaan' => 'bg-light-tertiary-container text-light-on-tertiary-container',
+        'Gangguan' => 'bg-light-error-container text-light-on-error-container',
         'Bergilir' => 'bg-light-primary-container text-light-on-primary-container',
         'Normal' => 'bg-light-secondary-container text-light-on-secondary-container',
     ];
@@ -391,7 +392,7 @@
     <section class="bg-light-surface-container-low py-16">
         @php
             $hasDisruptionOrRationing = collect($jadwalPengaliran)->contains(
-                fn (array $item): bool => in_array($item['status'] ?? '', ['Pemeliharaan', 'Bergilir'], true)
+                fn (array $item): bool => in_array($item['status'] ?? '', ['Pemeliharaan', 'Gangguan', 'Bergilir'], true)
             );
         @endphp
         <div class="max-w-[1200px] mx-auto px-4 md:px-6">
@@ -415,12 +416,12 @@
                         $badgeClasses = $statusStyles[$item['status']] ?? 'bg-light-secondary-container text-light-on-secondary-container';
                     @endphp
                     <article data-reveal="up" data-reveal-delay="{{ $loop->index * 80 }}" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 flex flex-col justify-between gap-4">
-                        <div class="flex flex-col gap-2">
+                        <div class="flex flex-col gap-3">
                             <div class="flex items-center justify-between gap-2">
                                 <h3 class="font-headline text-title-md text-light-on-surface">{{ $item['wilayah'] }}</h3>
                                 <span class="px-2.5 py-0.5 rounded-full {{ $badgeClasses }} font-body text-label-sm">{{ $item['status'] }}</span>
                             </div>
-                            <p class="font-body text-body-md text-light-on-surface-variant">{{ $item['keterangan'] }}</p>
+                            <x-advisory-details :text="$item['keterangan']" :title="$item['wilayah']" :columns="2" />
                         </div>
                         <span class="font-body text-label-sm text-light-on-surface-variant">Diperbarui: {{ $item['diperbarui'] }}</span>
                     </article>

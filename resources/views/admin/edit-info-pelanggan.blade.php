@@ -238,11 +238,12 @@
                                 <span class="font-headline text-label-lg text-light-on-surface">{{ $item['wilayah'] }}</span>
                                 <select name="jadwal_pengaliran[{{ $index }}][status]" aria-label="Status {{ $item['wilayah'] }}" class="rounded border border-light-outline-variant bg-light-surface-container-lowest pl-3 pr-8 py-1 font-body text-label-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                                     <option value="Pemeliharaan" @selected($currentStatus === 'Pemeliharaan')>Pemeliharaan</option>
+                                    <option value="Gangguan" @selected($currentStatus === 'Gangguan')>Gangguan</option>
                                     <option value="Normal" @selected($currentStatus === 'Normal')>Normal</option>
                                     <option value="Bergilir" @selected($currentStatus === 'Bergilir')>Bergilir</option>
                                 </select>
                             </div>
-                            <input type="text" name="jadwal_pengaliran[{{ $index }}][keterangan]" aria-label="Keterangan {{ $item['wilayah'] }}" required value="{{ old("jadwal_pengaliran.{$index}.keterangan", $item['keterangan']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                            <textarea name="jadwal_pengaliran[{{ $index }}][keterangan]" rows="{{ str_contains((string) old("jadwal_pengaliran.{$index}.keterangan", $item['keterangan']), "\n") ? 6 : 2 }}" aria-label="Keterangan {{ $item['wilayah'] }}" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">{{ old("jadwal_pengaliran.{$index}.keterangan", $item['keterangan']) }}</textarea>
                         </div>
                     @endforeach
                 </div>

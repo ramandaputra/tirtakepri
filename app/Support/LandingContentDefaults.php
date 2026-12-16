@@ -75,8 +75,8 @@ class LandingContentDefaults
                 'advisories' => [
                     [
                         'wilayah' => 'Wilayah Tanjungpinang',
-                        'status' => 'Normal',
-                        'keterangan' => 'Saat ini belum ada gangguan maupun jadwal giliran air; suplai berjalan normal.',
+                        'status' => 'Gangguan',
+                        'keterangan' => self::tanjungpinangAdvisoryText(),
                     ],
                     [
                         'wilayah' => 'Wilayah Tanjung Uban',
@@ -771,8 +771,8 @@ class LandingContentDefaults
             'jadwal_pengaliran' => [
                 [
                     'wilayah' => 'Wilayah Tanjungpinang',
-                    'status' => 'Normal',
-                    'keterangan' => 'Saat ini belum ada gangguan maupun jadwal giliran air; distribusi berjalan normal.',
+                    'status' => 'Gangguan',
+                    'keterangan' => self::tanjungpinangAdvisoryText(),
                     'diperbarui' => '16 Des 2026',
                 ],
                 [
@@ -1064,5 +1064,90 @@ class LandingContentDefaults
         $withoutPlus = str_starts_with($trimmed, '+') ? ltrim(substr($trimmed, 1)) : $trimmed;
 
         return str_replace(',', '.', $withoutPlus);
+    }
+
+    /**
+     * Parse plain or structured distribution advisory text into heading, paragraphs, and numbered items.
+     *
+     * @return array{heading: ?string, paragraphs: list<string>, list_title: ?string, items: list<array{number: ?string, text: string}>}
+     */
+    public static function parseAdvisoryContent(string $text): array
+    {
+        $lines = preg_split('/\r\n|\r|\n/', trim($text)) ?: [];
+        $heading = null;
+        $paragraphs = [];
+        $listTitle = null;
+        $items = [];
+
+        foreach ($lines as $rawLine) {
+            $trimmed = trim($rawLine);
+            if ($trimmed === '') {
+                continue;
+            }
+
+            $clean = str_replace('**', '', trim((string) preg_replace('/^#+\s*/', '', $trimmed)));
+
+            if (preg_match('/^(\d+)\.\s+(.+)$/', $clean, $itemMatch) === 1) {
+                $items[] = [
+                    'number' => $itemMatch[1].'.',
+                    'text' => trim($itemMatch[2]),
+                ];
+
+                continue;
+            }
+
+            $normalized = rtrim($clean, ':');
+            if ($heading === null && $paragraphs === [] && strcasecmp($normalized, 'PEMBERITAHUAN') === 0) {
+                $heading = 'Pemberitahuan';
+
+                continue;
+            }
+
+            if (strcasecmp($normalized, 'WILAYAH TERDAMPAK') === 0 || (str_ends_with($clean, ':') && $paragraphs !== [])) {
+                $listTitle = strcasecmp($normalized, 'WILAYAH TERDAMPAK') === 0 ? 'Wilayah Terdampak' : $normalized;
+
+                continue;
+            }
+
+            $paragraphs[] = $clean;
+        }
+
+        return [
+            'heading' => $heading,
+            'paragraphs' => $paragraphs,
+            'list_title' => $listTitle,
+            'items' => $items,
+        ];
+    }
+
+    /**
+     * Shared Tanjungpinang raw-water & IPA PCM supply notice text.
+     */
+    private static function tanjungpinangAdvisoryText(): string
+    {
+        return implode("\n", [
+            'PEMBERITAHUAN',
+            '',
+            'Diberitahukan kepada seluruh pelanggan Perumda Air Minum Tirta Kepri, bahwa debit air baku di Waduk Sei Pulai mengalami penyusutan sehingga mengakibatkan produksi IPA PCM tidak optimal dan tekanan air ke pelanggan menjadi tidak maksimal.',
+            '',
+            'Wilayah Terdampak:',
+            '1. Jl. Handjoyo Putro',
+            '2. Komp. Pertamina Bt. 8',
+            '3. Jl. DI Panjaitan, Gg. Putri Balkis 1, 2, 3, dan 4',
+            '4. Jl. Ahmad Yani',
+            '5. Jl. Kuantan',
+            '6. Jl. Sei Jang',
+            '7. Jl. Arief Rahman Hakim',
+            '8. Jl. Gatot Subroto, Gg. Putri Ayu 1, Gg. Putri Bima',
+            '9. Anggrek Merah',
+            '10. Jl. MT Haryono',
+            '11. Jl. Brig. Jend. Katamso',
+            '12. Jl. Sultan Machmud',
+            '13. Jl. Ir. Juanda',
+            '14. Jl. Ir. Sutami',
+            '15. Jl. R.A. Ali Haji',
+            '16. Jl. Pemuda',
+            '17. Perumnas Sei Jang',
+        ]);
     }
 }

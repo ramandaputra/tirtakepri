@@ -1237,43 +1237,47 @@ document.addEventListener('DOMContentLoaded', () => {
         window.setInterval(refreshLiveTma, 30000);
     }
 
-    const pasangBaruModal = document.getElementById('pasang-baru-modal');
-    const pasangBaruTriggers = Array.from(document.querySelectorAll('[data-pasang-baru-trigger]'));
+    const createAnimatedModal = (modalEl) => {
+        if (!modalEl) return null;
 
-    if (pasangBaruModal && pasangBaruTriggers.length > 0) {
-        let lastFocusedTrigger = null;
+        let lastTrigger = null;
         let closeTimer = null;
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const closeButtons = Array.from(pasangBaruModal.querySelectorAll('[data-modal-close="pasang-baru-modal"]'));
+        const closeButtons = Array.from(modalEl.querySelectorAll(`[data-modal-close="${modalEl.id}"]`));
 
-        const finishCloseModal = () => {
+        const finishClose = () => {
             closeTimer = null;
-            pasangBaruModal.classList.remove('flex', 'is-open', 'is-closing');
-            pasangBaruModal.classList.add('hidden');
-            pasangBaruModal.hidden = true;
+            modalEl.classList.remove('flex', 'is-open', 'is-closing');
+            modalEl.classList.add('hidden');
+            modalEl.hidden = true;
             document.body.style.overflow = '';
-            if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
-                lastFocusedTrigger.focus();
+            if (lastTrigger && typeof lastTrigger.setAttribute === 'function') {
+                lastTrigger.setAttribute('aria-expanded', 'false');
+            }
+            if (lastTrigger && typeof lastTrigger.focus === 'function') {
+                lastTrigger.focus();
             }
         };
 
-        const openPasangBaruModal = (trigger) => {
+        const open = (trigger) => {
             if (closeTimer !== null) {
                 window.clearTimeout(closeTimer);
                 closeTimer = null;
             }
-            lastFocusedTrigger = trigger;
-            pasangBaruModal.hidden = false;
-            pasangBaruModal.classList.remove('hidden', 'is-closing');
-            pasangBaruModal.classList.add('flex');
+            lastTrigger = trigger;
+            if (trigger && typeof trigger.setAttribute === 'function' && trigger.hasAttribute('aria-expanded')) {
+                trigger.setAttribute('aria-expanded', 'true');
+            }
+            modalEl.hidden = false;
+            modalEl.classList.remove('hidden', 'is-closing');
+            modalEl.classList.add('flex');
             document.body.style.overflow = 'hidden';
 
             if (prefersReducedMotion) {
-                pasangBaruModal.classList.add('is-open');
+                modalEl.classList.add('is-open');
             } else {
                 window.requestAnimationFrame(() => {
                     window.requestAnimationFrame(() => {
-                        pasangBaruModal.classList.add('is-open');
+                        modalEl.classList.add('is-open');
                     });
                 });
             }
@@ -1284,38 +1288,65 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
-        const closePasangBaruModal = () => {
-            if (pasangBaruModal.hidden || pasangBaruModal.classList.contains('is-closing')) return;
+        const close = () => {
+            if (modalEl.hidden || modalEl.classList.contains('is-closing')) return;
             if (prefersReducedMotion) {
-                finishCloseModal();
+                finishClose();
                 return;
             }
-            pasangBaruModal.classList.remove('is-open');
-            pasangBaruModal.classList.add('is-closing');
-            closeTimer = window.setTimeout(finishCloseModal, 1000);
+            modalEl.classList.remove('is-open');
+            modalEl.classList.add('is-closing');
+            closeTimer = window.setTimeout(finishClose, 1000);
         };
 
-        pasangBaruTriggers.forEach((btn) => {
-            btn.addEventListener('click', (event) => {
-                event.preventDefault();
-                openPasangBaruModal(btn);
-            });
-        });
-
         closeButtons.forEach((btn) => {
-            btn.addEventListener('click', closePasangBaruModal);
+            btn.addEventListener('click', close);
         });
 
-        pasangBaruModal.addEventListener('click', (event) => {
-            if (event.target === pasangBaruModal) {
-                closePasangBaruModal();
+        modalEl.addEventListener('click', (event) => {
+            if (event.target === modalEl) {
+                close();
             }
         });
 
         document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && !pasangBaruModal.hidden) {
-                closePasangBaruModal();
+            if (event.key === 'Escape' && !modalEl.hidden) {
+                close();
             }
+        });
+
+        return { open, close };
+    };
+
+    const pasangBaruController = createAnimatedModal(document.getElementById('pasang-baru-modal'));
+    if (pasangBaruController) {
+        document.querySelectorAll('[data-pasang-baru-trigger]').forEach((btn) => {
+            btn.addEventListener('click', (event) => {
+                event.preventDefault();
+                pasangBaruController.open(btn);
+            });
+        });
+    }
+
+    const advisoryModal = document.getElementById('advisory-detail-modal');
+    const advisoryModalTitle = document.getElementById('advisory-detail-modal-title');
+    const advisoryModalBody = document.getElementById('advisory-detail-modal-body');
+    const advisoryModalController = createAnimatedModal(advisoryModal);
+
+    if (advisoryModalController && advisoryModalBody) {
+        document.querySelectorAll('[data-advisory-toggle]').forEach((toggle) => {
+            const container = toggle.closest('[data-advisory-details]');
+            const sourcePanel = container?.querySelector('[data-advisory-panel]');
+            if (!sourcePanel) return;
+
+            toggle.addEventListener('click', () => {
+                const regionTitle = toggle.getAttribute('data-advisory-title') || 'Detail Wilayah Terdampak';
+                if (advisoryModalTitle) {
+                    advisoryModalTitle.textContent = `${regionTitle} — Wilayah Terdampak`;
+                }
+                advisoryModalBody.innerHTML = sourcePanel.innerHTML;
+                advisoryModalController.open(toggle);
+            });
         });
     }
 });

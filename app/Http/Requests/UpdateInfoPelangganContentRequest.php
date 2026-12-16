@@ -45,8 +45,8 @@ class UpdateInfoPelangganContentRequest extends FormRequest
             'denda_keterlambatan.*.denda_1_bulan' => ['required', 'string', 'max:30'],
             'denda_keterlambatan.*.denda_2_bulan' => ['required', 'string', 'max:30'],
             'jadwal_pengaliran' => ['required', 'array', 'size:3'],
-            'jadwal_pengaliran.*.status' => ['required', 'in:Pemeliharaan,Normal,Bergilir'],
-            'jadwal_pengaliran.*.keterangan' => ['required', 'string', 'max:400'],
+            'jadwal_pengaliran.*.status' => ['required', 'in:Pemeliharaan,Gangguan,Normal,Bergilir'],
+            'jadwal_pengaliran.*.keterangan' => ['required', 'string', 'max:2500'],
             'pasang_baru' => ['required', 'array', 'size:4'],
             'pasang_baru.*' => ['required', 'string', 'max:250'],
         ];

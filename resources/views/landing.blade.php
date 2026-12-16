@@ -11,6 +11,7 @@
 
     $advisoryBadgeClasses = [
         'Pemeliharaan' => 'text-light-tertiary',
+        'Gangguan' => 'text-light-error',
         'Normal' => 'text-light-secondary',
         'Info' => 'text-light-primary',
     ];
@@ -89,77 +90,8 @@
         </div>
     </section>
 
-    <!-- SECTION 2: INFO PELANGGAN (Interactive Bill Check + Service Advisories) -->
-    <section id="info-pelanggan" class="bg-light-surface-container-low py-16">
-        <div class="max-w-[1200px] mx-auto px-4 md:px-6">
-            <div class="flex flex-col gap-2 max-w-2xl mb-10" data-reveal="up">
-                <span class="font-body text-label-sm text-light-primary">Info Pelanggan</span>
-                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-                    Layanan Tagihan &amp; Informasi Distribusi
-                </h2>
-                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    Masukkan nomor sambungan (9 atau 5 digit terakhir) untuk mengecek tagihan pascabayar serta memantau jadwal distribusi air terkini.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-                <!-- Interactive Bill Checker Widget -->
-                <div class="h-full" data-reveal="left">
-                    <x-bill-checker
-                        :periode="$infoPelanggan['periode']"
-                        heading-tag="h3"
-                        icon="water_damage"
-                    />
-                </div>
-
-                <!-- Info Gangguan & Jadwal Distribusi -->
-                <div class="h-full flex flex-col" data-reveal="right" data-reveal-delay="100">
-                    @php
-                        $hasActiveDisruption = collect($infoPelanggan['advisories'])->contains(
-                            fn (array $item): bool => ($item['status'] ?? '') === 'Pemeliharaan'
-                        );
-                    @endphp
-                    <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 md:p-8 flex flex-col gap-5">
-                        <div class="flex items-center justify-between gap-3">
-                            <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">Info Gangguan &amp; Giliran Air</h3>
-                            @if ($hasActiveDisruption)
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-variant text-light-primary shrink-0">
-                                    <span class="font-body text-label-sm">Terkini</span>
-                                </span>
-                            @endif
-                        </div>
-
-                        @if (! $hasActiveDisruption)
-                            <div class="rounded bg-light-surface-container-low border border-light-outline-variant px-4 py-3 flex items-start gap-2.5">
-                                <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
-                                <p class="font-body text-body-md text-light-on-surface">
-                                    Saat ini belum ada gangguan maupun jadwal giliran air di seluruh wilayah layanan.
-                                </p>
-                            </div>
-                        @endif
-
-                        <div class="flex flex-col divide-y divide-light-outline-variant">
-                            @foreach ($infoPelanggan['advisories'] as $advisory)
-                                @php
-                                    $statusColor = $advisoryBadgeClasses[$advisory['status']] ?? 'text-light-primary';
-                                @endphp
-                                <div class="py-3.5 first:pt-0 last:pb-0 flex flex-col gap-1">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span class="font-body text-label-lg text-light-on-surface">{{ $advisory['wilayah'] }}</span>
-                                        <span class="font-body text-label-sm {{ $statusColor }}">{{ $advisory['status'] }}</span>
-                                    </div>
-                                    <p class="font-body text-body-md text-light-on-surface-variant">{{ $advisory['keterangan'] }}</p>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 3: PROFIL PERUSAHAAN -->
-    <section id="profil" class="bg-light-surface-container-lowest py-16">
+    <!-- SECTION 2: PROFIL PERUSAHAAN -->
+    <section id="profil" class="bg-light-surface-container-low py-16">
         <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-6" data-reveal="left">
                 <div class="rounded-md overflow-hidden border border-light-outline-variant shadow-sm">
@@ -197,8 +129,8 @@
         </div>
     </section>
 
-    <!-- SECTION 4: TINGGI MUKA AIR 4 WADUK -->
-    <section id="lab" class="bg-light-surface-container-low py-16">
+    <!-- SECTION 3: TINGGI MUKA AIR 4 WADUK -->
+    <section id="lab" class="bg-light-surface-container-lowest py-16">
         <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-6 flex flex-col gap-5 order-2 lg:order-1" data-reveal="left">
                 <span class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
@@ -220,7 +152,7 @@
                             $tmaStatusColor = $wadukStatusClasses[$item['status']] ?? 'text-light-secondary';
                             $tmaKey = $item['key'] ?? \Illuminate\Support\Str::slug((string) $item['nama']);
                         @endphp
-                        <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-2" data-reveal="up" data-reveal-delay="{{ $loop->index * 70 }}">
+                        <div class="h-full bg-light-surface-container-low border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-2" data-reveal="up" data-reveal-delay="{{ $loop->index * 70 }}">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="font-body text-label-lg text-light-on-surface">{{ $item['nama'] }}</span>
                                 <span class="font-body text-label-sm {{ $tmaStatusColor }}" data-tma-status="{{ $tmaKey }}">{{ $item['status'] }}</span>
@@ -237,7 +169,7 @@
                     @php
                         $tmaKey = $item['key'] ?? \Illuminate\Support\Str::slug((string) $item['nama']);
                     @endphp
-                    <figure class="h-full rounded-md overflow-hidden border border-light-outline-variant shadow-sm bg-light-surface-container-lowest flex flex-col" data-reveal="right" data-reveal-delay="{{ $loop->index * 90 }}">
+                    <figure class="h-full rounded-md overflow-hidden border border-light-outline-variant shadow-sm bg-light-surface-container-low flex flex-col" data-reveal="right" data-reveal-delay="{{ $loop->index * 90 }}">
                         <img src="{{ $item['image'] }}" alt="Foto {{ $item['nama'] }}" class="w-full h-36 sm:h-44 object-cover">
                         <figcaption class="px-3 py-2 flex items-center justify-between gap-2 border-t border-light-outline-variant">
                             <span class="font-body text-label-sm text-light-on-surface truncate">{{ $item['nama'] }}</span>
@@ -245,6 +177,86 @@
                         </figcaption>
                     </figure>
                 @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: INFO PELANGGAN (Interactive Bill Check + Service Advisories) -->
+    <section id="info-pelanggan" class="bg-light-surface-container-low py-16">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6">
+            <div class="flex flex-col gap-2 max-w-2xl mb-10" data-reveal="up">
+                <span class="font-body text-label-sm text-light-primary">Info Pelanggan</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+                    Layanan Tagihan &amp; Informasi Distribusi
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Masukkan nomor sambungan (9 atau 5 digit terakhir) untuk mengecek tagihan pascabayar serta memantau jadwal distribusi air terkini.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <!-- Interactive Bill Checker Widget -->
+                <div class="h-full" data-reveal="left">
+                    <x-bill-checker
+                        :periode="$infoPelanggan['periode']"
+                        heading-tag="h3"
+                        icon="water_damage"
+                    />
+                </div>
+
+                <!-- Info Gangguan & Jadwal Distribusi -->
+                <div class="h-full flex flex-col" data-reveal="right" data-reveal-delay="100">
+                    @php
+                        $hasActiveDisruption = collect($infoPelanggan['advisories'])->contains(
+                            fn (array $item): bool => in_array($item['status'] ?? '', ['Pemeliharaan', 'Gangguan'], true)
+                        );
+                    @endphp
+                    <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 md:p-8 flex flex-col justify-between gap-5">
+                        <div class="flex flex-col gap-5">
+                            <div class="flex items-center gap-3 pb-4 border-b border-light-outline-variant">
+                                <div class="w-10 h-10 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-headline text-headline-sm text-light-on-surface text-balance">Info Gangguan &amp; Giliran Air</h3>
+                                    <p class="font-body text-body-md text-light-on-surface-variant">
+                                        Status distribusi &amp; pengaliran wilayah layanan Tirta Kepri
+                                    </p>
+                                </div>
+                            </div>
+
+                            @if (! $hasActiveDisruption)
+                                <div class="rounded bg-light-surface-container-low border border-light-outline-variant px-4 py-3 flex items-start gap-2.5">
+                                    <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                                    <p class="font-body text-body-md text-light-on-surface">
+                                        Saat ini belum ada gangguan maupun jadwal giliran air di seluruh wilayah layanan.
+                                    </p>
+                                </div>
+                            @endif
+                        </div>
+
+                        @php
+                            $advisories = array_values($infoPelanggan['advisories']);
+                            $isDetailed = static fn (array $item): bool => str_contains((string) ($item['keterangan'] ?? ''), "\n") || mb_strlen((string) ($item['keterangan'] ?? '')) > 180;
+                            $hasMultiLineAdvisory = collect($advisories)->contains($isDetailed);
+                        @endphp
+                        <div class="grid grid-cols-1 {{ $hasMultiLineAdvisory ? 'sm:grid-cols-2' : '' }} gap-4 items-start">
+                            @foreach ($advisories as $advisory)
+                                @php
+                                    $isWide = $hasMultiLineAdvisory && $isDetailed($advisory);
+                                    $statusColor = $advisoryBadgeClasses[$advisory['status']] ?? 'text-light-primary';
+                                @endphp
+                                <div class="{{ $isWide ? 'sm:col-span-2 pb-4 border-b border-light-outline-variant' : ($hasMultiLineAdvisory ? '' : 'pb-3.5 border-b border-light-outline-variant last:pb-0 last:border-b-0') }} flex flex-col gap-1.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-body text-label-lg text-light-on-surface">{{ $advisory['wilayah'] }}</span>
+                                        <span class="font-body text-label-sm {{ $statusColor }}">{{ $advisory['status'] }}</span>
+                                    </div>
+                                    <x-advisory-details :text="$advisory['keterangan']" :title="$advisory['wilayah']" :columns="$isWide ? 2 : 1" />
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
