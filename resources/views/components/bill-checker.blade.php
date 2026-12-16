@@ -86,11 +86,6 @@
                 <div>
                     <span class="font-body text-label-sm text-light-on-surface-variant">Total Harga</span>
                     <p id="bill-total" class="font-mono text-headline-sm text-light-primary tabular-nums">-</p>
-                    @unless ($landscape)
-                        <p class="font-body text-label-sm text-light-on-surface-variant mt-0.5">
-                            Sumber: <a href="https://pusimpel.com/cek_tagihan/" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline">Pusimpel</a>
-                        </p>
-                    @endunless
                 </div>
             </div>
         </div>
