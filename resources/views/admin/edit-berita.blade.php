@@ -15,7 +15,10 @@
         ['action' => 'list', 'icon' => 'format_list_bulleted', 'label' => 'Daftar Poin'],
         ['action' => 'quote', 'icon' => 'format_quote', 'label' => 'Kutipan'],
         ['action' => 'link', 'icon' => 'link', 'label' => 'Tautan'],
+        ['action' => 'clear', 'icon' => 'format_clear', 'label' => 'Hapus Format'],
     ];
+    $initialBodyRaw = (string) old('isi', $article->body ?? '');
+    $initialBodyHtml = \App\Support\RichTextFormatter::toHtml($initialBodyRaw);
     $formAction = $isEditing
         ? route('admin.berita.update', $article)
         : route('admin.berita.store');
@@ -124,7 +127,20 @@
                 <!-- Body Editor -->
                 <div class="p-6 flex flex-col gap-2">
                     <label for="article-body-input" class="sr-only">Isi Artikel Berita</label>
-                    <textarea id="article-body-input" name="isi" rows="12" required placeholder="Tuliskan isi berita lengkap di sini. Pisahkan paragraf dengan baris kosong." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 font-body text-body-lg text-light-on-surface leading-relaxed focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">{{ old('isi', $article->body) }}</textarea>
+                    <div
+                        id="article-body-visual"
+                        contenteditable="true"
+                        role="textbox"
+                        aria-multiline="true"
+                        aria-label="Isi Artikel Berita"
+                        data-placeholder="Tuliskan isi berita lengkap di sini. Blok teks lalu klik Tebal, Miring, Subjudul, atau Daftar Poin di toolbar atas."
+                        hidden
+                        class="article-prose min-h-[320px] max-h-[640px] overflow-y-auto w-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+                    >{!! $initialBodyHtml !!}</div>
+                    <textarea id="article-body-input" name="isi" rows="12" required placeholder="Tuliskan isi berita lengkap di sini. Pisahkan paragraf dengan baris kosong." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-4 font-body text-body-lg text-light-on-surface leading-relaxed focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">{{ $initialBodyRaw }}</textarea>
+                    <p id="article-body-error" hidden class="font-body text-label-sm text-light-error">
+                        Isi artikel berita wajib diisi sebelum disimpan atau diterbitkan.
+                    </p>
                 </div>
             </div>
 

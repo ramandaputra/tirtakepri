@@ -4,8 +4,8 @@
         ->reject(fn ($item) => $article && $item->slug === $article->slug)
         ->take(3)
         ->values();
-    $paragraphs = preg_split('/\R{2,}/', trim((string) ($article->body ?? ''))) ?: [];
-    $readMinutes = max(1, (int) ceil(str_word_count(strip_tags((string) ($article->body ?? ''))) / 180));
+    $renderedBodyHtml = \App\Support\RichTextFormatter::toHtml($article?->body ?? '');
+    $readMinutes = max(1, (int) ceil(str_word_count(\App\Support\RichTextFormatter::toPlainText($article?->body ?? '')) / 180));
 @endphp
 
 <x-layouts.public
@@ -77,23 +77,8 @@
                         </figure>
 
                         <!-- Article Body -->
-                        <div class="flex flex-col gap-5 max-w-prose">
-                            @foreach ($paragraphs as $paragraph)
-                                @php
-                                    $isSubheading = mb_strlen($paragraph) < 75
-                                        && ! preg_match('/[.!?:”"\d]/u', mb_substr($paragraph, -1))
-                                        && ! str_contains($paragraph, ':');
-                                @endphp
-                                @if ($isSubheading)
-                                    <h2 class="font-headline text-headline-sm text-light-on-surface pt-2">
-                                        {{ $paragraph }}
-                                    </h2>
-                                @else
-                                    <p class="font-body text-body-lg text-light-on-surface leading-relaxed text-pretty">
-                                        {{ $paragraph }}
-                                    </p>
-                                @endif
-                            @endforeach
+                        <div class="article-prose max-w-prose">
+                            {!! $renderedBodyHtml !!}
                         </div>
 
                         <!-- Share & Copy Link Bar -->

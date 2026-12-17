@@ -16,6 +16,7 @@ use App\Http\Controllers\InfoPelangganController;
 use App\Http\Controllers\KontakController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\PublicStorageController;
 use App\Http\Controllers\TmaController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
@@ -41,6 +42,10 @@ Route::post('/cek-tagihan', CekTagihanController::class)->name('cek-tagihan.look
 Route::post('/pesan-kontak', [ContactMessageController::class, 'store'])->name('contact-messages.store');
 
 Route::post('/deploy/github', GitHubDeployWebhookController::class)->name('deploy.github');
+
+Route::get('/storage/{path}', PublicStorageController::class)
+    ->where('path', '.*')
+    ->name('storage.public');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');

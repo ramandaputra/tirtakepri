@@ -72,10 +72,14 @@ fi
 
 sed -i "s|__DIR__.'/../|__DIR__.'/../${RELATIVE_REPO}/|g" "$PUBLIC_HTML/index.php"
 
+mkdir -p "$REPO_PATH/storage/app/public"
 if [ -d "$PUBLIC_HTML/storage" ] && [ ! -L "$PUBLIC_HTML/storage" ]; then
-    rmdir "$PUBLIC_HTML/storage" || true
+    rm -f "$PUBLIC_HTML/storage/public" 2>/dev/null || true
+    cp -an "$PUBLIC_HTML/storage/." "$REPO_PATH/storage/app/public/" 2>/dev/null || true
+    rm -rf "$PUBLIC_HTML/storage"
 fi
 ln -sfn "$REPO_PATH/storage/app/public" "$PUBLIC_HTML/storage"
+chmod -R a+rX "$REPO_PATH/storage/app/public" || true
 
 "$PHP_BIN" artisan migrate --force
 "$PHP_BIN" artisan optimize

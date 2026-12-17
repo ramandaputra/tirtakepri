@@ -28,7 +28,7 @@ class UpdateBeritaContentRequest extends FormRequest
             'action' => ['required', 'in:draft,publish'],
             'judul' => ['required', 'string', 'max:250'],
             'slug' => ['nullable', 'string', 'max:220'],
-            'isi' => ['required', 'string', 'max:10000'],
+            'isi' => ['required', 'string', 'max:25000'],
             'ringkasan' => ['required', 'string', 'max:600'],
             'status_artikel' => ['required', Rule::in(Article::STATUSES)],
             'tanggal_publikasi' => ['required', 'string', 'max:80'],
@@ -37,7 +37,7 @@ class UpdateBeritaContentRequest extends FormRequest
             'kategori.*' => ['required', 'string', Rule::in(Article::CATEGORY_OPTIONS)],
             'is_featured' => ['nullable', 'boolean'],
             'featured_image_url' => ['nullable', 'string', 'max:600'],
-            'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ];
     }
 }

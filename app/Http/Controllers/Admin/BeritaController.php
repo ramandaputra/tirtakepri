@@ -10,6 +10,7 @@ use App\Models\LandingContent;
 use App\Support\ArticleDefaults;
 use App\Support\CmsImageStorage;
 use App\Support\LandingContentDefaults;
+use App\Support\RichTextFormatter;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 
@@ -195,11 +196,16 @@ class BeritaController extends Controller
             $existing?->id,
         );
 
+        $rawBody = (string) $validated['isi'];
+        $body = RichTextFormatter::containsHtmlTags($rawBody)
+            ? RichTextFormatter::sanitize($rawBody)
+            : $rawBody;
+
         return [
             'slug' => $slug,
             'title' => $validated['judul'],
             'excerpt' => $validated['ringkasan'],
-            'body' => $validated['isi'],
+            'body' => $body,
             'primary_category' => Article::inferPrimaryCategory($selectedCategories),
             'categories' => $selectedCategories,
             'is_featured' => $isFeatured,

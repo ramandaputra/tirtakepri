@@ -629,29 +629,311 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    const newsEditorForm = document.getElementById('news-editor-form');
     const bodyInput = document.getElementById('article-body-input');
-    document.querySelectorAll('[data-format-action]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            if (!bodyInput) {
+    const visualBody = document.getElementById('article-body-visual');
+    const bodyError = document.getElementById('article-body-error');
+    const formatButtons = document.querySelectorAll('[data-format-action]');
+
+    if (bodyInput && visualBody) {
+        const sanitizeEditorUrl = (rawUrl) => {
+            const trimmed = String(rawUrl || '').trim();
+            if (!trimmed) return null;
+            if (trimmed.startsWith('/') || /^(https?:\/\/|mailto:|tel:)/i.test(trimmed)) {
+                return trimmed;
+            }
+            return null;
+        };
+
+        const hasMeaningfulContent = (element) => {
+            if (element.textContent.replace(/\u00a0/g, ' ').trim() !== '') {
+                return true;
+            }
+            return Array.from(element.querySelectorAll('*')).some((node) => node.tagName.toLowerCase() !== 'br');
+        };
+
+        const sanitizeEditorHtml = (rawHtml) => {
+            const parsed = new window.DOMParser().parseFromString(String(rawHtml || ''), 'text/html');
+            const outDoc = document.implementation.createHTMLDocument('');
+            const outRoot = outDoc.createElement('div');
+            const blockedTags = new Set([
+                'script', 'style', 'iframe', 'object', 'embed', 'svg',
+                'math', 'form', 'input', 'textarea', 'select', 'button', 'noscript',
+            ]);
+            const unwrapTags = new Set([
+                'html', 'body', 'span', 'font', 'section', 'article',
+                'header', 'footer', 'main', 'aside', 'figure', 'figcaption',
+            ]);
+            const blockTags = new Set(['p', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'blockquote']);
+
+            const walk = (source, target) => {
+                Array.from(source.childNodes).forEach((node) => {
+                    if (node.nodeType === window.Node.TEXT_NODE) {
+                        target.appendChild(outDoc.createTextNode(node.textContent || ''));
+                        return;
+                    }
+                    if (node.nodeType !== window.Node.ELEMENT_NODE) {
+                        return;
+                    }
+
+                    const tag = node.tagName.toLowerCase();
+                    if (blockedTags.has(tag)) {
+                        return;
+                    }
+
+                    if (unwrapTags.has(tag)) {
+                        walk(node, target);
+                        return;
+                    }
+
+                    if (tag === 'div') {
+                        const hasBlockChild = Array.from(node.children).some((child) => blockTags.has(child.tagName.toLowerCase()));
+                        if (hasBlockChild) {
+                            walk(node, target);
+                        } else {
+                            const p = outDoc.createElement('p');
+                            walk(node, p);
+                            if (hasMeaningfulContent(p)) {
+                                target.appendChild(p);
+                            }
+                        }
+                        return;
+                    }
+
+                    if (tag === 'br') {
+                        target.appendChild(outDoc.createElement('br'));
+                        return;
+                    }
+
+                    if (tag === 'a') {
+                        const safeHref = sanitizeEditorUrl(node.getAttribute('href'));
+                        if (!safeHref) {
+                            walk(node, target);
+                            return;
+                        }
+                        const link = outDoc.createElement('a');
+                        link.setAttribute('href', safeHref);
+                        if (/^https?:\/\//i.test(safeHref)) {
+                            link.setAttribute('target', '_blank');
+                            link.setAttribute('rel', 'noopener noreferrer');
+                        }
+                        walk(node, link);
+                        if (hasMeaningfulContent(link)) {
+                            target.appendChild(link);
+                        }
+                        return;
+                    }
+
+                    let mappedTag = null;
+                    if (tag === 'b' || tag === 'strong') mappedTag = 'strong';
+                    else if (tag === 'i' || tag === 'em') mappedTag = 'em';
+                    else if (tag === 'h1' || tag === 'h2') mappedTag = 'h2';
+                    else if (tag === 'h3' || tag === 'h4' || tag === 'h5' || tag === 'h6') mappedTag = 'h3';
+                    else if (['p', 'u', 'ul', 'ol', 'li', 'blockquote'].includes(tag)) mappedTag = tag;
+
+                    if (!mappedTag) {
+                        walk(node, target);
+                        return;
+                    }
+
+                    const el = outDoc.createElement(mappedTag);
+                    walk(node, el);
+                    if (hasMeaningfulContent(el)) {
+                        target.appendChild(el);
+                    }
+                });
+            };
+
+            walk(parsed.body, outRoot);
+            return outRoot.innerHTML.trim();
+        };
+
+        const syncBodyInput = () => {
+            const plain = visualBody.textContent.replace(/\u00a0/g, ' ').trim();
+            if (plain === '') {
+                bodyInput.value = '';
+                if (!visualBody.querySelector('ul, ol, blockquote, h2, h3')) {
+                    visualBody.innerHTML = '';
+                }
                 return;
             }
-            const action = btn.getAttribute('data-format-action');
-            const start = bodyInput.selectionStart ?? bodyInput.value.length;
-            const end = bodyInput.selectionEnd ?? start;
-            const selected = bodyInput.value.slice(start, end) || 'Teks berita';
-            const wrapped = {
-                bold: `**${selected}**`,
-                italic: `*${selected}*`,
-                heading: `\n## ${selected}`,
-                list: `\n- ${selected}`,
-                quote: `\n> ${selected}`,
-                link: `[${selected}](https://tirtakepri.co.id)`,
-            }[action] || selected;
+            bodyInput.value = sanitizeEditorHtml(visualBody.innerHTML);
+            if (bodyError) {
+                bodyError.hidden = true;
+            }
+        };
 
-            bodyInput.setRangeText(wrapped, start, end, 'end');
-            bodyInput.focus();
+        const findAncestorLink = () => {
+            const selection = window.getSelection();
+            if (!selection || selection.rangeCount === 0) return null;
+            let node = selection.anchorNode;
+            while (node && node !== visualBody) {
+                if (node.nodeType === window.Node.ELEMENT_NODE && node.tagName.toLowerCase() === 'a') {
+                    return node;
+                }
+                node = node.parentNode;
+            }
+            return null;
+        };
+
+        const syncToolbarState = () => {
+            const selection = window.getSelection();
+            const insideEditor = selection && selection.rangeCount > 0 && visualBody.contains(selection.anchorNode);
+            if (!insideEditor) return;
+
+            let currentBlock = '';
+            try {
+                currentBlock = String(document.queryCommandValue('formatBlock') || '').replace(/[<>]/g, '').toLowerCase();
+            } catch {
+                currentBlock = '';
+            }
+
+            const activeStates = {
+                bold: (() => {
+                    try { return document.queryCommandState('bold'); } catch { return false; }
+                })(),
+                italic: (() => {
+                    try { return document.queryCommandState('italic'); } catch { return false; }
+                })(),
+                list: (() => {
+                    try { return document.queryCommandState('insertUnorderedList'); } catch { return false; }
+                })(),
+                heading: currentBlock === 'h2',
+                quote: currentBlock === 'blockquote',
+                link: findAncestorLink() !== null,
+            };
+
+            formatButtons.forEach((btn) => {
+                const action = btn.getAttribute('data-format-action') || '';
+                const active = Boolean(activeStates[action]);
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                btn.classList.toggle('bg-light-primary/15', active);
+                btn.classList.toggle('text-light-primary', active);
+                btn.classList.toggle('text-light-on-surface', !active);
+            });
+        };
+
+        visualBody.hidden = false;
+        bodyInput.classList.add('hidden');
+        bodyInput.required = false;
+
+        try {
+            document.execCommand('defaultParagraphSeparator', false, 'p');
+        } catch {
+            // Fallback gracefully on browsers without defaultParagraphSeparator support.
+        }
+
+        syncBodyInput();
+
+        visualBody.addEventListener('input', () => {
+            syncBodyInput();
+            syncToolbarState();
         });
-    });
+        visualBody.addEventListener('keyup', syncToolbarState);
+        visualBody.addEventListener('mouseup', syncToolbarState);
+        visualBody.addEventListener('blur', syncBodyInput);
+
+        document.addEventListener('selectionchange', () => {
+            if (document.activeElement === visualBody) {
+                syncToolbarState();
+            }
+        });
+
+        visualBody.addEventListener('paste', (event) => {
+            const clipboard = event.clipboardData;
+            if (!clipboard) return;
+            const pastedHtml = clipboard.getData('text/html');
+            const pastedText = clipboard.getData('text/plain');
+            if (pastedHtml) {
+                event.preventDefault();
+                const cleanHtml = sanitizeEditorHtml(pastedHtml);
+                document.execCommand('insertHTML', false, cleanHtml);
+                syncBodyInput();
+            } else if (pastedText) {
+                event.preventDefault();
+                document.execCommand('insertText', false, pastedText);
+                syncBodyInput();
+            }
+        });
+
+        formatButtons.forEach((btn) => {
+            btn.addEventListener('mousedown', (event) => {
+                event.preventDefault();
+            });
+
+            btn.addEventListener('click', () => {
+                const action = btn.getAttribute('data-format-action');
+                visualBody.focus();
+
+                let currentBlock = '';
+                try {
+                    currentBlock = String(document.queryCommandValue('formatBlock') || '').replace(/[<>]/g, '').toLowerCase();
+                } catch {
+                    currentBlock = '';
+                }
+
+                if (action === 'bold') {
+                    document.execCommand('bold', false);
+                } else if (action === 'italic') {
+                    document.execCommand('italic', false);
+                } else if (action === 'heading') {
+                    document.execCommand('formatBlock', false, currentBlock === 'h2' ? 'p' : 'h2');
+                } else if (action === 'list') {
+                    document.execCommand('insertUnorderedList', false);
+                } else if (action === 'quote') {
+                    document.execCommand('formatBlock', false, currentBlock === 'blockquote' ? 'p' : 'blockquote');
+                } else if (action === 'link') {
+                    const existingLink = findAncestorLink();
+                    const initialUrl = existingLink ? existingLink.getAttribute('href') : 'https://';
+                    const rawUrl = window.prompt('Masukkan alamat tautan (URL):', initialUrl || 'https://');
+                    if (rawUrl !== null) {
+                        const safeUrl = sanitizeEditorUrl(rawUrl);
+                        if (!safeUrl) {
+                            if (existingLink) {
+                                document.execCommand('unlink', false);
+                            }
+                        } else {
+                            const selection = window.getSelection();
+                            if (selection && selection.isCollapsed && !existingLink) {
+                                const anchor = document.createElement('a');
+                                anchor.href = safeUrl;
+                                anchor.textContent = 'Tautan';
+                                const range = selection.getRangeAt(0);
+                                range.insertNode(anchor);
+                                range.setStartAfter(anchor);
+                                range.collapse(true);
+                                selection.removeAllRanges();
+                                selection.addRange(range);
+                            } else {
+                                document.execCommand('createLink', false, safeUrl);
+                            }
+                        }
+                    }
+                } else if (action === 'clear') {
+                    document.execCommand('removeFormat', false);
+                    if (currentBlock === 'h2' || currentBlock === 'h3' || currentBlock === 'blockquote') {
+                        document.execCommand('formatBlock', false, 'p');
+                    }
+                }
+
+                syncBodyInput();
+                syncToolbarState();
+            });
+        });
+
+        if (newsEditorForm) {
+            newsEditorForm.addEventListener('submit', (event) => {
+                syncBodyInput();
+                if (bodyInput.value.trim() === '') {
+                    event.preventDefault();
+                    if (bodyError) {
+                        bodyError.hidden = false;
+                    }
+                    visualBody.focus();
+                }
+            });
+        }
+    }
 
     const passwordInput = document.getElementById('login-password');
     const togglePasswordBtn = document.getElementById('toggle-password-btn');

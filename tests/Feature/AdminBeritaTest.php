@@ -227,6 +227,49 @@ class AdminBeritaTest extends TestCase
             ->assertSee('Laporan resmi kegiatan operasional dan pengumuman pelayanan air minum.');
     }
 
+    public function test_admin_berita_renders_legacy_markdown_and_wysiwyg_bold_without_symbols_and_sanitizes_xss(): void
+    {
+        $admin = User::factory()->create();
+
+        $legacyArticle = Article::factory()->create([
+            'slug' => 'uji-format-bold-markdown',
+            'title' => 'Uji Format Bold Markdown',
+            'status' => 'Terbit',
+            'body' => "**Perumda Air Minum Tirta Kepri melaksanakan kegiatan penting.**\n\n## Rincian Agenda\n\n- Poin pertama\n- *Teks miring*",
+        ]);
+
+        $this->get(route('berita.show', ['slug' => $legacyArticle->slug]))
+            ->assertOk()
+            ->assertSee('<strong>Perumda Air Minum Tirta Kepri melaksanakan kegiatan penting.</strong>', false)
+            ->assertSee('<h2>Rincian Agenda</h2>', false)
+            ->assertSee('<li>Poin pertama</li>', false)
+            ->assertSee('<li><em>Teks miring</em></li>', false)
+            ->assertDontSee('**Perumda');
+
+        $this->actingAs($admin)->get(route('admin.berita.edit', $legacyArticle))
+            ->assertOk()
+            ->assertSee('id="article-body-visual"', false)
+            ->assertSee('<strong>Perumda Air Minum Tirta Kepri melaksanakan kegiatan penting.</strong>', false);
+
+        $wysiwygPayload = $this->basePayload('publish');
+        $wysiwygPayload['judul'] = 'Artikel WYSIWYG Terformat Aman';
+        $wysiwygPayload['slug'] = 'artikel-wysiwyg-terformat-aman';
+        $wysiwygPayload['isi'] = '<p>Informasi <b>layanan air</b> kini <i>diperbarui</i>.<script>alert(1)</script></p><p><a href="javascript:alert(2)">Tautan Jahat</a> dan <a href="https://tirtakepri.co.id">Tautan Resmi</a></p>';
+
+        $this->actingAs($admin)->post(route('admin.berita.store'), $wysiwygPayload)
+            ->assertRedirect();
+
+        $saved = Article::query()->where('slug', 'artikel-wysiwyg-terformat-aman')->firstOrFail();
+
+        $this->get(route('berita.show', ['slug' => $saved->slug]))
+            ->assertOk()
+            ->assertSee('<strong>layanan air</strong>', false)
+            ->assertSee('<em>diperbarui</em>', false)
+            ->assertSee('<a href="https://tirtakepri.co.id" target="_blank" rel="noopener noreferrer">Tautan Resmi</a>', false)
+            ->assertDontSee('alert(1)')
+            ->assertDontSee('javascript:alert(2)', false);
+    }
+
     /**
      * Build a valid Berita CRUD payload.
      *
