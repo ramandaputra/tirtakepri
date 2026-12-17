@@ -167,7 +167,7 @@ class LandingContentDefaults
             'kontak_section' => [
                 'badge' => 'Kontak Kami',
                 'judul' => 'Pusat Layanan & Pengaduan Pelanggan',
-                'deskripsi' => 'Hubungi kantor pusat atau sampaikan laporan gangguan distribusi air bersih melalui formulir di samping.',
+                'deskripsi' => 'Hubungi kantor pusat atau sampaikan informasi dan pengaduan melalui kanal layanan resmi di bawah ini.',
                 'form_judul' => 'Kirim Pesan atau Laporan',
             ],
         ];

@@ -356,94 +356,63 @@
 
     <!-- SECTION 7: KONTAK & PENGADUAN -->
     <section id="kontak" class="bg-light-surface-container-lowest py-16">
-        <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            <!-- Contact Info Column -->
-            <div class="h-full flex flex-col gap-6" data-reveal="left">
-                <div class="flex flex-col gap-2">
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 flex flex-col gap-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4" data-reveal="up">
+                <div class="flex flex-col gap-2 max-w-2xl">
                     <span class="font-body text-label-sm text-light-primary">{{ $kontakIntro['badge'] }}</span>
                     <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{{ $kontakIntro['judul'] }}</h2>
                     <p class="font-body text-body-md text-light-on-surface-variant">
                         {{ $kontakIntro['deskripsi'] }}
                     </p>
                 </div>
-
-                <div class="flex-1 bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
-                    <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">location_on</span>
-                        <div>
-                            <span class="font-body text-label-lg text-light-on-surface">Kantor Pusat</span>
-                            <p class="font-body text-body-md text-light-on-surface-variant">{{ $kontakSection['kantor_pusat']['alamat'] }}</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">support_agent</span>
-                        <div>
-                            <span class="font-body text-label-lg text-light-on-surface">Telepon &amp; WhatsApp Pengaduan</span>
-                            @php
-                                $landingCallTel = preg_replace('/[^0-9+]/', '', (string) $kontakSection['saluran']['call_center']['value']) ?: '077121574';
-                                $landingWaDigits = preg_replace('/[^0-9]/', '', (string) $kontakSection['saluran']['whatsapp']['value']) ?: '6281270182886';
-                                $landingWaHref = str_starts_with($landingWaDigits, '0') ? '62'.substr($landingWaDigits, 1) : $landingWaDigits;
-                            @endphp
-                            <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">
-                                <a href="tel:{{ $landingCallTel }}" class="hover:text-light-primary transition-colors">{{ $kontakSection['saluran']['call_center']['value'] }}</a>
-                                <span aria-hidden="true"> / </span>
-                                <a href="https://wa.me/{{ $landingWaHref }}" target="_blank" rel="noopener noreferrer" class="hover:text-light-secondary transition-colors">{{ $kontakSection['saluran']['whatsapp']['value'] }}</a>
-                            </p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">mail</span>
-                        <div>
-                            <span class="font-body text-label-lg text-light-on-surface">Email Resmi</span>
-                            <p class="font-body text-body-md text-light-on-surface-variant">
-                                <a href="mailto:{{ $kontakSection['saluran']['email']['value'] }}" class="hover:text-light-primary transition-colors">{{ $kontakSection['saluran']['email']['value'] }}</a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                <a href="{{ route('kontak') }}" class="inline-flex items-center gap-1.5 font-body text-label-lg text-light-primary hover:underline shrink-0">
+                    <span>Halaman Kontak</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
             </div>
 
-            <!-- Contact / Complaint Form -->
-            <div data-reveal="right" data-reveal-delay="100" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md shadow-sm p-6 md:p-8 flex flex-col justify-between">
-                <h3 class="font-headline text-headline-sm text-light-on-surface mb-6">{{ $kontakIntro['form_judul'] }}</h3>
-                <form id="contact-form" method="POST" action="{{ route('contact-messages.store') }}" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    @csrf
-                    <input type="hidden" name="source" value="beranda">
-                    <label class="flex flex-col gap-1.5">
-                        <span class="font-body text-label-lg text-light-on-surface">Nama Lengkap</span>
-                        <input name="sender_name" type="text" required placeholder="Masukkan nama Anda" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                    </label>
+            @php
+                $landingCallTel = preg_replace('/[^0-9+]/', '', (string) $kontakSection['saluran']['call_center']['value']) ?: '077121574';
+                $landingWaDigits = preg_replace('/[^0-9]/', '', (string) $kontakSection['saluran']['whatsapp']['value']) ?: '6281270182886';
+                $landingWaHref = str_starts_with($landingWaDigits, '0') ? '62'.substr($landingWaDigits, 1) : $landingWaDigits;
+            @endphp
 
-                    <label class="flex flex-col gap-1.5">
-                        <span class="font-body text-label-lg text-light-on-surface">Nomor Pelanggan (Opsional)</span>
-                        <input name="customer_number" type="text" placeholder="Contoh: 0104-002891" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                    </label>
-
-                    <label class="sm:col-span-2 flex flex-col gap-1.5">
-                        <span class="font-body text-label-lg text-light-on-surface">Jenis Keperluan</span>
-                        <select name="category" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                            <option>Pengaduan Gangguan / Kebocoran Pipa</option>
-                            <option>Pendaftaran Pasang Baru</option>
-                            <option>Permintaan Uji Sampel Laboratorium</option>
-                            <option>Informasi Tagihan &amp; Tarif</option>
-                        </select>
-                    </label>
-
-                    <label class="sm:col-span-2 flex flex-col gap-1.5">
-                        <span class="font-body text-label-lg text-light-on-surface">Pesan / Detail Lokasi</span>
-                        <textarea name="message" rows="3" required placeholder="Tuliskan detail lokasi atau pertanyaan Anda..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
-                    </label>
-
-                    <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-2">
-                        <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
-                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
-                            <span>Kirim Laporan</span>
-                        </button>
-                        <span id="contact-feedback" @if (! session('contact_status')) hidden @endif class="font-body text-label-sm text-light-secondary">
-                            {{ session('contact_status', 'Terima kasih, laporan Anda telah tercatat oleh tim layanan Tirta Kepri.') }}
-                        </span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-fr items-stretch">
+                <div data-reveal="up" data-reveal-delay="0" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
                     </div>
-                </form>
+                    <div class="flex flex-col gap-1 min-w-0">
+                        <span class="font-body text-label-lg text-light-on-surface">Kantor Pusat</span>
+                        <p class="font-body text-body-md text-light-on-surface-variant">{{ $kontakSection['kantor_pusat']['alamat'] }}</p>
+                    </div>
+                </div>
+
+                <div data-reveal="up" data-reveal-delay="80" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+                    </div>
+                    <div class="flex flex-col gap-1 min-w-0">
+                        <span class="font-body text-label-lg text-light-on-surface">Telepon &amp; WhatsApp Pengaduan</span>
+                        <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">
+                            <a href="tel:{{ $landingCallTel }}" class="hover:text-light-primary transition-colors">{{ $kontakSection['saluran']['call_center']['value'] }}</a>
+                            <span aria-hidden="true"> / </span>
+                            <a href="https://wa.me/{{ $landingWaHref }}" target="_blank" rel="noopener noreferrer" class="hover:text-light-secondary transition-colors">{{ $kontakSection['saluran']['whatsapp']['value'] }}</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div data-reveal="up" data-reveal-delay="160" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                    </div>
+                    <div class="flex flex-col gap-1 min-w-0">
+                        <span class="font-body text-label-lg text-light-on-surface">Email Resmi</span>
+                        <p class="font-body text-body-md text-light-on-surface-variant break-all">
+                            <a href="mailto:{{ $kontakSection['saluran']['email']['value'] }}" class="hover:text-light-primary transition-colors">{{ $kontakSection['saluran']['email']['value'] }}</a>
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>

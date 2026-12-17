@@ -159,7 +159,6 @@ class AdminBerandaTest extends TestCase
             'badge' => 'Draf Hubungi',
             'judul' => 'Draf Judul Kontak Beranda',
             'deskripsi' => 'Draf pengantar kontak di halaman beranda.',
-            'form_judul' => 'Draf Judul Formulir Beranda',
         ];
 
         $this->actingAs($admin)->put(route('admin.beranda.update'), $draftPayload)
@@ -176,7 +175,7 @@ class AdminBerandaTest extends TestCase
             ->assertOk()
             ->assertSee('Draf Judul Info Distribusi')
             ->assertSee('Mitra Draf Satu')
-            ->assertSee('Draf Judul Formulir Beranda');
+            ->assertSee('Draf Judul Kontak Beranda');
 
         $sampleLogo = file_get_contents(public_path('images/logo.png'));
         $this->assertNotFalse($sampleLogo);
@@ -213,8 +212,7 @@ class AdminBerandaTest extends TestCase
         $publishPayload['kontak_section'] = [
             'badge' => 'Saluran Pengaduan',
             'judul' => 'Hubungi Tim Layanan Pelanggan',
-            'deskripsi' => 'Laporkan gangguan pipa langsung melalui formulir resmi.',
-            'form_judul' => 'Formulir Aduan Pelanggan',
+            'deskripsi' => 'Hubungi kantor pusat melalui saluran layanan resmi.',
         ];
 
         $this->actingAs($admin)->put(route('admin.beranda.update'), $publishPayload)
@@ -245,7 +243,7 @@ class AdminBerandaTest extends TestCase
             ->assertSee('Buka Arsip Lengkap')
             ->assertSee('Saluran Pengaduan')
             ->assertSee('Hubungi Tim Layanan Pelanggan')
-            ->assertSee('Formulir Aduan Pelanggan');
+            ->assertSee('Hubungi kantor pusat melalui saluran layanan resmi.');
     }
 
     /**

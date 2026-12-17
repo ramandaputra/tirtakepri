@@ -365,7 +365,7 @@
                             </div>
                         </section>
 
-                        <section data-editor-section="kontak pengaduan beranda pusat layanan formulir" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+                        <section data-editor-section="kontak pengaduan beranda pusat layanan" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
                             <div class="flex items-center justify-between gap-2">
                                 <h2 class="font-headline text-headline-sm text-light-on-surface">8. Bagian Kontak &amp; Pengaduan Beranda</h2>
                                 <a href="{{ route('admin.kontak.edit') }}" class="font-body text-label-sm text-light-primary hover:underline">Edit Alamat &amp; Nomor</a>
@@ -377,14 +377,9 @@
                                     <input id="kontak-section-badge" name="kontak_section[badge]" type="text" required value="{{ old('kontak_section.badge', $kontakSection['badge']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                                 </div>
                                 <div class="flex flex-col gap-1.5">
-                                    <label for="kontak-section-form-judul" class="font-body text-label-lg text-light-on-surface">Judul Kotak Formulir</label>
-                                    <input id="kontak-section-form-judul" name="kontak_section[form_judul]" type="text" required value="{{ old('kontak_section.form_judul', $kontakSection['form_judul']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                                    <label for="kontak-section-judul" class="font-body text-label-lg text-light-on-surface">Judul Bagian Kontak</label>
+                                    <input id="kontak-section-judul" name="kontak_section[judul]" type="text" required value="{{ old('kontak_section.judul', $kontakSection['judul']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                                 </div>
-                            </div>
-
-                            <div class="flex flex-col gap-1.5">
-                                <label for="kontak-section-judul" class="font-body text-label-lg text-light-on-surface">Judul Bagian Kontak</label>
-                                <input id="kontak-section-judul" name="kontak_section[judul]" type="text" required value="{{ old('kontak_section.judul', $kontakSection['judul']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                             </div>
 
                             <div class="flex flex-col gap-1.5">
