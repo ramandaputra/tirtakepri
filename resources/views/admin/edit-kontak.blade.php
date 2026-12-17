@@ -2,7 +2,6 @@
     $banner = $content['banner'];
     $saluran = $content['saluran'];
     $kantorPusat = $content['kantor_pusat'];
-    $formulir = $content['formulir'];
     $cabangSection = $content['cabang_section'];
     $cabang = $content['cabang'];
 @endphp
@@ -14,7 +13,7 @@
     search-placeholder="Cari banner, saluran kontak, jam layanan, atau cabang..."
     search-aria-label="Cari bagian editor kontak"
     page-title="Edit Halaman Kontak"
-    page-description="Perbarui banner halaman, saluran kontak cepat, formulir pengaduan daring, jam operasional kantor pusat, dan kantor cabang."
+    page-description="Perbarui banner halaman, saluran kontak cepat, foto &amp; jam operasional kantor pusat, dan kantor cabang."
     :preview-url="route('kontak')"
     preview-label="Pratinjau Kontak"
 >
@@ -85,74 +84,46 @@
             </div>
         </section>
 
-        <!-- Section 2 & 3: Kantor Pusat & Formulir Pengaduan -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- 2. Kantor Pusat & Jam Layanan -->
-            <section data-editor-section="kantor pusat jam layanan senin kamis jumat reaksi cepat alamat" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
-                <h2 class="font-headline text-headline-sm text-light-on-surface">2. Kantor Pusat &amp; Jam Layanan</h2>
+        <!-- Section 2: Kantor Pusat & Jam Layanan -->
+        <section data-editor-section="kantor pusat jam layanan senin kamis jumat reaksi cepat alamat" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-light-on-surface">2. Kantor Pusat &amp; Jam Layanan</h2>
 
-                <div class="flex flex-col sm:flex-row sm:items-start gap-4">
-                    <div class="flex flex-col gap-2 shrink-0">
-                        <img data-image-preview="kantor-image-input" src="{{ $kantorPusat['image'] }}" alt="Kantor Pusat Tirta Kepri" class="w-28 h-20 rounded-md object-cover border border-light-outline-variant">
-                        <input id="kantor-image-input" name="kantor_image" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
-                        <label for="kantor-image-input" class="cursor-pointer inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm hover:bg-light-surface-container-low transition-colors">
-                            <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload</span>
-                            <span>Ganti Foto</span>
-                        </label>
-                    </div>
-
-                    <div class="flex-1 flex flex-col gap-1">
-                        <label for="kantor-alamat" class="font-body text-label-sm text-light-on-surface-variant">Alamat Kantor Pusat</label>
-                        <input id="kantor-alamat" name="kantor_pusat[alamat]" type="text" required value="{{ old('kantor_pusat.alamat', $kantorPusat['alamat']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                    </div>
+            <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+                <div class="flex flex-col gap-2 shrink-0">
+                    <img data-image-preview="kantor-image-input" src="{{ $kantorPusat['image'] }}" alt="Kantor Pusat Tirta Kepri" class="w-28 h-20 rounded-md object-cover border border-light-outline-variant">
+                    <input id="kantor-image-input" name="kantor_image" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+                    <label for="kantor-image-input" class="cursor-pointer inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm hover:bg-light-surface-container-low transition-colors">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload</span>
+                        <span>Ganti Foto</span>
+                    </label>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="flex flex-col gap-1">
-                        <label for="jam-senin-kamis" class="font-body text-label-sm text-light-on-surface-variant">Senin – Kamis</label>
-                        <input id="jam-senin-kamis" name="kantor_pusat[senin_kamis]" type="text" required value="{{ old('kantor_pusat.senin_kamis', $kantorPusat['senin_kamis']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                    </div>
-                    <div class="flex flex-col gap-1">
-                        <label for="jam-jumat" class="font-body text-label-sm text-light-on-surface-variant">Jumat</label>
-                        <input id="jam-jumat" name="kantor_pusat[jumat]" type="text" required value="{{ old('kantor_pusat.jumat', $kantorPusat['jumat']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                    </div>
-                    <div class="flex flex-col gap-1">
-                        <label for="jam-urc" class="font-body text-label-sm text-light-on-surface-variant">Unit Reaksi Cepat</label>
-                        <input id="jam-urc" name="kantor_pusat[urc]" type="text" required value="{{ old('kantor_pusat.urc', $kantorPusat['urc']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                    </div>
+                <div class="flex-1 flex flex-col gap-1">
+                    <label for="kantor-alamat" class="font-body text-label-sm text-light-on-surface-variant">Alamat Kantor Pusat</label>
+                    <input id="kantor-alamat" name="kantor_pusat[alamat]" type="text" required value="{{ old('kantor_pusat.alamat', $kantorPusat['alamat']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                 </div>
-            </section>
+            </div>
 
-            <!-- 3. Pengaturan Formulir Pengaduan Daring -->
-            <section data-editor-section="formulir pengaduan daring kategori keperluan pesan konfirmasi" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
-                <h2 class="font-headline text-headline-sm text-light-on-surface">3. Formulir Pengaduan Daring</h2>
-
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div class="flex flex-col gap-1">
-                    <label for="formulir-judul" class="font-body text-label-sm text-light-on-surface-variant">Judul Formulir</label>
-                    <input id="formulir-judul" name="formulir[judul]" type="text" required value="{{ old('formulir.judul', $formulir['judul']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <label for="jam-senin-kamis" class="font-body text-label-sm text-light-on-surface-variant">Senin – Kamis</label>
+                    <input id="jam-senin-kamis" name="kantor_pusat[senin_kamis]" type="text" required value="{{ old('kantor_pusat.senin_kamis', $kantorPusat['senin_kamis']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                 </div>
-
                 <div class="flex flex-col gap-1">
-                    <label for="formulir-deskripsi" class="font-body text-label-sm text-light-on-surface-variant">Pengantar Formulir</label>
-                    <textarea id="formulir-deskripsi" name="formulir[deskripsi]" rows="2" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">{{ old('formulir.deskripsi', $formulir['deskripsi']) }}</textarea>
+                    <label for="jam-jumat" class="font-body text-label-sm text-light-on-surface-variant">Jumat</label>
+                    <input id="jam-jumat" name="kantor_pusat[jumat]" type="text" required value="{{ old('kantor_pusat.jumat', $kantorPusat['jumat']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                 </div>
-
                 <div class="flex flex-col gap-1">
-                    <label for="formulir-kategori" class="font-body text-label-sm text-light-on-surface-variant">Daftar Kategori Keperluan (pisahkan dengan tanda |)</label>
-                    <input id="formulir-kategori" name="formulir[kategori]" type="text" required value="{{ old('formulir.kategori', $formulir['kategori']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <label for="jam-urc" class="font-body text-label-sm text-light-on-surface-variant">Unit Reaksi Cepat</label>
+                    <input id="jam-urc" name="kantor_pusat[urc]" type="text" required value="{{ old('kantor_pusat.urc', $kantorPusat['urc']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
                 </div>
+            </div>
+        </section>
 
-                <div class="flex flex-col gap-1">
-                    <label for="formulir-konfirmasi" class="font-body text-label-sm text-light-on-surface-variant">Pesan Konfirmasi Setelah Kirim</label>
-                    <input id="formulir-konfirmasi" name="formulir[pesan_konfirmasi]" type="text" required value="{{ old('formulir.pesan_konfirmasi', $formulir['pesan_konfirmasi']) }}" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                </div>
-            </section>
-        </div>
-
-        <!-- Section 4: Kantor Cabang & Loket Resmi -->
+        <!-- Section 3: Kantor Cabang & Loket Resmi -->
         <section data-editor-section="kantor cabang loket resmi tanjungpinang kijang bintan timur tanjung uban utara" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="font-headline text-headline-sm text-light-on-surface">4. Kantor Cabang &amp; Loket Resmi</h2>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">3. Kantor Cabang &amp; Loket Resmi</h2>
                 <a href="{{ route('admin.header-footer.edit') }}" class="font-body text-label-sm text-light-primary hover:underline">Kelola Tautan Media Sosial</a>
             </div>
 

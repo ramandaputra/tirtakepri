@@ -48,10 +48,12 @@ class KontakController extends Controller
         $bannerIncoming = isset($validated['banner'])
             ? array_filter($validated['banner'], static fn (mixed $value): bool => $value !== null)
             : [];
-        $formulirIncoming = array_filter(
-            $validated['formulir'],
-            static fn (mixed $value): bool => $value !== null,
-        );
+        $formulirIncoming = isset($validated['formulir']) && is_array($validated['formulir'])
+            ? array_filter(
+                $validated['formulir'],
+                static fn (mixed $value): bool => $value !== null,
+            )
+            : [];
         $cabangSectionIncoming = isset($validated['cabang_section'])
             ? array_filter($validated['cabang_section'], static fn (mixed $value): bool => $value !== null)
             : [];

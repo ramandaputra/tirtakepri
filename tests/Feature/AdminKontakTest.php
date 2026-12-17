@@ -47,7 +47,7 @@ class AdminKontakTest extends TestCase
         $admin = User::factory()->create();
         $payload = $this->basePayload('draft');
         $payload['saluran']['call_center']['value'] = '(0771) 29999';
-        $payload['formulir']['judul'] = 'Judul Draf Formulir Kontak';
+        $payload['kantor_pusat']['alamat'] = 'Jl. Draf Kantor Pusat No. 1';
 
         $response = $this->actingAs($admin)->put(route('admin.kontak.update'), $payload);
 
@@ -57,13 +57,13 @@ class AdminKontakTest extends TestCase
         $this->actingAs($admin)->get(route('admin.kontak.edit'))
             ->assertOk()
             ->assertSee('(0771) 29999')
-            ->assertSee('Judul Draf Formulir Kontak')
+            ->assertSee('Jl. Draf Kantor Pusat No. 1')
             ->assertSee('Draf Tersimpan');
 
         $this->get(route('kontak'))
             ->assertOk()
             ->assertSee('(0771) 21574')
-            ->assertSee('Kirim Pesan atau Laporan Gangguan')
+            ->assertSee('Kantor Pusat &amp; Jam Layanan', false)
             ->assertDontSee('(0771) 29999');
     }
 
@@ -78,9 +78,6 @@ class AdminKontakTest extends TestCase
         $payload['saluran']['email']['value'] = 'humas@tirtakepri.co.id';
         $payload['kantor_pusat']['alamat'] = 'Jl. Soekarno-Hatta No. 88, Tanjungpinang 29125';
         $payload['kantor_pusat']['senin_kamis'] = '07.30 – 16.00 WIB';
-        $payload['formulir']['judul'] = 'Formulir Layanan & Pengaduan Terpadu';
-        $payload['formulir']['kategori'] = 'Laporan Kebocoran | Pasang Baru Digital';
-        $payload['formulir']['pesan_konfirmasi'] = 'Laporan Anda telah tercatat di sistem pengaduan.';
         $payload['cabang'][1]['nama'] = 'Kantor Cabang Bintan Timur Baru';
 
         $sampleImage = file_get_contents(public_path('images/Kolong Enam.png'));
@@ -102,10 +99,6 @@ class AdminKontakTest extends TestCase
             ->assertSee('humas@tirtakepri.co.id')
             ->assertSee('Jl. Soekarno-Hatta No. 88, Tanjungpinang 29125')
             ->assertSee('07.30 – 16.00 WIB')
-            ->assertSee('Formulir Layanan &amp; Pengaduan Terpadu', false)
-            ->assertSee('Laporan Kebocoran')
-            ->assertSee('Pasang Baru Digital')
-            ->assertSee('Laporan Anda telah tercatat di sistem pengaduan.')
             ->assertSee('Kantor Cabang Bintan Timur Baru');
 
         foreach ($storedFiles as $file) {
@@ -143,7 +136,7 @@ class AdminKontakTest extends TestCase
             'judul' => 'Draf Banner Halaman Kontak',
             'deskripsi' => 'Draf deskripsi pengaduan halaman kontak.',
         ];
-        $draftPayload['formulir']['deskripsi'] = 'Draf instruksi formulir pengaduan kontak.';
+        $draftPayload['kantor_pusat']['urc'] = 'Draf Siaga 24 Jam';
         $draftPayload['cabang_section'] = [
             'badge' => 'Draf Cabang',
             'judul' => 'Draf Judul Jaringan Kantor',
@@ -171,7 +164,7 @@ class AdminKontakTest extends TestCase
             'judul' => 'Layanan Pengaduan & Informasi Tirta Kepri',
             'deskripsi' => 'Terhubung langsung dengan kantor pelayanan kami.',
         ];
-        $publishPayload['formulir']['deskripsi'] = 'Silakan lengkapi formulir di bawah untuk respons cepat.';
+        $publishPayload['kantor_pusat']['urc'] = 'Aktif Setiap Hari 24 Jam';
         $publishPayload['cabang_section'] = [
             'badge' => 'Kantor Pelayanan',
             'judul' => 'Daftar Unit Pelayanan Wilayah',
@@ -187,7 +180,7 @@ class AdminKontakTest extends TestCase
             ->assertSee('Pusat Kontak')
             ->assertSee('Layanan Pengaduan &amp; Informasi Tirta Kepri', false)
             ->assertSee('Terhubung langsung dengan kantor pelayanan kami.')
-            ->assertSee('Silakan lengkapi formulir di bawah untuk respons cepat.')
+            ->assertSee('Aktif Setiap Hari 24 Jam')
             ->assertSee('Kantor Pelayanan')
             ->assertSee('Daftar Unit Pelayanan Wilayah')
             ->assertSee('Zona Tanjungpinang Kota')

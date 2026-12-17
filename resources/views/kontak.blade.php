@@ -2,7 +2,6 @@
     $banner = $content['banner'];
     $saluran = $content['saluran'];
     $kantorPusat = $content['kantor_pusat'];
-    $formulir = $content['formulir'];
     $cabangSection = $content['cabang_section'];
     $cabang = $content['cabang'];
     $globalHeaderFooter = \App\Models\LandingContent::publishedDataFor('header-footer');
@@ -10,7 +9,6 @@
     $callCenterTel = preg_replace('/[^0-9+]/', '', $saluran['call_center']['value']) ?: '077121574';
     $rawWaDigits = preg_replace('/[^0-9]/', '', $saluran['whatsapp']['value']) ?: '6281270182886';
     $waHref = str_starts_with($rawWaDigits, '0') ? '62'.substr($rawWaDigits, 1) : $rawWaDigits;
-    $kategoriOptions = array_values(array_filter(array_map('trim', explode('|', $formulir['kategori']))));
 @endphp
 
 <x-layouts.public
@@ -219,95 +217,43 @@
         </div>
     </section>
 
-    <!-- SECTION 3: FORMULIR PENGADUAN & KANTOR PUSAT -->
+    <!-- SECTION 3: FOTO KANTOR PUSAT & JAM LAYANAN -->
     <section id="formulir-kontak" class="bg-light-surface-container-low py-16">
-        <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            <!-- Contact Form -->
-            <div data-reveal="left" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 md:p-8 flex flex-col justify-between">
-                <div class="flex flex-col gap-2 mb-6">
-                    <span class="font-body text-label-sm text-light-primary">Formulir Daring</span>
-                    <h2 class="font-headline text-headline-md text-light-on-surface">{{ $formulir['judul'] }}</h2>
-                    <p class="font-body text-body-md text-light-on-surface-variant">
-                        {{ $formulir['deskripsi'] }}
-                    </p>
-                </div>
-
-                <form id="contact-page-form" method="POST" action="{{ route('contact-messages.store') }}" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    @csrf
-                    <input type="hidden" name="source" value="kontak">
-                    <label class="flex flex-col gap-1.5">
-                        <span class="font-body text-label-lg text-light-on-surface">Nama Lengkap</span>
-                        <input name="sender_name" type="text" required placeholder="Masukkan nama Anda" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                    </label>
-
-                    <label class="flex flex-col gap-1.5">
-                        <span class="font-body text-label-lg text-light-on-surface">Nomor Pelanggan (Opsional)</span>
-                        <input name="customer_number" type="text" placeholder="Contoh: 0104-002891" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                    </label>
-
-                    <label class="flex flex-col gap-1.5">
-                        <span class="font-body text-label-lg text-light-on-surface">Nomor Telepon / WhatsApp</span>
-                        <input name="phone" type="tel" required placeholder="0812-xxxx-xxxx" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                    </label>
-
-                    <label class="flex flex-col gap-1.5">
-                        <span class="font-body text-label-lg text-light-on-surface">Kategori Keperluan</span>
-                        <select name="category" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
-                            @foreach ($kategoriOptions as $option)
-                                <option>{{ $option }}</option>
-                            @endforeach
-                        </select>
-                    </label>
-
-                    <label class="sm:col-span-2 flex flex-col gap-1.5">
-                        <span class="font-body text-label-lg text-light-on-surface">Alamat Lengkap &amp; Detail Pesan</span>
-                        <textarea name="message" rows="4" required placeholder="Tuliskan nama jalan, kecamatan, dan rincian kendala atau pertanyaan Anda..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
-                    </label>
-
-                    <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-2">
-                        <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
-                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
-                            <span>Kirim Pesan</span>
-                        </button>
-                        <span id="contact-page-feedback" @if (! session('contact_status')) hidden @endif class="font-body text-label-sm text-light-secondary">
-                            {{ session('contact_status', $formulir['pesan_konfirmasi']) }}
-                        </span>
-                    </div>
-                </form>
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <!-- Foto Kantor Pusat -->
+            <div data-reveal="left" class="lg:col-span-6 h-full min-h-[280px] rounded-md overflow-hidden border border-light-outline-variant shadow-sm bg-light-surface-container-lowest">
+                <img src="{{ $kantorPusat['image'] }}" alt="Kantor Pusat Perumda Air Minum Tirta Kepri" class="w-full h-72 lg:h-full object-cover">
             </div>
 
             <!-- Kantor Pusat & Operational Hours -->
-            <div data-reveal="right" data-reveal-delay="100" class="h-full flex flex-col gap-6">
-                <div class="rounded-md overflow-hidden border border-light-outline-variant shadow-sm shrink-0">
-                    <img src="{{ $kantorPusat['image'] }}" alt="Kantor Pusat Perumda Air Minum Tirta Kepri" class="w-full h-56 object-cover">
-                </div>
-
-                <div class="flex-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
-                    <h3 class="font-headline text-headline-sm text-light-on-surface">Kantor Pusat &amp; Jam Layanan</h3>
+            <div data-reveal="right" data-reveal-delay="100" class="lg:col-span-6 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm p-6 md:p-8 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                    <span class="font-body text-label-sm text-light-primary">Kantor Pusat</span>
+                    <h2 class="font-headline text-headline-sm text-light-on-surface">Kantor Pusat &amp; Jam Layanan</h2>
                     <p class="font-body text-body-md text-light-on-surface-variant">
                         {{ $kantorPusat['alamat'] }}
                     </p>
+                </div>
 
-                    <div class="flex flex-col divide-y divide-light-outline-variant pt-2">
-                        <div class="py-2.5 flex items-center justify-between gap-2">
-                            <span class="font-body text-body-md text-light-on-surface">Senin – Kamis</span>
-                            <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">{{ $kantorPusat['senin_kamis'] }}</span>
-                        </div>
-                        <div class="py-2.5 flex items-center justify-between gap-2">
-                            <span class="font-body text-body-md text-light-on-surface">Jumat</span>
-                            <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">{{ $kantorPusat['jumat'] }}</span>
-                        </div>
-                        <div class="py-2.5 flex items-center justify-between gap-2">
-                            <span class="font-body text-body-md text-light-on-surface">Unit Reaksi Cepat</span>
-                            <span class="font-body text-label-sm text-light-secondary">{{ $kantorPusat['urc'] }}</span>
-                        </div>
-                        <div class="py-2.5 flex items-center justify-between gap-2 flex-wrap">
-                            <span class="font-body text-body-md text-light-on-surface">Media Sosial Resmi</span>
-                            <div class="flex items-center gap-3 font-body text-label-sm text-light-primary">
-                                <a href="{{ $sosial['instagram'] }}" target="_blank" rel="noopener noreferrer" class="hover:underline">Instagram</a>
-                                <a href="{{ $sosial['facebook'] }}" target="_blank" rel="noopener noreferrer" class="hover:underline">Facebook</a>
-                                <a href="{{ $sosial['twitter'] }}" target="_blank" rel="noopener noreferrer" class="hover:underline">X</a>
-                            </div>
+                <div class="flex flex-col divide-y divide-light-outline-variant pt-2">
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                        <span class="font-body text-body-md text-light-on-surface">Senin – Kamis</span>
+                        <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">{{ $kantorPusat['senin_kamis'] }}</span>
+                    </div>
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                        <span class="font-body text-body-md text-light-on-surface">Jumat</span>
+                        <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">{{ $kantorPusat['jumat'] }}</span>
+                    </div>
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                        <span class="font-body text-body-md text-light-on-surface">Unit Reaksi Cepat</span>
+                        <span class="font-body text-label-sm text-light-secondary">{{ $kantorPusat['urc'] }}</span>
+                    </div>
+                    <div class="py-2.5 flex items-center justify-between gap-2 flex-wrap">
+                        <span class="font-body text-body-md text-light-on-surface">Media Sosial Resmi</span>
+                        <div class="flex items-center gap-3 font-body text-label-sm text-light-primary">
+                            <a href="{{ $sosial['instagram'] }}" target="_blank" rel="noopener noreferrer" class="hover:underline">Instagram</a>
+                            <a href="{{ $sosial['facebook'] }}" target="_blank" rel="noopener noreferrer" class="hover:underline">Facebook</a>
+                            <a href="{{ $sosial['twitter'] }}" target="_blank" rel="noopener noreferrer" class="hover:underline">X</a>
                         </div>
                     </div>
                 </div>
